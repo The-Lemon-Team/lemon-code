@@ -1,13 +1,18 @@
 {
   "name": "lemon-code",
-  "version": "0.1.0",
-  "description": "Lemon Code — Developer task laboratory and test results tracker powered by Lemon Actions API",
+  "version": "0.2.0",
+  "description": "Lemon Code — Interactive JS Topic Map, Developer Task Laboratory & Local PostgreSQL Backend",
   "scripts": {
     "ng": "ng",
     "start": "ng serve --host 0.0.0.0 --proxy-config proxy.conf.json",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "start:api": "npm --prefix server run start:dev",
+    "build:api": "npm --prefix server run build",
+    "db:init": "npm --prefix server run db:init",
+    "practice:generate": "npm --prefix practice run spec:generate",
+    "practice:check": "npm --prefix practice run check"
   },
   "private": true,
   "dependencies": {

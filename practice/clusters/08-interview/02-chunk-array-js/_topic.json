@@ -1,0 +1,27 @@
+{
+  "id": "interview-chunk-array-js",
+  "clusterId": "interview",
+  "order": 2,
+  "title": "Chunk Array (JavaScript)",
+  "summary": "Разбиение массива на чанки фиксированного размера.",
+  "description": "Разделение входного массива на подмассивы длины size с обработкой граничных аргументов.",
+  "keyConcepts": [
+    "Array Slicing",
+    "Boundary Checks"
+  ],
+  "prerequisites": [
+    "arrays-and-functions"
+  ],
+  "difficulty": "easy",
+  "tags": [
+    "#interview",
+    "#chunk-array",
+    "#js"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "interview-chunk-array-js",
+    "title": "Interview 02: Chunk Array (JS)",
+    "testSuite": "task-interview-02-chunk-array.test.js"
+  }
+}

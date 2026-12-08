@@ -1,0 +1,36 @@
+{
+  "id": "ds-graph",
+  "clusterId": "data-structures",
+  "order": 1,
+  "title": "Граф, очередь и обходы BFS/DFS (js-algorithms)",
+  "summary": "ООП-реализация Graph / GraphVertex / GraphEdge, Queue и коллбэки обхода.",
+  "description": "Адаптация из js-algorithms (trekhleb): ориентированный и неориентированный граф с вершинами и рёбрами, очередь FIFO и обходы BFS/DFS с хуками enterVertex/leaveVertex.",
+  "keyConcepts": [
+    "Graph",
+    "GraphVertex",
+    "GraphEdge",
+    "Queue",
+    "BFS/DFS Callbacks"
+  ],
+  "prerequisites": [
+    "objects-and-prototypes"
+  ],
+  "difficulty": "medium",
+  "tags": [
+    "#ds",
+    "#graph",
+    "#queue",
+    "#js-algorithms"
+  ],
+  "source": "js-algorithms-graph",
+  "task": {
+    "id": "ds-graph-structure",
+    "title": "Граф, Queue и классические обходы BFS/DFS",
+    "testSuite": "Graph.test.js",
+    "testSuites": [
+      "Graph.test.js",
+      "breadthFirstSearch.test.js",
+      "depthFirstSearch.test.js"
+    ]
+  }
+}

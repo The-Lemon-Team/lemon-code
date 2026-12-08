@@ -1,0 +1,29 @@
+{
+  "id": "ts-unions-and-type-guards",
+  "clusterId": "typescript",
+  "order": 4,
+  "title": "Discriminated Unions и Type Guards",
+  "summary": "Сужение типов (narrowing), предикаты is и exhaustiveness check.",
+  "description": "Моделирование состояний и событий через размеченные объединения (Discriminated Unions), пользовательские type guards и проверка полноты через never.",
+  "keyConcepts": [
+    "Discriminated Unions",
+    "Type Predicates",
+    "never",
+    "Narrowing"
+  ],
+  "prerequisites": [
+    "ts-types-and-interfaces"
+  ],
+  "difficulty": "medium",
+  "tags": [
+    "#ts",
+    "#discriminated-unions",
+    "#type-guards"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "ts-unions-guards",
+    "title": "TypeScript: Discriminated Unions & Type Guards",
+    "testSuite": "task-09-typescript.test.ts"
+  }
+}

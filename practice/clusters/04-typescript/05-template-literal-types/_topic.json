@@ -1,0 +1,28 @@
+{
+  "id": "ts-template-literal-types",
+  "clusterId": "typescript",
+  "order": 5,
+  "title": "Template Literal Types",
+  "summary": "Типобезопасные строки, маршруты, события и преобразования регистра.",
+  "description": "Манипуляции со строками на уровне системы типов: Capitalize, Uppercase, парсинг шаблонов маршрутов, типизация событий и ключей через шаблонные литералы.",
+  "keyConcepts": [
+    "Template Literal Types",
+    "infer in strings",
+    "Intrinsic String Types"
+  ],
+  "prerequisites": [
+    "ts-conditional-and-mapped-types"
+  ],
+  "difficulty": "hard",
+  "tags": [
+    "#ts",
+    "#template-literal-types",
+    "#string-manipulation"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "ts-template-literals",
+    "title": "TypeScript: Template Literal Types",
+    "testSuite": "task-13-typescript.test.ts"
+  }
+}

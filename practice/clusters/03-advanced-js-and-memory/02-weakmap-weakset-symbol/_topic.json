@@ -1,0 +1,30 @@
+{
+  "id": "weakmap-weakset-symbol",
+  "clusterId": "advanced-js",
+  "order": 2,
+  "title": "WeakMap, WeakSet и Symbol",
+  "summary": "Приватные данные без утечек памяти, трекинг объектов и уникальные ключи.",
+  "description": "Использование WeakMap/WeakSet для хранения метаданных и приватного состояния объектов без препятствия сборке мусора, а также Symbol и Symbol.for для скрытых свойств.",
+  "keyConcepts": [
+    "WeakMap",
+    "WeakSet",
+    "Symbol",
+    "Private State"
+  ],
+  "prerequisites": [
+    "objects-and-prototypes"
+  ],
+  "difficulty": "medium",
+  "tags": [
+    "#js",
+    "#weakmap",
+    "#weakset",
+    "#symbol"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "adv-weakmap-symbol",
+    "title": "WeakMap, WeakSet и Symbol",
+    "testSuite": "task-11-advanced-js.test.cjs"
+  }
+}

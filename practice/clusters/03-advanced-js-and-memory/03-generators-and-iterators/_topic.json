@@ -1,0 +1,29 @@
+{
+  "id": "generators-and-iterators",
+  "clusterId": "advanced-js",
+  "order": 3,
+  "title": "Генераторы и протокол итераторов",
+  "summary": "Symbol.iterator, function*, yield/yield* и ленивые последовательности.",
+  "description": "Протоколы Iterable и Iterator: ленивое вычисление бесконечных последовательностей, пагинация, двусторонний обмен данными через next(value) и композиция генераторов.",
+  "keyConcepts": [
+    "Symbol.iterator",
+    "Generators",
+    "yield",
+    "Lazy Evaluation"
+  ],
+  "prerequisites": [
+    "closures-and-currying"
+  ],
+  "difficulty": "medium",
+  "tags": [
+    "#js",
+    "#generators",
+    "#iterators"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "adv-generators",
+    "title": "Генераторы и итераторы",
+    "testSuite": "task-12-advanced-js.test.js"
+  }
+}

@@ -2,7 +2,6 @@ import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { LanguageSwitcherComponent } from './components/language-switcher/language-switcher.component';
-import { ProfileService } from './core/services/profile.service';
 import { ThemeService } from './core/services/theme.service';
 
 @Component({
@@ -27,13 +26,11 @@ import { ThemeService } from './core/services/theme.service';
               </span>
             </div>
             <span class="font-headline-sm text-base font-bold tracking-tight">Lemon Code</span>
-            @if (profileService.activeProfile$ | async; as active) {
-              <span
-                class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-code-sm text-[11px]"
-              >
-                &#64;{{ active.handle }}
-              </span>
-            }
+            <span
+              class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-code-sm text-[11px]"
+            >
+              JS Topic Map & Lab
+            </span>
           </div>
 
           <div class="flex items-center gap-2">
@@ -62,5 +59,4 @@ import { ThemeService } from './core/services/theme.service';
 })
 export class AppComponent {
   readonly themeService = inject(ThemeService);
-  readonly profileService = inject(ProfileService);
 }

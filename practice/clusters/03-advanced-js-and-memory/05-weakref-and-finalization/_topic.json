@@ -1,0 +1,30 @@
+{
+  "id": "weakref-and-finalization",
+  "clusterId": "advanced-js",
+  "order": 5,
+  "title": "WeakRef и FinalizationRegistry",
+  "summary": "Слабые кэши и хуки финализации после сборки мусора.",
+  "description": "Тонкое управление памятью в JS: создание кэшей на базе WeakRef.deref() с автоматической очисткой ключей через FinalizationRegistry при уничтожении объектов GC.",
+  "keyConcepts": [
+    "WeakRef",
+    "FinalizationRegistry",
+    "Garbage Collection",
+    "Weak Cache"
+  ],
+  "prerequisites": [
+    "weakmap-weakset-symbol"
+  ],
+  "difficulty": "hard",
+  "tags": [
+    "#js",
+    "#weakref",
+    "#finalization-registry",
+    "#memory"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "adv-weakref",
+    "title": "WeakRef и FinalizationRegistry",
+    "testSuite": "task-21-advanced-js.test.js"
+  }
+}

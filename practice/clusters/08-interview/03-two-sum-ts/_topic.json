@@ -1,0 +1,28 @@
+{
+  "id": "interview-two-sum-ts",
+  "clusterId": "interview",
+  "order": 3,
+  "title": "Two Sum (TypeScript)",
+  "summary": "Типизированный Two Sum с проверкой кортежей индексов.",
+  "description": "Реализация Two Sum на TypeScript со строгой типизацией возвращаемого кортежа.",
+  "keyConcepts": [
+    "Tuple Return Type",
+    "Map<number, number>"
+  ],
+  "prerequisites": [
+    "interview-two-sum-js",
+    "ts-types-and-interfaces"
+  ],
+  "difficulty": "easy",
+  "tags": [
+    "#interview",
+    "#two-sum",
+    "#ts"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "interview-two-sum-ts",
+    "title": "Interview 03: Two Sum (TS)",
+    "testSuite": "task-interview-03-two-sum.test.ts"
+  }
+}

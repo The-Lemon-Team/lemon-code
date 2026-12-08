@@ -1,0 +1,29 @@
+{
+  "id": "deferred-promise",
+  "clusterId": "async-concurrency",
+  "order": 6,
+  "title": "Отложенный промис (Deferred Pattern)",
+  "summary": "Внешнее управление resolve/reject, синхронные геттеры статуса и идемпотентность.",
+  "description": "Создание контроллера createDeferred(), выносящего resolve/reject наружу с отслеживанием status (pending/resolved/rejected), isSettled и защитой от повторного завершения.",
+  "keyConcepts": [
+    "Deferred Pattern",
+    "State Inspection",
+    "Idempotency"
+  ],
+  "prerequisites": [
+    "promises-and-async-await"
+  ],
+  "difficulty": "easy",
+  "tags": [
+    "#js",
+    "#async",
+    "#patterns",
+    "#deferred"
+  ],
+  "source": "async-challenges",
+  "task": {
+    "id": "async-deferred-promise",
+    "title": "Отложенный промис (createDeferred)",
+    "testSuite": "solution.test.js"
+  }
+}

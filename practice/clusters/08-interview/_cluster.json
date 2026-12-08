@@ -1,0 +1,14 @@
+{
+  "id": "interview",
+  "order": 8,
+  "title": "Собеседования и паттерны",
+  "subtitle": "Классические live-coding задачи на JS и TypeScript",
+  "description": "Подборка типовых задач с технических собеседований: работа с хеш-таблицами (Two Sum), разбиение и группировка коллекций (chunk, groupBy), глубокая рекурсия (flattenDeep) и слияние интервалов.",
+  "icon": "psychology",
+  "color": "#ea580c",
+  "prerequisites": [
+    "js-core",
+    "typescript",
+    "algorithms"
+  ]
+}

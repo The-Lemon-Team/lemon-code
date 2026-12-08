@@ -1,109 +1,34 @@
-import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import {
   CodeRepoView,
-  CreateFlowPayload,
-  Flow,
-  FlowEventRecord,
-  FlowMetrics,
-  FlowSessionRecord,
-  FlowStatus,
-  Folder,
-  Profile,
+  CodeTaskRecord,
+  FocusStatus,
+  TaskEventRecord,
+  TopicMapPayload,
 } from '../models/flow.models';
 
-/** Thin typed wrapper over the NestJS REST API (contracts = flow.models.ts). */
 @Injectable({ providedIn: 'root' })
 export class ApiService {
   private readonly http = inject(HttpClient);
   private readonly base = environment.apiUrl;
-  private readonly projectSlug = 'lemon-code';
 
-  private projectHeaders(): HttpHeaders {
-    return new HttpHeaders({ 'x-project-slug': this.projectSlug });
-  }
-
-  getProfiles(): Observable<Profile[]> {
-    return this.http.get<Profile[]>(`${this.base}/profiles`);
-  }
-
-  registerProfile(dto: { handle: string; displayName: string; avatarIcon?: string }): Observable<Profile> {
-    return this.http.post<Profile>(`${this.base}/profiles`, dto);
-  }
-
-  getFlows(opts?: { profileId?: string | null; scope?: string }): Observable<Flow[]> {
-    let params = new HttpParams().set('projectSlug', this.projectSlug);
-    if (opts?.profileId) params = params.set('profileId', opts.profileId);
-    if (opts?.scope) params = params.set('scope', opts.scope);
-    return this.http.get<Flow[]>(`${this.base}/flows`, { params, headers: this.projectHeaders() });
-  }
-
-  getFlowMetrics(profileId?: string | null): Observable<FlowMetrics> {
+  getTopicMap(repoId?: string | null): Observable<TopicMapPayload> {
     let params = new HttpParams();
-    if (profileId) params = params.set('profileId', profileId);
-    return this.http.get<FlowMetrics>(`${this.base}/flows/metrics`, { params, headers: this.projectHeaders() });
+    if (repoId) params = params.set('repoId', repoId);
+    return this.http.get<TopicMapPayload>(`${this.base}/code-tasks/topic-map`, { params });
   }
 
-  createFlow(dto: CreateFlowPayload): Observable<Flow> {
-    return this.http.post<Flow>(
-      `${this.base}/flows`,
-      { ...dto, projectSlug: this.projectSlug },
-      { headers: this.projectHeaders() },
-    );
-  }
-
-  deleteFlow(id: string): Observable<void> {
-    return this.http.delete<void>(`${this.base}/flows/${id}`);
-  }
-
-  updateFlowStatus(id: string, status: FlowStatus): Observable<Flow> {
-    return this.http.patch<Flow>(`${this.base}/flows/${id}/status`, { status });
-  }
-
-  updateFlow(id: string, dto: Record<string, unknown>): Observable<Flow> {
-    return this.http.patch<Flow>(`${this.base}/flows/${id}`, dto);
-  }
-
-  getFlowSessions(id: string): Observable<FlowSessionRecord[]> {
-    return this.http.get<FlowSessionRecord[]>(`${this.base}/flows/${id}/sessions`);
-  }
-
-  getFlowEvents(id: string): Observable<FlowEventRecord[]> {
-    return this.http.get<FlowEventRecord[]>(`${this.base}/flows/${id}/events`);
-  }
-
-  appendFlowEvent(
-    id: string,
-    dto: { source?: string; eventType: string; payload?: Record<string, unknown> },
-  ): Observable<FlowEventRecord> {
-    return this.http.post<FlowEventRecord>(`${this.base}/flows/${id}/events`, dto);
-  }
-
-  getFolders(opts?: { profileId?: string | null; scope?: string }): Observable<Folder[]> {
-    let params = new HttpParams();
-    if (opts?.profileId) params = params.set('profileId', opts.profileId);
-    if (opts?.scope) params = params.set('scope', opts.scope);
-    return this.http.get<Folder[]>(`${this.base}/folders`, { params });
-  }
-
-  createFolder(dto: { name: string; parentId?: string | null; profileId?: string | null }): Observable<Folder> {
-    return this.http.post<Folder>(`${this.base}/folders`, dto);
-  }
-
-  /* Code Tasks Endpoints */
-  getCodeRepos(profileId?: string | null): Observable<CodeRepoView[]> {
-    let params = new HttpParams();
-    if (profileId) params = params.set('profileId', profileId);
-    return this.http.get<CodeRepoView[]>(`${this.base}/code-tasks/repos`, { params });
+  getCodeRepos(): Observable<CodeRepoView[]> {
+    return this.http.get<CodeRepoView[]>(`${this.base}/code-tasks/repos`);
   }
 
   registerCodeRepo(dto: {
     localPath: string;
     name?: string;
     defaultTags?: string[];
-    profileId?: string | null;
   }): Observable<CodeRepoView> {
     return this.http.post<CodeRepoView>(`${this.base}/code-tasks/repos`, dto);
   }
@@ -119,7 +44,23 @@ export class ApiService {
     );
   }
 
-  pushCodeResults(id: string, payload: any): Observable<{ processed: number }> {
-    return this.http.post<{ processed: number }>(`${this.base}/code-tasks/repos/${id}/results`, payload);
+  runCodeTests(
+    repoId: string,
+    opts?: { clusterId?: string; filter?: string },
+  ): Observable<{ ok: boolean; exitCode: number; output: string; topicMap: TopicMapPayload }> {
+    return this.http.post<{ ok: boolean; exitCode: number; output: string; topicMap: TopicMapPayload }>(
+      `${this.base}/code-tasks/repos/${repoId}/run`,
+      opts ?? {},
+    );
+  }
+
+  setTaskFocus(taskId: string, focusStatus: FocusStatus): Observable<CodeTaskRecord> {
+    return this.http.patch<CodeTaskRecord>(`${this.base}/code-tasks/tasks/${taskId}/focus`, {
+      focusStatus,
+    });
+  }
+
+  getTaskEvents(taskId: string): Observable<TaskEventRecord[]> {
+    return this.http.get<TaskEventRecord[]>(`${this.base}/code-tasks/tasks/${taskId}/events`);
   }
 }

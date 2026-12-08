@@ -1,0 +1,29 @@
+{
+  "id": "async-iterables",
+  "clusterId": "advanced-js",
+  "order": 4,
+  "title": "Асинхронные итераторы и for await...of",
+  "summary": "Потоковая обработка асинхронных источников данных через Symbol.asyncIterator.",
+  "description": "Комбинирование генераторов и промисов: async function*, чтение постраничных API в цикле for await...of, трансформация и батчинг асинхронных потоков.",
+  "keyConcepts": [
+    "Symbol.asyncIterator",
+    "async function*",
+    "for await...of"
+  ],
+  "prerequisites": [
+    "generators-and-iterators",
+    "promises-and-async-await"
+  ],
+  "difficulty": "medium",
+  "tags": [
+    "#js",
+    "#async-iterables",
+    "#for-await"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "adv-async-iterables",
+    "title": "Асинхронные итераторы и for await...of",
+    "testSuite": "task-19-advanced-for.test.js"
+  }
+}

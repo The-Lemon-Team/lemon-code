@@ -1,0 +1,12 @@
+{
+  "id": "advanced-js",
+  "order": 3,
+  "title": "Продвинутый JS, метапрограммирование и память",
+  "subtitle": "Proxy/Reflect, Weak-коллекции, генераторы, бинарные буферы и Intl",
+  "description": "Внутреннее устройство и продвинутые API ECMAScript: перехват операций через Proxy/Reflect, слабые ссылки и сборка мусора (WeakMap, WeakRef, FinalizationRegistry), ленивые и асинхронные итераторы, TypedArrays и Intl.",
+  "icon": "memory",
+  "color": "#7c3aed",
+  "prerequisites": [
+    "js-core"
+  ]
+}

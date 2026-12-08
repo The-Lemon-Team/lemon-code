@@ -1,0 +1,12 @@
+{
+  "id": "typescript",
+  "order": 4,
+  "title": "Система типов TypeScript",
+  "subtitle": "От интерфейсов и Generics до type-level программирования",
+  "description": "Последовательное освоение системы типов TypeScript: интерфейсы, дженерики, условные и mapped типы, discriminated unions, template literal types, рекурсивные и брендированные типы.",
+  "icon": "data_object",
+  "color": "#0284c7",
+  "prerequisites": [
+    "js-core"
+  ]
+}

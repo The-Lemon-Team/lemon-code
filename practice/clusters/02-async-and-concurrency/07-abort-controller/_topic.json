@@ -1,0 +1,31 @@
+{
+  "id": "abort-controller",
+  "clusterId": "async-concurrency",
+  "order": 7,
+  "title": "Отмена операций (AbortController / AbortSignal)",
+  "summary": "Кооперативная отмена асинхронных задач, таймауты и композиция сигналов.",
+  "description": "Управление жизненным циклом асинхронных операций через стандартный AbortController/AbortSignal: очистка таймеров и подписок, комбинирование нескольких сигналов отмены.",
+  "keyConcepts": [
+    "AbortController",
+    "AbortSignal",
+    "Cancellation",
+    "Cleanup"
+  ],
+  "prerequisites": [
+    "async-series-pipeline",
+    "deferred-promise"
+  ],
+  "difficulty": "medium",
+  "tags": [
+    "#js",
+    "#abort-controller",
+    "#abort-signal",
+    "#cancellation"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "async-abort-controller",
+    "title": "AbortController и кооперативная отмена",
+    "testSuite": "task-35-advanced-js-abort-controller.test.js"
+  }
+}

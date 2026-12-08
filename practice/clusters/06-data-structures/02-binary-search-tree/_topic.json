@@ -1,0 +1,29 @@
+{
+  "id": "ds-bst",
+  "clusterId": "data-structures",
+  "order": 2,
+  "title": "Бинарное дерево поиска (BST)",
+  "summary": "Вставка, поиск, удаление узла и поиск min/max.",
+  "description": "Реализация структуры Binary Search Tree с сохранением инварианта (левое поддерево < корень < правое поддерево) и корректным удалением узла с двумя потомками.",
+  "keyConcepts": [
+    "BST",
+    "Insertion",
+    "Deletion",
+    "In-order Property"
+  ],
+  "prerequisites": [
+    "objects-and-prototypes"
+  ],
+  "difficulty": "medium",
+  "tags": [
+    "#ds",
+    "#bst",
+    "#binary-tree"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "ds-bst",
+    "title": "Структура данных: Binary Search Tree",
+    "testSuite": "task-32-binary-tree-structure.test.js"
+  }
+}

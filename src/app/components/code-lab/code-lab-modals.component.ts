@@ -2,7 +2,7 @@ import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ModalOverlayDirective } from '../../core/directives/modal-overlay.directive';
-import { CodeTaskView, FlowEventRecord } from '../../core/models/flow.models';
+import { CodeTaskRecord, TaskEventRecord } from '../../core/models/flow.models';
 import { CodeLabService } from '../../core/services/code-lab.service';
 
 @Component({
@@ -41,7 +41,7 @@ import { CodeLabService } from '../../core/services/code-lab.service';
               <input
                 type="text"
                 [(ngModel)]="newRepoPath"
-                placeholder="Например: ./examples/challenges-demo или C:/projects/my-tasks"
+                placeholder="Например: ./practice или C:/Users/Ilege/projects/js-practice"
                 class="w-full px-3 py-2 rounded-xl bg-surface-container-low border border-outline-variant/40 font-label-code-sm text-xs text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
@@ -51,7 +51,7 @@ import { CodeLabService } from '../../core/services/code-lab.service';
               <input
                 type="text"
                 [(ngModel)]="newRepoName"
-                placeholder="Например: Frontend & Tauri Challenges"
+                placeholder="Например: JS Practice & Algorithms"
                 class="w-full px-3 py-2 rounded-xl bg-surface-container-low border border-outline-variant/40 font-body-sm text-xs text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
@@ -61,19 +61,19 @@ import { CodeLabService } from '../../core/services/code-lab.service';
               <input
                 type="text"
                 [(ngModel)]="newRepoTags"
-                placeholder="#js, #tauri, #vite, #rest"
+                placeholder="#js, #ts, #algorithms"
                 class="w-full px-3 py-2 rounded-xl bg-surface-container-low border border-outline-variant/40 font-label-code-sm text-xs text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
 
             <div class="p-3 rounded-xl bg-surface-container-low border border-outline-variant/30 flex items-center justify-between">
               <div>
-                <div class="font-label-ui text-xs font-bold text-on-surface">Быстрый старт: демо-набор</div>
-                <div class="font-label-code-sm text-[11px] text-on-surface-variant">./examples/challenges-demo</div>
+                <div class="font-label-ui text-xs font-bold text-on-surface">Встроенный практикум Lemon Code</div>
+                <div class="font-label-code-sm text-[11px] text-on-surface-variant">../practice</div>
               </div>
               <button
                 type="button"
-                (click)="setDemoRepoPath()"
+                (click)="setDefaultPracticePath()"
                 class="px-2.5 py-1 rounded-lg bg-surface-container-high hover:bg-primary-container text-on-surface font-label-ui text-xs font-semibold transition-colors"
               >
                 Использовать
@@ -117,10 +117,10 @@ import { CodeLabService } from '../../core/services/code-lab.service';
           <div class="flex items-center justify-between flex-shrink-0">
             <div>
               <h3 id="logs-modal-title" class="font-headline-sm text-base font-bold text-on-surface">
-                Логи тестов: {{ selectedTask?.flow?.name }}
+                Логи тестов: {{ selectedTask?.title }}
               </h3>
               <span class="font-label-code-sm text-[11px] text-on-surface-variant">
-                {{ selectedTask?.meta?.testSuite || 'Спецификация тестов' }}
+                {{ selectedTask?.testSuite || 'Спецификация тестов' }}
               </span>
             </div>
             <button type="button" (click)="closeLogsModal.emit()" class="p-1 rounded-lg hover:bg-surface-container" aria-label="Закрыть">
@@ -131,31 +131,34 @@ import { CodeLabService } from '../../core/services/code-lab.service';
           <div class="overflow-y-auto flex flex-col gap-3 pr-1">
             <div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between">
               <div class="flex items-center gap-2">
-                <span class="material-symbols-rounded text-lg" [class]="selectedTask?.isPassed ? 'text-success' : selectedTask?.isFailed ? 'text-error' : 'text-outline'">
-                  {{ selectedTask?.isPassed ? 'check_circle' : selectedTask?.isFailed ? 'error' : 'hourglass_empty' }}
+                <span
+                  class="material-symbols-rounded text-lg"
+                  [class]="selectedTask?.status === 'PASSED' ? 'text-success' : selectedTask?.status === 'FAILED' ? 'text-error' : 'text-outline'"
+                >
+                  {{ selectedTask?.status === 'PASSED' ? 'check_circle' : selectedTask?.status === 'FAILED' ? 'error' : 'hourglass_empty' }}
                 </span>
                 <span class="font-label-ui text-xs font-bold text-on-surface">
-                  Статус раннера: {{ selectedTask?.meta?.status }}
+                  Статус раннера: {{ selectedTask?.status }}
                 </span>
               </div>
               <div class="font-label-code-sm text-xs text-on-surface-variant">
-                Пройдено: {{ selectedTask?.meta?.testsPassed }}/{{ selectedTask?.meta?.testsTotal }} · {{ selectedTask?.meta?.durationMs }}ms
+                Пройдено: {{ selectedTask?.testsPassed }}/{{ selectedTask?.testsTotal }} · {{ selectedTask?.durationMs || 0 }}ms
               </div>
             </div>
 
-            @if (selectedTask?.meta?.lastLogs?.length) {
+            @if (selectedTask?.lastLogs?.length) {
               <div class="flex flex-col gap-2">
                 <span class="font-label-ui text-xs font-bold text-error uppercase tracking-wider">
-                  Ошибки выполнения ({{ selectedTask?.meta?.lastLogs?.length }}):
+                  Ошибки выполнения ({{ selectedTask?.lastLogs?.length }}):
                 </span>
-                @for (log of selectedTask?.meta?.lastLogs ?? []; track log.test) {
+                @for (log of selectedTask?.lastLogs ?? []; track log.test) {
                   <div class="p-3 rounded-xl bg-error-container/15 border border-error-container/40 flex flex-col gap-1.5">
                     <div class="font-label-code-sm text-xs font-bold text-error flex items-center gap-1.5">
                       <span class="material-symbols-rounded text-sm">close</span>
                       <span>{{ log.test }}</span>
                     </div>
                     @if (log.error) {
-                      <div class="font-label-code-sm text-[11px] text-on-surface bg-surface-container-lowest p-2 rounded-lg border border-outline-variant/30 overflow-x-auto">
+                      <div class="font-label-code-sm text-[11px] text-on-surface bg-surface-container-lowest p-2 rounded-lg border border-outline-variant/30 overflow-x-auto whitespace-pre-wrap">
                         {{ log.error }}
                       </div>
                     }
@@ -165,7 +168,7 @@ import { CodeLabService } from '../../core/services/code-lab.service';
                   </div>
                 }
               </div>
-            } @else if (selectedTask?.isPassed) {
+            } @else if (selectedTask?.status === 'PASSED') {
               <div class="p-8 text-center text-success flex flex-col items-center">
                 <span class="material-symbols-rounded text-4xl mb-1">verified</span>
                 <span class="font-headline-sm text-sm font-bold">Все тесты успешно пройдены!</span>
@@ -174,8 +177,8 @@ import { CodeLabService } from '../../core/services/code-lab.service';
                 </span>
               </div>
             } @else {
-              <div class="p-8 text-center text-on-surface-variant">
-                Запустите тесты в вашем IDE/терминале (например, npm test), чтобы отчёт сохранился в .lemon/results.json.
+              <div class="p-8 text-center text-on-surface-variant font-body-sm text-xs">
+                Запустите тесты кнопкой «Запустить тесты», чтобы обновить отчёт в .lemon/results.json и PostgreSQL.
               </div>
             }
           </div>
@@ -208,10 +211,10 @@ import { CodeLabService } from '../../core/services/code-lab.service';
           <div class="flex items-center justify-between flex-shrink-0">
             <div>
               <h3 id="history-modal-title" class="font-headline-sm text-base font-bold text-on-surface">
-                Хроника: {{ selectedTask?.flow?.name }}
+                Хроника: {{ selectedTask?.title }}
               </h3>
               <span class="font-label-code-sm text-[11px] text-on-surface-variant">
-                Непрерывная летопись сессий и событий в шине Core Combinator
+                Журнал фокус-сессий и результатов прогонов в lemon_code_db
               </span>
             </div>
             <button type="button" (click)="closeHistoryModal.emit()" class="p-1 rounded-lg hover:bg-surface-container" aria-label="Закрыть">
@@ -228,7 +231,7 @@ import { CodeLabService } from '../../core/services/code-lab.service';
               @for (ev of historyEvents; track ev.id) {
                 <div class="p-3 rounded-xl bg-surface-container-low border border-outline-variant/20 flex items-start gap-3">
                   <span class="material-symbols-rounded text-base text-primary mt-0.5">
-                    {{ ev.eventType === 'TASK_COMPLETED' || ev.eventType === 'TESTS_PASSED' ? 'task_alt' : ev.eventType === 'TESTS_FAILED' ? 'error' : 'history' }}
+                    {{ ev.eventType === 'TESTS_PASSED' ? 'task_alt' : ev.eventType === 'TESTS_FAILED' ? 'error' : 'history' }}
                   </span>
                   <div class="flex-1 min-w-0">
                     <div class="flex items-center justify-between gap-2">
@@ -272,8 +275,8 @@ export class CodeLabModalsComponent {
   @Input() showAddRepoModal = false;
   @Input() showLogsModal = false;
   @Input() showHistoryModal = false;
-  @Input() selectedTask: CodeTaskView | null = null;
-  @Input() historyEvents: FlowEventRecord[] = [];
+  @Input() selectedTask: CodeTaskRecord | null = null;
+  @Input() historyEvents: TaskEventRecord[] = [];
   @Input() loadingHistory = false;
 
   @Output() readonly closeAddRepoModal = new EventEmitter<void>();
@@ -282,7 +285,7 @@ export class CodeLabModalsComponent {
 
   newRepoPath = '';
   newRepoName = '';
-  newRepoTags = '#js, #tauri, #vite, #rest';
+  newRepoTags = '#js, #ts, #algorithms';
 
   onCloseAddRepo(): void {
     this.newRepoPath = '';
@@ -290,10 +293,10 @@ export class CodeLabModalsComponent {
     this.closeAddRepoModal.emit();
   }
 
-  setDemoRepoPath(): void {
-    this.newRepoPath = './examples/challenges-demo';
-    this.newRepoName = 'Starter Challenges (JS/Tauri/Vite/REST)';
-    this.newRepoTags = '#js, #tauri, #vite, #rest';
+  setDefaultPracticePath(): void {
+    this.newRepoPath = '../practice';
+    this.newRepoName = 'Lemon Code · JS Topic Map';
+    this.newRepoTags = '#js, #ts, #algorithms, #data-structures';
   }
 
   submitAddRepo(): void {
@@ -319,14 +322,15 @@ export class CodeLabModalsComponent {
       });
   }
 
-  getEventSummary(ev: FlowEventRecord): string {
+  getEventSummary(ev: TaskEventRecord): string {
     const p = (ev.payload ?? {}) as Record<string, any>;
-    if (p['note']) return p['note'];
-    if (p['action'] === 'all_tests_passed') return `Все тесты успешно пройдены за ${p['durationMs'] || 0}ms!`;
-    if (p['action'] === 'tests_failing') return `Падение тестов: ${p['failedCount'] || 1} ошибок обнаружено.`;
-    if (p['action'] === 'focus_started') return 'Разработчик начал решение задачи.';
-    if (p['action'] === 'focus_paused') return 'Сессия решения приостановлена.';
-    if (p['taskId']) return `Обнаружена задача ${p['taskId']} (slug: ${p['slug']}).`;
+    if (p['note']) return String(p['note']);
+    if (ev.eventType === 'TESTS_PASSED') {
+      return `Тесты пройдены: ${p['passed'] ?? 0}/${p['total'] ?? 0} (${p['durationMs'] ?? 0}ms)`;
+    }
+    if (ev.eventType === 'TESTS_FAILED') {
+      return `Ошибки тестов: ${p['failed'] ?? 0} из ${p['total'] ?? 0}`;
+    }
     return JSON.stringify(p);
   }
 }

@@ -1,0 +1,28 @@
+{
+  "id": "interview-two-sum-js",
+  "clusterId": "interview",
+  "order": 1,
+  "title": "Two Sum (JavaScript)",
+  "summary": "Поиск пары индексов с заданной суммой за O(n) через Map.",
+  "description": "Классическая задача на хеш-таблицу/Map для однопроходного поиска пары чисел.",
+  "keyConcepts": [
+    "Hash Map",
+    "Complement Lookup",
+    "O(n)"
+  ],
+  "prerequisites": [
+    "arrays-and-functions"
+  ],
+  "difficulty": "easy",
+  "tags": [
+    "#interview",
+    "#two-sum",
+    "#js"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "interview-two-sum-js",
+    "title": "Interview 01: Two Sum (JS)",
+    "testSuite": "task-interview-01-two-sum.test.js"
+  }
+}

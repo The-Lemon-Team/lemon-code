@@ -1,0 +1,29 @@
+{
+  "id": "ts-conditional-and-mapped-types",
+  "clusterId": "typescript",
+  "order": 3,
+  "title": "Условные типы и Mapped Types",
+  "summary": "Дистрибутивные условные типы, KeysOfType и рекурсивный ReadonlyDeep.",
+  "description": "Преобразование объектных типов с помощью mapped types и фильтрация ключей через conditional types (NonNullable, KeysOfType, FunctionKeys, deepReadonly).",
+  "keyConcepts": [
+    "Conditional Types",
+    "Mapped Types",
+    "ReadonlyDeep",
+    "Distributive Unions"
+  ],
+  "prerequisites": [
+    "ts-generics-and-utilities"
+  ],
+  "difficulty": "medium",
+  "tags": [
+    "#ts",
+    "#conditional-types",
+    "#mapped-types"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "ts-conditional-mapped",
+    "title": "TypeScript: Conditional & Mapped Types",
+    "testSuite": "task-08-typescript.test.ts"
+  }
+}

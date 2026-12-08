@@ -1,0 +1,31 @@
+{
+  "id": "debounce-throttle-and-queues",
+  "clusterId": "async-concurrency",
+  "order": 2,
+  "title": "Debounce, Throttle и очереди промисов",
+  "summary": "Контроль частоты вызовов и последовательная очередь задач.",
+  "description": "Классические утилиты управления частотой событий (debounce, throttle с таймерами), базовый retry, runSequentially и управление очередью промисов с ограничением конкурентности.",
+  "keyConcepts": [
+    "debounce",
+    "throttle",
+    "setTimeout",
+    "Async Queue"
+  ],
+  "prerequisites": [
+    "promises-and-async-await"
+  ],
+  "difficulty": "medium",
+  "tags": [
+    "#js",
+    "#async",
+    "#debounce",
+    "#throttle",
+    "#concurrency"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "async-timers-queues",
+    "title": "Debounce, Throttle, Retry и Promise Queue",
+    "testSuite": "task-05-advanced-async.test.js"
+  }
+}

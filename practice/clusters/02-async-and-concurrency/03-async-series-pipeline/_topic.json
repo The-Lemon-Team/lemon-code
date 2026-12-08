@@ -1,0 +1,29 @@
+{
+  "id": "async-series-pipeline",
+  "clusterId": "async-concurrency",
+  "order": 3,
+  "title": "Последовательный пайплайн (Async Series)",
+  "summary": "Waterfall-цепочка шагов с передачей результата и поддержкой AbortSignal.",
+  "description": "Реализация строго последовательного исполнения массива синхронных и асинхронных функций с прокидыванием результата предыдущего шага в следующий и прерыванием через AbortSignal.",
+  "keyConcepts": [
+    "Async Waterfall",
+    "Sequential Pipeline",
+    "AbortSignal"
+  ],
+  "prerequisites": [
+    "promises-and-async-await"
+  ],
+  "difficulty": "medium",
+  "tags": [
+    "#js",
+    "#async",
+    "#pipeline",
+    "#waterfall"
+  ],
+  "source": "async-challenges",
+  "task": {
+    "id": "async-series-pipeline",
+    "title": "Последовательный пайплайн (asyncSeries)",
+    "testSuite": "solution.test.js"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "ui-rxjs-streams",
+  "clusterId": "reactive-ui",
+  "order": 3,
+  "title": "RxJS: потоки и операторы",
+  "summary": "debounceTime, throttleTime, distinctUntilChanged, switchMap и retryWithBackoff.",
+  "description": "Декларативная обработка потоков событий в RxJS: фильтрация дубликатов, отмена устаревших поисковых запросов через switchMap и экспоненциальные повторы на Observable.",
+  "keyConcepts": [
+    "Observable",
+    "Subject",
+    "switchMap",
+    "debounceTime",
+    "RxJS Retry"
+  ],
+  "prerequisites": [
+    "debounce-throttle-and-queues",
+    "retry-exponential-backoff"
+  ],
+  "difficulty": "medium",
+  "tags": [
+    "#rxjs",
+    "#observables",
+    "#reactive"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "ui-rxjs-streams",
+    "title": "RxJS: потоки ввода, switchMap и retry",
+    "testSuite": "task-18-rxjs.test.cjs"
+  }
+}

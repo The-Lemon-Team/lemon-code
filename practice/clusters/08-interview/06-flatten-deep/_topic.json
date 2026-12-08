@@ -1,0 +1,28 @@
+{
+  "id": "interview-flatten-deep",
+  "clusterId": "interview",
+  "order": 6,
+  "title": "Flatten Deep (глубокое выравнивание)",
+  "summary": "Рекурсивное и стековое выпрямление вложенных массивов любой глубины.",
+  "description": "Раскрытие произвольно вложенных массивов без использования встроенного Array.prototype.flat(Infinity).",
+  "keyConcepts": [
+    "Recursion",
+    "Stack Traversal",
+    "Arrays"
+  ],
+  "prerequisites": [
+    "arrays-and-functions"
+  ],
+  "difficulty": "medium",
+  "tags": [
+    "#interview",
+    "#flatten-deep",
+    "#recursion"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "interview-flatten-deep",
+    "title": "Interview 06: flattenDeep",
+    "testSuite": "task-interview-06-flatten-deep.test.js"
+  }
+}

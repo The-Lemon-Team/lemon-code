@@ -1,0 +1,30 @@
+{
+  "id": "closures-and-currying",
+  "clusterId": "js-core",
+  "order": 2,
+  "title": "Замыкания и каррирование",
+  "summary": "Лексическая область видимости, мемоизация, compose и curry.",
+  "description": "Глубокое понимание замыканий (closures), сохранения состояния между вызовами, частичного применения аргументов, каррирования функций произвольной арности и функциональной композиции.",
+  "keyConcepts": [
+    "Closures",
+    "Lexical Scope",
+    "Currying",
+    "Function Composition"
+  ],
+  "prerequisites": [
+    "arrays-and-functions"
+  ],
+  "difficulty": "medium",
+  "tags": [
+    "#js",
+    "#closures",
+    "#currying",
+    "#fp"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "js-core-closures",
+    "title": "Замыкания, мемоизация и каррирование",
+    "testSuite": "task-02-intermediate.test.js"
+  }
+}

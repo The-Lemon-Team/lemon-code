@@ -1,0 +1,28 @@
+{
+  "id": "algo-sliding-window",
+  "clusterId": "algorithms",
+  "order": 3,
+  "title": "Скользящее окно и два указателя",
+  "summary": "Линейные проходы по массивам и строкам за O(n).",
+  "description": "Паттерны Sliding Window (окно фиксированной и переменной длины) и Two Pointers для поиска подмассивов/подстрок с заданными ограничениями без квадратичного перебора.",
+  "keyConcepts": [
+    "Sliding Window",
+    "Two Pointers",
+    "O(n) Time"
+  ],
+  "prerequisites": [
+    "arrays-and-functions"
+  ],
+  "difficulty": "medium",
+  "tags": [
+    "#algo",
+    "#sliding-window",
+    "#two-pointers"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "algo-sliding-window",
+    "title": "Алгоритмы: Скользящее окно и два указателя",
+    "testSuite": "task-25-algorithms-sliding-window.test.js"
+  }
+}

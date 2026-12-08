@@ -1,0 +1,29 @@
+{
+  "id": "promise-pool",
+  "clusterId": "async-concurrency",
+  "order": 4,
+  "title": "Пул параллельных промисов (Promise Pool)",
+  "summary": "Ограничение числа одновременных воркеров с сохранением порядка результатов.",
+  "description": "Паттерн ограниченного параллелизма: запуск фабрик промисов с лимитом concurrency, немедленный подхват следующей задачи при освобождении слота и сохранение исходного порядка индексов.",
+  "keyConcepts": [
+    "Concurrency Limit",
+    "Worker Pool",
+    "Result Ordering"
+  ],
+  "prerequisites": [
+    "async-series-pipeline"
+  ],
+  "difficulty": "hard",
+  "tags": [
+    "#js",
+    "#async",
+    "#concurrency",
+    "#pool"
+  ],
+  "source": "async-challenges",
+  "task": {
+    "id": "async-promise-pool",
+    "title": "Пул параллельных промисов (promisePool)",
+    "testSuite": "solution.test.js"
+  }
+}

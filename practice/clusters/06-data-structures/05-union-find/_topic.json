@@ -1,0 +1,29 @@
+{
+  "id": "ds-union-find",
+  "clusterId": "data-structures",
+  "order": 5,
+  "title": "Система непересекающихся множеств (Union-Find)",
+  "summary": "Сжатие путей (path compression) и объединение по рангу.",
+  "description": "Реализация Disjoint Set Union (find, union, connected) с оптимизациями path compression и union by rank для проверки связности графов за почти O(1).",
+  "keyConcepts": [
+    "Union-Find",
+    "Disjoint Set",
+    "Path Compression",
+    "Union by Rank"
+  ],
+  "prerequisites": [
+    "ds-graph"
+  ],
+  "difficulty": "hard",
+  "tags": [
+    "#ds",
+    "#union-find",
+    "#disjoint-set"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "ds-union-find",
+    "title": "Структура данных: Disjoint Set (Union-Find)",
+    "testSuite": "task-30-data-structures-union-find.test.js"
+  }
+}

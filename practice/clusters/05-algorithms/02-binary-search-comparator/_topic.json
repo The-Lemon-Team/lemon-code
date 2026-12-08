@@ -1,0 +1,28 @@
+{
+  "id": "algo-binary-search-comparator",
+  "clusterId": "algorithms",
+  "order": 2,
+  "title": "Бинарный поиск с компаратором (trekhleb)",
+  "summary": "Универсальный binarySearch для примитивов и объектов с comparatorCallback.",
+  "description": "Адаптация задачи из js-algorithms (по мотивам trekhleb/javascript-algorithms): универсальный бинарный поиск с пользовательским компаратором для сортированных массивов объектов.",
+  "keyConcepts": [
+    "Comparator Callback",
+    "Generic Binary Search",
+    "Boundary Invariants"
+  ],
+  "prerequisites": [
+    "algo-binary-search"
+  ],
+  "difficulty": "easy",
+  "tags": [
+    "#algo",
+    "#binary-search",
+    "#js-algorithms"
+  ],
+  "source": "js-algorithms-binary",
+  "task": {
+    "id": "algo-binary-search-classic",
+    "title": "Binary Search с компаратором (js-algorithms)",
+    "testSuite": "binarySearch.test.js"
+  }
+}

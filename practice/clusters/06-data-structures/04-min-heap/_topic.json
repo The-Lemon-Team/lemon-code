@@ -1,0 +1,29 @@
+{
+  "id": "ds-min-heap",
+  "clusterId": "data-structures",
+  "order": 4,
+  "title": "Двоичная куча (MinHeap)",
+  "summary": "Очередь с приоритетом, siftUp / siftDown и извлечение минимума за O(log n).",
+  "description": "Хранение бинарной кучи в плоском массиве, операции insert, extractMin, peek и heapify за линейное время для приоритетных очередей и задач k-наименьших.",
+  "keyConcepts": [
+    "MinHeap",
+    "Priority Queue",
+    "siftUp / siftDown",
+    "O(log n)"
+  ],
+  "prerequisites": [
+    "arrays-and-functions"
+  ],
+  "difficulty": "hard",
+  "tags": [
+    "#ds",
+    "#minheap",
+    "#priority-queue"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "ds-min-heap",
+    "title": "Структура данных: MinHeap",
+    "testSuite": "task-29-data-structures-minheap.test.js"
+  }
+}

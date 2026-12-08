@@ -1,0 +1,28 @@
+{
+  "id": "arrays-and-functions",
+  "clusterId": "js-core",
+  "order": 1,
+  "title": "Массивы и чистые функции",
+  "summary": "Иммутабельные преобразования filter/map/sort без мутации входа.",
+  "description": "Отработка базовых методов массивов высшего порядка (filter, map, sort), защита от мутации исходных данных, обработка краевых случаев (пустые массивы, отрицательные числа).",
+  "keyConcepts": [
+    "Array.prototype.filter",
+    "map",
+    "sort comparator",
+    "Immutability"
+  ],
+  "prerequisites": [],
+  "difficulty": "easy",
+  "tags": [
+    "#js",
+    "#arrays",
+    "#functions",
+    "#basics"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "js-core-arrays",
+    "title": "Массивы и чистые функции (processNumbers)",
+    "testSuite": "task-01-basic.test.js"
+  }
+}

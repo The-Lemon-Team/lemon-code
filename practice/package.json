@@ -1,0 +1,30 @@
+{
+  "name": "lemon-code-practice",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Structured JavaScript, TypeScript, Algorithms & Data Structures test laboratory for Lemon Code",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "spec:generate": "node scripts/generate-tasks.js",
+    "check": "node scripts/run-tests.js",
+    "check:local": "node scripts/run-tests.js --no-webhook"
+  },
+  "dependencies": {
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.1.0",
+    "@testing-library/react": "^14.0.0",
+    "@types/jest": "^29.5.14",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "identity-obj-proxy": "^3.0.0",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "ts-jest": "^29.2.5",
+    "typescript": "^5.5.2"
+  }
+}

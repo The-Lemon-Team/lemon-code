@@ -1,0 +1,29 @@
+{
+  "id": "ts-complex-mapped-types",
+  "clusterId": "typescript",
+  "order": 8,
+  "title": "Продвинутые Mapped Types и перераспределение ключей",
+  "summary": "Key Remapping (as), модификаторы +/-readonly и сложные DTO-трансформации.",
+  "description": "Комбинированное применение key remapping, фильтрации свойств по типу значения, создания getter/setter-обёрток и условного изменения модификаторов.",
+  "keyConcepts": [
+    "Key Remapping (as)",
+    "Modifiers (+/-)",
+    "Complex Mapped Types"
+  ],
+  "prerequisites": [
+    "ts-recursive-types",
+    "ts-template-literal-types"
+  ],
+  "difficulty": "hard",
+  "tags": [
+    "#ts",
+    "#complex-types",
+    "#mapped-types"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "ts-complex-mapped",
+    "title": "TypeScript: Сложные Mapped Types",
+    "testSuite": "task-20-typescript-complex-types.test.ts"
+  }
+}

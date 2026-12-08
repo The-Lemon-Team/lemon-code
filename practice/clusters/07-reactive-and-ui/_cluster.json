@@ -1,0 +1,13 @@
+{
+  "id": "reactive-ui",
+  "order": 7,
+  "title": "Реактивность и UI (React / RxJS)",
+  "subtitle": "Кастомные хуки, Context, мемоизация и реактивные потоки RxJS",
+  "description": "Практика реактивных интерфейсов и потоков событий: кастомные React-хуки (useLocalStorage, useDebounce), оптимизация рендеринга (Context, React.memo, useMemo) и операторы RxJS (debounceTime, switchMap, retry).",
+  "icon": "widgets",
+  "color": "#db2777",
+  "prerequisites": [
+    "async-concurrency",
+    "typescript"
+  ]
+}

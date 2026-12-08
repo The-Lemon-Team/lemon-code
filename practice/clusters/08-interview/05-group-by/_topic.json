@@ -1,0 +1,28 @@
+{
+  "id": "interview-group-by",
+  "clusterId": "interview",
+  "order": 5,
+  "title": "Group By (группировка коллекций)",
+  "summary": "Группировка элементов по ключу-строке или функции-селектору.",
+  "description": "Универсальная функция groupBy(items, keyOrFn) без мутации элементов и с поддержкой прототипно-безопасного результата.",
+  "keyConcepts": [
+    "Aggregation",
+    "Higher-Order Functions",
+    "Reducer"
+  ],
+  "prerequisites": [
+    "arrays-and-functions"
+  ],
+  "difficulty": "medium",
+  "tags": [
+    "#interview",
+    "#group-by",
+    "#arrays"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "interview-group-by",
+    "title": "Interview 05: groupBy",
+    "testSuite": "task-interview-05-group-by.test.js"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ts-recursive-types",
+  "clusterId": "typescript",
+  "order": 6,
+  "title": "Рекурсивные типы и Type-level Programming",
+  "summary": "Глубокий обход вложенных структур, DeepPartial, Flatten и Path-ключи.",
+  "description": "Построение рекурсивных определений типов для деревьев, JSON-схем, вложенных путей к свойствам (dot-notation paths) и глубокой трансформации объектов.",
+  "keyConcepts": [
+    "Recursive Types",
+    "infer",
+    "Dot Paths",
+    "Type-level Computation"
+  ],
+  "prerequisites": [
+    "ts-conditional-and-mapped-types"
+  ],
+  "difficulty": "hard",
+  "tags": [
+    "#ts",
+    "#recursive-types",
+    "#type-level"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "ts-recursive-types",
+    "title": "TypeScript: Recursive Types",
+    "testSuite": "task-14-typescript.test.ts"
+  }
+}

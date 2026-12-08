@@ -1,0 +1,30 @@
+{
+  "id": "objects-and-prototypes",
+  "clusterId": "js-core",
+  "order": 3,
+  "title": "Объекты, прототипы и EventEmitter",
+  "summary": "Прототипная цепочка, this-контекст и подписка на события.",
+  "description": "Работа с объектами, дескрипторами, прототипным наследованием и реализацией собственного EventEmitter (on, off, once, emit) с корректным управлением слушателями.",
+  "keyConcepts": [
+    "Prototypes",
+    "this binding",
+    "EventEmitter",
+    "Pub/Sub"
+  ],
+  "prerequisites": [
+    "closures-and-currying"
+  ],
+  "difficulty": "medium",
+  "tags": [
+    "#js",
+    "#objects",
+    "#prototypes",
+    "#events"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "js-core-objects",
+    "title": "Объекты, прототипы и EventEmitter",
+    "testSuite": "task-04-objects.test.js"
+  }
+}

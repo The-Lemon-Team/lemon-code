@@ -1,0 +1,29 @@
+{
+  "id": "promises-and-async-await",
+  "clusterId": "async-concurrency",
+  "order": 1,
+  "title": "Promise и async/await",
+  "summary": "Базовые асинхронные операции, обработка ошибок и параллельный fetch.",
+  "description": "Основы асинхронного программирования: создание Promise, async/await, обработка отказов через try/catch, комбинирование через Promise.all / Promise.race и таймауты.",
+  "keyConcepts": [
+    "Promise",
+    "async/await",
+    "Promise.all",
+    "Error Handling"
+  ],
+  "prerequisites": [
+    "closures-and-currying"
+  ],
+  "difficulty": "medium",
+  "tags": [
+    "#js",
+    "#async",
+    "#promises"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "async-promises",
+    "title": "Асинхронный JS: Promise и async/await",
+    "testSuite": "task-03-async.test.js"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "ds-lru-cache",
+  "clusterId": "data-structures",
+  "order": 6,
+  "title": "LRU Cache (Least Recently Used)",
+  "summary": "Вытеснение давно неиспользуемых ключей за O(1) через Map / двусвязный список.",
+  "description": "Проектирование кэша фиксированной ёмкости с операциями get и put за O(1) и политикой вытеснения элемента, к которому обращались дольше всего.",
+  "keyConcepts": [
+    "LRU Cache",
+    "O(1) get/put",
+    "Map Ordering",
+    "Doubly Linked List"
+  ],
+  "prerequisites": [
+    "objects-and-prototypes"
+  ],
+  "difficulty": "hard",
+  "tags": [
+    "#ds",
+    "#lru-cache",
+    "#interview",
+    "#cache"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "ds-lru-cache",
+    "title": "LRU Cache за O(1)",
+    "testSuite": "task-interview-07-lru-cache.test.js"
+  }
+}

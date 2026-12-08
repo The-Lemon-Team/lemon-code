@@ -1,0 +1,31 @@
+{
+  "id": "workers-and-rate-limiter",
+  "clusterId": "async-concurrency",
+  "order": 8,
+  "title": "Worker Threads и Rate Limiter",
+  "summary": "Вычисления в воркерах и ограничение пропускной способности (Token Bucket).",
+  "description": "Системная конкурентность в Node.js/JS: вынос CPU-интенсивных задач за пределы главного потока и алгоритмы rate limiting для защиты ресурсов.",
+  "keyConcepts": [
+    "Worker Threads",
+    "Rate Limiter",
+    "Token Bucket",
+    "Concurrency"
+  ],
+  "prerequisites": [
+    "promise-pool",
+    "abort-controller"
+  ],
+  "difficulty": "hard",
+  "tags": [
+    "#js",
+    "#workers",
+    "#rate-limiter",
+    "#concurrency"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "async-workers-limiter",
+    "title": "Worker Threads и Rate Limiter",
+    "testSuite": "task-36-workers-and-limiter.test.cjs"
+  }
+}

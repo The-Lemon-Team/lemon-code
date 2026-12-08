@@ -1,0 +1,29 @@
+{
+  "id": "ui-react-context",
+  "clusterId": "reactive-ui",
+  "order": 2,
+  "title": "React: Context API и оптимизация рендера",
+  "summary": "ThemeProvider, React.memo, useMemo и изоляция перерисовок.",
+  "description": "Управление глобальной темой через React Context API и предотвращение лишних ререндеров дочернего дерева с помощью React.memo и useMemo.",
+  "keyConcepts": [
+    "Context API",
+    "React.memo",
+    "useMemo",
+    "Render Optimization"
+  ],
+  "prerequisites": [
+    "ui-react-hooks"
+  ],
+  "difficulty": "medium",
+  "tags": [
+    "#react",
+    "#context-api",
+    "#performance"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "ui-react-context",
+    "title": "React: Context API и Performance Optimization",
+    "testSuite": "task-17-react.test.tsx"
+  }
+}

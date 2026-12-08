@@ -1,0 +1,830 @@
+{
+  "$schema": "https://lemon.actions/schemas/test-results.v2.json",
+  "version": "2.0",
+  "timestamp": "2026-12-08T13:25:32.185Z",
+  "runner": "lemon-code-jest",
+  "totalDurationMs": 19377,
+  "summary": {
+    "totalTasks": 51,
+    "completedTasks": 37,
+    "failedTasks": 14,
+    "stubTasks": 0,
+    "totalTests": 309,
+    "passedTests": 299,
+    "failedTests": 10
+  },
+  "results": [
+    {
+      "taskId": "js-core-arrays",
+      "topicId": "arrays-and-functions",
+      "clusterId": "js-core",
+      "status": "PASSED",
+      "tests": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 42,
+      "logs": []
+    },
+    {
+      "taskId": "js-core-closures",
+      "topicId": "closures-and-currying",
+      "clusterId": "js-core",
+      "status": "PASSED",
+      "tests": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 52,
+      "logs": []
+    },
+    {
+      "taskId": "js-core-objects",
+      "topicId": "objects-and-prototypes",
+      "clusterId": "js-core",
+      "status": "PASSED",
+      "tests": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 52,
+      "logs": []
+    },
+    {
+      "taskId": "js-core-tagged-templates",
+      "topicId": "tagged-templates",
+      "clusterId": "js-core",
+      "status": "PASSED",
+      "tests": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 42,
+      "logs": []
+    },
+    {
+      "taskId": "async-promises",
+      "topicId": "promises-and-async-await",
+      "clusterId": "async-concurrency",
+      "status": "PASSED",
+      "tests": {
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 3081,
+      "logs": []
+    },
+    {
+      "taskId": "async-timers-queues",
+      "topicId": "debounce-throttle-and-queues",
+      "clusterId": "async-concurrency",
+      "status": "PASSED",
+      "tests": {
+        "total": 8,
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 981,
+      "logs": []
+    },
+    {
+      "taskId": "async-series-pipeline",
+      "topicId": "async-series-pipeline",
+      "clusterId": "async-concurrency",
+      "status": "PASSED",
+      "tests": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 122,
+      "logs": []
+    },
+    {
+      "taskId": "async-promise-pool",
+      "topicId": "promise-pool",
+      "clusterId": "async-concurrency",
+      "status": "PASSED",
+      "tests": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 214,
+      "logs": []
+    },
+    {
+      "taskId": "async-retry-backoff",
+      "topicId": "retry-exponential-backoff",
+      "clusterId": "async-concurrency",
+      "status": "PASSED",
+      "tests": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 379,
+      "logs": []
+    },
+    {
+      "taskId": "async-deferred-promise",
+      "topicId": "deferred-promise",
+      "clusterId": "async-concurrency",
+      "status": "PASSED",
+      "tests": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 38,
+      "logs": []
+    },
+    {
+      "taskId": "async-abort-controller",
+      "topicId": "abort-controller",
+      "clusterId": "async-concurrency",
+      "status": "PASSED",
+      "tests": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 241,
+      "logs": []
+    },
+    {
+      "taskId": "async-workers-limiter",
+      "topicId": "workers-and-rate-limiter",
+      "clusterId": "async-concurrency",
+      "status": "FAILED",
+      "tests": {
+        "total": 6,
+        "passed": 5,
+        "failed": 1,
+        "skipped": 0
+      },
+      "durationMs": 5584,
+      "logs": [
+        {
+          "test": "Task 36: Web Workers (worker_threads) + limiter createConcurrencyLimiter limits parallel execution",
+          "error": "Error: thrown: \"Exceeded timeout of 5000 ms for a test.; Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout.\""
+        }
+      ]
+    },
+    {
+      "taskId": "adv-proxy-reflect",
+      "topicId": "proxy-and-reflect",
+      "clusterId": "advanced-js",
+      "status": "PASSED",
+      "tests": {
+        "total": 24,
+        "passed": 24,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 222,
+      "logs": []
+    },
+    {
+      "taskId": "adv-weakmap-symbol",
+      "topicId": "weakmap-weakset-symbol",
+      "clusterId": "advanced-js",
+      "status": "PASSED",
+      "tests": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 48,
+      "logs": []
+    },
+    {
+      "taskId": "adv-generators",
+      "topicId": "generators-and-iterators",
+      "clusterId": "advanced-js",
+      "status": "FAILED",
+      "tests": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 0,
+      "logs": [
+        {
+          "test": "suite_error",
+          "error": "  ● Test suite failed to run\n\n    A jest worker process (pid=24568) was terminated by another process: signal=SIGTERM, exitCode=null. Operating system logs may contain more information on why this occurred.\n\n      at ChildProcessWorker._onExit (node_modules/jest-worker/build/workers/ChildProcessWorker.js:370:23)\n"
+        }
+      ]
+    },
+    {
+      "taskId": "adv-async-iterables",
+      "topicId": "async-iterables",
+      "clusterId": "advanced-js",
+      "status": "PASSED",
+      "tests": {
+        "total": 19,
+        "passed": 19,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 100,
+      "logs": []
+    },
+    {
+      "taskId": "adv-weakref",
+      "topicId": "weakref-and-finalization",
+      "clusterId": "advanced-js",
+      "status": "PASSED",
+      "tests": {
+        "total": 11,
+        "passed": 11,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 55,
+      "logs": []
+    },
+    {
+      "taskId": "adv-binary-arrays",
+      "topicId": "binary-and-typed-arrays",
+      "clusterId": "advanced-js",
+      "status": "PASSED",
+      "tests": {
+        "total": 8,
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 45,
+      "logs": []
+    },
+    {
+      "taskId": "adv-intl-regexp",
+      "topicId": "intl-and-regexp",
+      "clusterId": "advanced-js",
+      "status": "PASSED",
+      "tests": {
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 63,
+      "logs": []
+    },
+    {
+      "taskId": "ts-types-interfaces",
+      "topicId": "ts-types-and-interfaces",
+      "clusterId": "typescript",
+      "status": "PASSED",
+      "tests": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 1196,
+      "logs": []
+    },
+    {
+      "taskId": "ts-generics",
+      "topicId": "ts-generics-and-utilities",
+      "clusterId": "typescript",
+      "status": "PASSED",
+      "tests": {
+        "total": 19,
+        "passed": 19,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 1129,
+      "logs": []
+    },
+    {
+      "taskId": "ts-conditional-mapped",
+      "topicId": "ts-conditional-and-mapped-types",
+      "clusterId": "typescript",
+      "status": "FAILED",
+      "tests": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 0,
+      "logs": [
+        {
+          "test": "suite_error",
+          "error": "  ● Test suite failed to run\n\n    clusters/04-typescript/03-conditional-and-mapped-types/task-08-typescript.test.ts:70:28 - error TS2769: No overload matches this call.\n      Overload 1 of 2, '(o: {}): string[]', gave the following error.\n        Argument of type 'T' is not assignable to parameter of type '{}'.\n      Overload 2 of 2, '(o: object): string[]', gave the following error."
+        }
+      ]
+    },
+    {
+      "taskId": "ts-unions-guards",
+      "topicId": "ts-unions-and-type-guards",
+      "clusterId": "typescript",
+      "status": "FAILED",
+      "tests": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 0,
+      "logs": [
+        {
+          "test": "suite_error",
+          "error": "  ● Test suite failed to run\n\n    clusters/04-typescript/04-unions-and-type-guards/task-09-typescript.test.ts:142:18 - error TS7006: Parameter 'value' implicitly has an 'any' type.\n\n    142                 (value) => { calledValue = value; },\n                         ~~~~~"
+        }
+      ]
+    },
+    {
+      "taskId": "ts-template-literals",
+      "topicId": "ts-template-literal-types",
+      "clusterId": "typescript",
+      "status": "FAILED",
+      "tests": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 0,
+      "logs": [
+        {
+          "test": "suite_error",
+          "error": "  ● Test suite failed to run\n\n    clusters/04-typescript/05-template-literal-types/task-13-typescript.test.ts:3:53 - error TS2306: File 'C:/Users/Ilege/projects/LemonStack/lemon-code/practice/clusters/04-typescript/05-template-literal-types/task-13-typescript.ts' is not a module.\n\n    3 import { TemplateLiteral, StringManipulation } from './task-13-typescript';\n                                                          ~~~~~~~~~~~~~~~~~~~~~~"
+        }
+      ]
+    },
+    {
+      "taskId": "ts-recursive-types",
+      "topicId": "ts-recursive-types",
+      "clusterId": "typescript",
+      "status": "FAILED",
+      "tests": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 0,
+      "logs": [
+        {
+          "test": "suite_error",
+          "error": "  ● Test suite failed to run\n\n    clusters/04-typescript/06-recursive-types/task-14-typescript.test.ts:8:16 - error TS2304: Cannot find name 'TemplateLiteral'.\n\n    8         expect(TemplateLiteral).toBeDefined();\n                     ~~~~~~~~~~~~~~~"
+        }
+      ]
+    },
+    {
+      "taskId": "ts-branded-types",
+      "topicId": "ts-branded-types",
+      "clusterId": "typescript",
+      "status": "FAILED",
+      "tests": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 0,
+      "logs": [
+        {
+          "test": "suite_error",
+          "error": "  ● Test suite failed to run\n\n    clusters/04-typescript/07-branded-types/task-15-typescript.test.ts:8:16 - error TS2304: Cannot find name 'TemplateLiteral'.\n\n    8         expect(TemplateLiteral).toBeDefined();\n                     ~~~~~~~~~~~~~~~"
+        }
+      ]
+    },
+    {
+      "taskId": "ts-complex-mapped",
+      "topicId": "ts-complex-mapped-types",
+      "clusterId": "typescript",
+      "status": "FAILED",
+      "tests": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 0,
+      "logs": [
+        {
+          "test": "suite_error",
+          "error": "  ● Test suite failed to run\n\n    clusters/04-typescript/08-complex-mapped-types/task-20-typescript-complex-types.test.ts:22:14 - error TS18046: 'x' is of type 'unknown'.\n\n    22       expect(x.b).toBe('x');\n                    ~"
+        }
+      ]
+    },
+    {
+      "taskId": "algo-binary-search",
+      "topicId": "algo-binary-search",
+      "clusterId": "algorithms",
+      "status": "FAILED",
+      "tests": {
+        "total": 11,
+        "passed": 4,
+        "failed": 7,
+        "skipped": 0
+      },
+      "durationMs": 64,
+      "logs": [
+        {
+          "test": "Task 24: Алгоритмы — бинарный поиск findFirst возвращает индекс первого вхождения",
+          "error": "Error: expect(received).toBe(expected) // Object.is equality; Expected: 1; Received: undefined"
+        },
+        {
+          "test": "Task 24: Алгоритмы — бинарный поиск findFirst возвращает -1 если не найден",
+          "error": "Error: expect(received).toBe(expected) // Object.is equality; Expected: -1; Received: undefined"
+        },
+        {
+          "test": "Task 24: Алгоритмы — бинарный поиск findLast возвращает индекс последнего вхождения",
+          "error": "Error: expect(received).toBe(expected) // Object.is equality; Expected: 3; Received: undefined"
+        },
+        {
+          "test": "Task 24: Алгоритмы — бинарный поиск findLast возвращает -1 если не найден",
+          "error": "Error: expect(received).toBe(expected) // Object.is equality; Expected: -1; Received: undefined"
+        },
+        {
+          "test": "Task 24: Алгоритмы — бинарный поиск searchInRotatedSorted находит в сдвинутом массиве",
+          "error": "Error: expect(received).toBe(expected) // Object.is equality; Expected: 3; Received: undefined"
+        },
+        {
+          "test": "Task 24: Алгоритмы — бинарный поиск searchInRotatedSorted возвращает -1 если не найден",
+          "error": "Error: expect(received).toBe(expected) // Object.is equality; Expected: -1; Received: undefined"
+        },
+        {
+          "test": "Task 24: Алгоритмы — бинарный поиск searchInRotatedSorted работает без сдвига",
+          "error": "Error: expect(received).toBe(expected) // Object.is equality; Expected: 1; Received: undefined"
+        }
+      ]
+    },
+    {
+      "taskId": "algo-binary-search-classic",
+      "topicId": "algo-binary-search-comparator",
+      "clusterId": "algorithms",
+      "status": "PASSED",
+      "tests": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 44,
+      "logs": []
+    },
+    {
+      "taskId": "algo-sliding-window",
+      "topicId": "algo-sliding-window",
+      "clusterId": "algorithms",
+      "status": "PASSED",
+      "tests": {
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 43,
+      "logs": []
+    },
+    {
+      "taskId": "algo-bubble-sort",
+      "topicId": "algo-bubble-sort",
+      "clusterId": "algorithms",
+      "status": "PASSED",
+      "tests": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 37,
+      "logs": []
+    },
+    {
+      "taskId": "algo-dp",
+      "topicId": "algo-dp",
+      "clusterId": "algorithms",
+      "status": "PASSED",
+      "tests": {
+        "total": 11,
+        "passed": 11,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 43,
+      "logs": []
+    },
+    {
+      "taskId": "algo-graphs-bfs-dfs",
+      "topicId": "algo-graphs",
+      "clusterId": "algorithms",
+      "status": "PASSED",
+      "tests": {
+        "total": 8,
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 49,
+      "logs": []
+    },
+    {
+      "taskId": "algo-binary-tree",
+      "topicId": "algo-binary-tree",
+      "clusterId": "algorithms",
+      "status": "FAILED",
+      "tests": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 0,
+      "logs": [
+        {
+          "test": "suite_error",
+          "error": "  ● Test suite failed to run\n\n    Cannot find module '../task-32/task-32-binary-tree-structure' from 'clusters/05-algorithms/07-binary-tree-algorithms/task-33-binary-tree-algorithms.test.js'\n\n       9 |   isBST,\n      10 | } = require('./task-33-binary-tree-algorithms');"
+        }
+      ]
+    },
+    {
+      "taskId": "ds-graph-structure",
+      "topicId": "ds-graph",
+      "clusterId": "data-structures",
+      "status": "PASSED",
+      "tests": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 142,
+      "logs": []
+    },
+    {
+      "taskId": "ds-bst",
+      "topicId": "ds-bst",
+      "clusterId": "data-structures",
+      "status": "PASSED",
+      "tests": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 43,
+      "logs": []
+    },
+    {
+      "taskId": "ds-trie",
+      "topicId": "ds-trie",
+      "clusterId": "data-structures",
+      "status": "PASSED",
+      "tests": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 43,
+      "logs": []
+    },
+    {
+      "taskId": "ds-min-heap",
+      "topicId": "ds-min-heap",
+      "clusterId": "data-structures",
+      "status": "PASSED",
+      "tests": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 39,
+      "logs": []
+    },
+    {
+      "taskId": "ds-union-find",
+      "topicId": "ds-union-find",
+      "clusterId": "data-structures",
+      "status": "PASSED",
+      "tests": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 47,
+      "logs": []
+    },
+    {
+      "taskId": "ds-lru-cache",
+      "topicId": "ds-lru-cache",
+      "clusterId": "data-structures",
+      "status": "PASSED",
+      "tests": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 50,
+      "logs": []
+    },
+    {
+      "taskId": "ds-lfu-cache",
+      "topicId": "ds-lfu-cache",
+      "clusterId": "data-structures",
+      "status": "PASSED",
+      "tests": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 44,
+      "logs": []
+    },
+    {
+      "taskId": "ui-react-hooks",
+      "topicId": "ui-react-hooks",
+      "clusterId": "reactive-ui",
+      "status": "FAILED",
+      "tests": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 0,
+      "logs": [
+        {
+          "test": "suite_error",
+          "error": "  ● Test suite failed to run\n\n    Jest encountered an unexpected token\n\n    Jest failed to parse a file. This happens e.g. when your code or its dependencies use non-standard JavaScript syntax, or when Jest is not configured to support such syntax.\n"
+        }
+      ]
+    },
+    {
+      "taskId": "ui-react-context",
+      "topicId": "ui-react-context",
+      "clusterId": "reactive-ui",
+      "status": "FAILED",
+      "tests": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 0,
+      "logs": [
+        {
+          "test": "suite_error",
+          "error": "  ● Test suite failed to run\n\n    Jest encountered an unexpected token\n\n    Jest failed to parse a file. This happens e.g. when your code or its dependencies use non-standard JavaScript syntax, or when Jest is not configured to support such syntax.\n"
+        }
+      ]
+    },
+    {
+      "taskId": "ui-rxjs-streams",
+      "topicId": "ui-rxjs-streams",
+      "clusterId": "reactive-ui",
+      "status": "FAILED",
+      "tests": {
+        "total": 5,
+        "passed": 3,
+        "failed": 2,
+        "skipped": 0
+      },
+      "durationMs": 10595,
+      "logs": [
+        {
+          "test": "Task 18: RxJS практика retryWithBackoff retries with exponential backoff and eventually succeeds",
+          "error": "Error: thrown: \"Exceeded timeout of 5000 ms for a test.; Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout.\""
+        },
+        {
+          "test": "Task 18: RxJS практика retryWithBackoff throws after maxRetries exhausted",
+          "error": "Error: thrown: \"Exceeded timeout of 5000 ms for a test.; Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout.\""
+        }
+      ]
+    },
+    {
+      "taskId": "interview-two-sum-js",
+      "topicId": "interview-two-sum-js",
+      "clusterId": "interview",
+      "status": "PASSED",
+      "tests": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 43,
+      "logs": []
+    },
+    {
+      "taskId": "interview-chunk-array-js",
+      "topicId": "interview-chunk-array-js",
+      "clusterId": "interview",
+      "status": "PASSED",
+      "tests": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 42,
+      "logs": []
+    },
+    {
+      "taskId": "interview-two-sum-ts",
+      "topicId": "interview-two-sum-ts",
+      "clusterId": "interview",
+      "status": "PASSED",
+      "tests": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 48,
+      "logs": []
+    },
+    {
+      "taskId": "interview-chunk-array-ts",
+      "topicId": "interview-chunk-array-ts",
+      "clusterId": "interview",
+      "status": "PASSED",
+      "tests": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 45,
+      "logs": []
+    },
+    {
+      "taskId": "interview-group-by",
+      "topicId": "interview-group-by",
+      "clusterId": "interview",
+      "status": "PASSED",
+      "tests": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 36,
+      "logs": []
+    },
+    {
+      "taskId": "interview-flatten-deep",
+      "topicId": "interview-flatten-deep",
+      "clusterId": "interview",
+      "status": "PASSED",
+      "tests": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 44,
+      "logs": []
+    },
+    {
+      "taskId": "interview-merge-intervals",
+      "topicId": "interview-merge-intervals",
+      "clusterId": "interview",
+      "status": "FAILED",
+      "tests": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "durationMs": 0,
+      "logs": [
+        {
+          "test": "suite_error",
+          "error": "  ● Test suite failed to run\n\n    clusters/08-interview/07-merge-intervals/task-interview-08-merge-intervals.ts:20:61 - error TS2355: A function whose declared type is neither 'undefined', 'void', nor 'any' must return a value.\n\n    20 export function mergeIntervals(intervals: Interval[] = []): Interval[] {\n                                                                   ~~~~~~~~~~"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "intl-and-regexp",
+  "clusterId": "advanced-js",
+  "order": 7,
+  "title": "Intl API и продвинутые RegExp",
+  "summary": "Локализация чисел/дат/плюрализации и lookbehind/named groups.",
+  "description": "Интернационализация через Intl.NumberFormat, Intl.DateTimeFormat, Intl.PluralRules и продвинутые возможности регулярных выражений (именованные группы, lookbehind).",
+  "keyConcepts": [
+    "Intl.NumberFormat",
+    "Intl.DateTimeFormat",
+    "Named Groups",
+    "Lookbehind"
+  ],
+  "prerequisites": [
+    "arrays-and-functions"
+  ],
+  "difficulty": "medium",
+  "tags": [
+    "#js",
+    "#intl",
+    "#regexp",
+    "#i18n"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "adv-intl-regexp",
+    "title": "Intl API и продвинутые RegExp",
+    "testSuite": "task-23-advanced-js.test.js"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "interview-merge-intervals",
+  "clusterId": "interview",
+  "order": 7,
+  "title": "Merge Intervals (слияние интервалов)",
+  "summary": "Сортировка интервалов по началу и объединение пересечений (TypeScript).",
+  "description": "Классическая задача на сортировку интервалов [start, end] и линейное слияние перекрывающихся отрезков.",
+  "keyConcepts": [
+    "Intervals",
+    "Sorting",
+    "Greedy Merge"
+  ],
+  "prerequisites": [
+    "ts-types-and-interfaces",
+    "algo-sliding-window"
+  ],
+  "difficulty": "medium",
+  "tags": [
+    "#interview",
+    "#merge-intervals",
+    "#ts",
+    "#algo"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "interview-merge-intervals",
+    "title": "Interview 07: Merge Intervals (TS)",
+    "testSuite": "task-interview-08-merge-intervals.test.ts"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ts-types-and-interfaces",
+  "clusterId": "typescript",
+  "order": 1,
+  "title": "Типы и интерфейсы",
+  "summary": "Типизация объектов, опциональных полей и коллекций.",
+  "description": "Базовые приёмы статической типизации в TypeScript: interface vs type, строгая типизация функций фильтрации, группировки и преобразования пользователей.",
+  "keyConcepts": [
+    "interface",
+    "type alias",
+    "Optional Properties",
+    "Type Inference"
+  ],
+  "prerequisites": [
+    "arrays-and-functions"
+  ],
+  "difficulty": "easy",
+  "tags": [
+    "#ts",
+    "#types",
+    "#interfaces"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "ts-types-interfaces",
+    "title": "TypeScript: Типы и интерфейсы",
+    "testSuite": "task-06-typescript.test.ts"
+  }
+}

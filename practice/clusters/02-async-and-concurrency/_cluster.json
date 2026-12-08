@@ -1,0 +1,12 @@
+{
+  "id": "async-concurrency",
+  "order": 2,
+  "title": "Асинхронность и конкурентность",
+  "subtitle": "Promise, async/await, пулы воркеров, retry, отмена и rate limiting",
+  "description": "Полный цикл работы с асинхронным кодом в JS: Event Loop, цепочки промисов, последовательные и конкурентные пайплайны (Promise Pool), отказоустойчивость (Retry + Backoff), отложенные промисы, AbortSignal и многопоточность.",
+  "icon": "bolt",
+  "color": "#2563eb",
+  "prerequisites": [
+    "js-core"
+  ]
+}

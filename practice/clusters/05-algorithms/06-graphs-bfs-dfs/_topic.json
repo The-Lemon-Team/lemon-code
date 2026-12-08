@@ -1,0 +1,31 @@
+{
+  "id": "algo-graphs",
+  "clusterId": "algorithms",
+  "order": 6,
+  "title": "Алгоритмы на графах (BFS / DFS / Shortest Path)",
+  "summary": "Поиск кратчайшего пути, компоненты связности и проверка циклов.",
+  "description": "Представление графа списками смежности, поиск в ширину (BFS) и в глубину (DFS), поиск кратчайшего пути в невзвешенном графе, топологическая сортировка.",
+  "keyConcepts": [
+    "Adjacency List",
+    "BFS",
+    "DFS",
+    "Shortest Path",
+    "Cycle Detection"
+  ],
+  "prerequisites": [
+    "algo-sliding-window"
+  ],
+  "difficulty": "hard",
+  "tags": [
+    "#algo",
+    "#graphs",
+    "#bfs",
+    "#dfs"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "algo-graphs-bfs-dfs",
+    "title": "Алгоритмы: Графы (BFS, DFS, кратчайший путь)",
+    "testSuite": "task-27-algorithms-graphs.test.js"
+  }
+}

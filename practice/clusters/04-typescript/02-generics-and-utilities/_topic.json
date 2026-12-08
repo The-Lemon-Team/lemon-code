@@ -1,0 +1,29 @@
+{
+  "id": "ts-generics-and-utilities",
+  "clusterId": "typescript",
+  "order": 2,
+  "title": "Generics и Utility Types",
+  "summary": "Параметризованные типы, ограничения extends и встроенные утилиты.",
+  "description": "Создание переиспользуемых обобщённых функций и контейнеров с ограничениями типов (extends, keyof), использование Pick, Omit, Partial, Record.",
+  "keyConcepts": [
+    "Generics",
+    "keyof",
+    "Pick/Omit/Partial",
+    "Constraints"
+  ],
+  "prerequisites": [
+    "ts-types-and-interfaces"
+  ],
+  "difficulty": "medium",
+  "tags": [
+    "#ts",
+    "#generics",
+    "#utility-types"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "ts-generics",
+    "title": "TypeScript: Generics и Utility Types",
+    "testSuite": "task-07-typescript.test.ts"
+  }
+}

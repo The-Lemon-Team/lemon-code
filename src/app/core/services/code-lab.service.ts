@@ -4,114 +4,135 @@ import {
   Observable,
   catchError,
   combineLatest,
+  finalize,
   map,
   of,
   shareReplay,
-  switchMap,
   tap,
 } from 'rxjs';
 import {
+  CodeLabMetrics,
   CodeRepoView,
-  CodeTaskMeta,
-  CodeTaskView,
-  Flow,
-  FlowStatus,
+  CodeTaskRecord,
+  TaskEventRecord,
+  TaskStatusFilter,
+  TestRunRecord,
+  TopicClusterView,
+  TopicMapPayload,
+  TopicMapViewMode,
+  TopicNodeView,
 } from '../models/flow.models';
 import { ApiService } from './api.service';
-import { ProfileService } from './profile.service';
 
-export type TaskStatusFilter = 'ALL' | 'ACTIVE' | 'PASSED' | 'FAILED' | 'STUB';
+const EMPTY_MAP: TopicMapPayload = {
+  dbConnected: false,
+  dbError: null,
+  repos: [],
+  clusters: [],
+  topics: [],
+  tasks: [],
+  recentRuns: [],
+};
 
 @Injectable({ providedIn: 'root' })
 export class CodeLabService {
   private readonly api = inject(ApiService);
-  private readonly profileService = inject(ProfileService);
 
-  private readonly reposSubject = new BehaviorSubject<CodeRepoView[]>([]);
-  private readonly flowsSubject = new BehaviorSubject<Flow[]>([]);
-  private readonly selectedTagSubject = new BehaviorSubject<string | null>(null);
+  private readonly topicMapSubject = new BehaviorSubject<TopicMapPayload>(EMPTY_MAP);
   private readonly selectedRepoIdSubject = new BehaviorSubject<string | null>(null);
+  private readonly selectedClusterIdSubject = new BehaviorSubject<string | null>(null);
+  private readonly selectedTopicIdSubject = new BehaviorSubject<string | null>(null);
+  private readonly selectedTagSubject = new BehaviorSubject<string | null>(null);
   private readonly statusFilterSubject = new BehaviorSubject<TaskStatusFilter>('ALL');
+  private readonly searchQuerySubject = new BehaviorSubject<string>('');
+  private readonly viewModeSubject = new BehaviorSubject<TopicMapViewMode>('roadmap');
+  private readonly isRunningTestsSubject = new BehaviorSubject<boolean>(false);
+  private readonly lastRunnerOutputSubject = new BehaviorSubject<string | null>(null);
 
-  readonly repos$: Observable<CodeRepoView[]> = this.reposSubject.asObservable();
-  readonly selectedTag$: Observable<string | null> = this.selectedTagSubject.asObservable();
+  readonly topicMap$: Observable<TopicMapPayload> = this.topicMapSubject.asObservable();
   readonly selectedRepoId$: Observable<string | null> = this.selectedRepoIdSubject.asObservable();
+  readonly selectedClusterId$: Observable<string | null> = this.selectedClusterIdSubject.asObservable();
+  readonly selectedTopicId$: Observable<string | null> = this.selectedTopicIdSubject.asObservable();
+  readonly selectedTag$: Observable<string | null> = this.selectedTagSubject.asObservable();
   readonly statusFilter$: Observable<TaskStatusFilter> = this.statusFilterSubject.asObservable();
+  readonly searchQuery$: Observable<string> = this.searchQuerySubject.asObservable();
+  readonly viewMode$: Observable<TopicMapViewMode> = this.viewModeSubject.asObservable();
+  readonly isRunningTests$: Observable<boolean> = this.isRunningTestsSubject.asObservable();
+  readonly lastRunnerOutput$: Observable<string | null> = this.lastRunnerOutputSubject.asObservable();
 
-  /** Все задачи по программированию с извлеченными метаданными */
-  readonly allTasks$: Observable<CodeTaskView[]> = combineLatest([
-    this.flowsSubject,
-    this.reposSubject,
-  ]).pipe(
-    map(([flows, repos]) => {
-      const repoMap = new Map<string, string>();
-      for (const r of repos) {
-        repoMap.set(r.folderId, r.name);
-      }
-
-      return flows.map((f) => {
-        const meta = ((f.config as any)?.codeTask ?? {
-          id: f.id,
-          slug: f.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-          status: 'NEW',
-        }) as CodeTaskMeta;
-
-        const tags = Array.isArray(f.tags) ? f.tags.map((t: any) => t.tag?.name ?? t) : [];
-        const isActive = f.status === FlowStatus.ACTIVE || f.status === FlowStatus.PROCESSING;
-        const isPassed = meta.status === 'PASSED';
-        const isFailed = meta.status === 'FAILED';
-        const isStub = meta.status === 'STUB' || meta.status === 'NEW' || (meta.testsTotal === 0);
-
-        return {
-          flow: f,
-          meta,
-          tags,
-          isActive,
-          isPassed,
-          isFailed,
-          isStub,
-          repoName: f.folderId ? repoMap.get(f.folderId) : undefined,
-        } satisfies CodeTaskView;
-      });
-    }),
+  readonly dbStatus$ = this.topicMap$.pipe(
+    map((m) => ({ connected: m.dbConnected, error: m.dbError })),
     shareReplay({ bufferSize: 1, refCount: true }),
   );
 
-  /** Отфильтрованный список задач */
-  readonly filteredTasks$: Observable<CodeTaskView[]> = combineLatest([
-    this.allTasks$,
-    this.selectedTag$,
-    this.selectedRepoId$,
-    this.statusFilter$,
+  readonly repos$: Observable<CodeRepoView[]> = this.topicMap$.pipe(
+    map((m) => m.repos),
+    shareReplay({ bufferSize: 1, refCount: true }),
+  );
+
+  readonly clusters$: Observable<TopicClusterView[]> = this.topicMap$.pipe(
+    map((m) => m.clusters),
+    shareReplay({ bufferSize: 1, refCount: true }),
+  );
+
+  readonly topics$: Observable<TopicNodeView[]> = this.topicMap$.pipe(
+    map((m) => m.topics),
+    shareReplay({ bufferSize: 1, refCount: true }),
+  );
+
+  readonly allTasks$: Observable<CodeTaskRecord[]> = this.topicMap$.pipe(
+    map((m) => m.tasks),
+    shareReplay({ bufferSize: 1, refCount: true }),
+  );
+
+  readonly recentRuns$: Observable<TestRunRecord[]> = this.topicMap$.pipe(
+    map((m) => m.recentRuns),
+    shareReplay({ bufferSize: 1, refCount: true }),
+  );
+
+  readonly selectedTopic$: Observable<TopicNodeView | null> = combineLatest([
+    this.topics$,
+    this.selectedTopicId$,
   ]).pipe(
-    map(([tasks, tag, repoId, statusFilter]) => {
+    map(([topics, selectedId]) => topics.find((t) => t.id === selectedId) ?? topics[0] ?? null),
+    shareReplay({ bufferSize: 1, refCount: true }),
+  );
+
+  readonly filteredTasks$: Observable<CodeTaskRecord[]> = combineLatest([
+    this.allTasks$,
+    this.selectedClusterId$,
+    this.selectedTopicId$,
+    this.selectedTag$,
+    this.statusFilter$,
+    this.searchQuery$,
+  ]).pipe(
+    map(([tasks, clusterId, topicId, tag, statusFilter, query]) => {
+      const q = query.trim().toLowerCase();
       return tasks.filter((task) => {
-        if (repoId && task.flow.folderId !== repoId && task.meta.repoId !== repoId) {
-          return false;
+        if (clusterId && task.clusterId !== clusterId) return false;
+        if (topicId && task.topicId !== topicId) return false;
+        if (tag && !task.tags.includes(tag)) return false;
+
+        if (statusFilter === 'ACTIVE' && task.focusStatus !== 'ACTIVE') return false;
+        if (statusFilter === 'PASSED' && task.status !== 'PASSED') return false;
+        if (statusFilter === 'FAILED' && task.status !== 'FAILED') return false;
+        if (statusFilter === 'STUB' && task.status !== 'STUB' && task.status !== 'NEW') return false;
+
+        if (q) {
+          const hay = `${task.title} ${task.description} ${task.topicPath} ${task.tags.join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
         }
-
-        if (tag && !task.tags.includes(tag)) {
-          return false;
-        }
-
-        if (statusFilter === 'ACTIVE') return task.isActive;
-        if (statusFilter === 'PASSED') return task.isPassed;
-        if (statusFilter === 'FAILED') return task.isFailed;
-        if (statusFilter === 'STUB') return task.isStub;
-
         return true;
       });
     }),
     shareReplay({ bufferSize: 1, refCount: true }),
   );
 
-  /** Задача в фокусе (активный Mutex сессии) */
-  readonly activeTask$: Observable<CodeTaskView | null> = this.allTasks$.pipe(
-    map((tasks) => tasks.find((t) => t.isActive) ?? null),
+  readonly activeTask$: Observable<CodeTaskRecord | null> = this.allTasks$.pipe(
+    map((tasks) => tasks.find((t) => t.focusStatus === 'ACTIVE') ?? null),
     shareReplay({ bufferSize: 1, refCount: true }),
   );
 
-  /** Все доступные теги с количеством задач */
   readonly tagCloud$: Observable<Array<{ name: string; count: number }>> = this.allTasks$.pipe(
     map((tasks) => {
       const counts = new Map<string, number>();
@@ -127,39 +148,58 @@ export class CodeLabService {
     shareReplay({ bufferSize: 1, refCount: true }),
   );
 
-  /** Сводные KPI метрики */
-  readonly metrics$ = this.allTasks$.pipe(
+  readonly metrics$: Observable<CodeLabMetrics> = this.allTasks$.pipe(
     map((tasks) => {
       const total = tasks.length;
-      const active = tasks.filter((t) => t.isActive).length;
-      const passed = tasks.filter((t) => t.isPassed).length;
-      const failed = tasks.filter((t) => t.isFailed).length;
-      const stub = tasks.filter((t) => t.isStub).length;
-      return { total, active, passed, failed, stub };
+      const active = tasks.filter((t) => t.focusStatus === 'ACTIVE').length;
+      const passed = tasks.filter((t) => t.status === 'PASSED').length;
+      const failed = tasks.filter((t) => t.status === 'FAILED').length;
+      const stub = tasks.filter((t) => t.status === 'STUB' || t.status === 'NEW').length;
+      const testsTotal = tasks.reduce((acc, t) => acc + (t.testsTotal || 0), 0);
+      const testsPassed = tasks.reduce((acc, t) => acc + (t.testsPassed || 0), 0);
+      const completionPercent = total > 0 ? Math.round((passed / total) * 100) : 0;
+      return { total, active, passed, failed, stub, testsTotal, testsPassed, completionPercent };
     }),
     shareReplay({ bufferSize: 1, refCount: true }),
   );
 
   constructor() {
-    this.profileService.activeProfileId$
-      .pipe(
-        switchMap((profileId) => this.refreshAll(profileId)),
-      )
-      .subscribe();
+    this.refreshAll().subscribe();
   }
 
-  refreshAll(profileId?: string): Observable<unknown> {
-    const pId = profileId ?? this.profileService.currentProfileId;
-
-    return combineLatest([
-      this.api.getCodeRepos(pId).pipe(catchError(() => of([]))),
-      this.api.getFlows({ profileId: pId, scope: 'code' }).pipe(catchError(() => of([]))),
-    ]).pipe(
-      tap(([repos, flows]) => {
-        this.reposSubject.next(repos);
-        this.flowsSubject.next(flows);
+  refreshAll(repoId?: string | null): Observable<TopicMapPayload> {
+    const targetRepo = repoId === undefined ? this.selectedRepoIdSubject.value : repoId;
+    return this.api.getTopicMap(targetRepo).pipe(
+      catchError(() => of(EMPTY_MAP)),
+      tap((payload) => {
+        this.topicMapSubject.next(payload);
       }),
     );
+  }
+
+  setViewMode(mode: TopicMapViewMode): void {
+    this.viewModeSubject.next(mode);
+  }
+
+  selectRepo(repoId: string | null): void {
+    const next = this.selectedRepoIdSubject.value === repoId ? null : repoId;
+    this.selectedRepoIdSubject.next(next);
+    this.refreshAll(next).subscribe();
+  }
+
+  selectCluster(clusterId: string | null): void {
+    const next = this.selectedClusterIdSubject.value === clusterId ? null : clusterId;
+    this.selectedClusterIdSubject.next(next);
+    if (next && this.selectedTopicIdSubject.value) {
+      const currentTopic = this.topicMapSubject.value.topics.find((t) => t.id === this.selectedTopicIdSubject.value);
+      if (currentTopic && currentTopic.clusterId !== next) {
+        this.selectedTopicIdSubject.next(null);
+      }
+    }
+  }
+
+  selectTopic(topicId: string | null): void {
+    this.selectedTopicIdSubject.next(topicId);
   }
 
   selectTag(tag: string | null): void {
@@ -167,60 +207,26 @@ export class CodeLabService {
     this.selectedTagSubject.next(current === tag ? null : tag);
   }
 
-  selectRepo(repoId: string | null): void {
-    const current = this.selectedRepoIdSubject.value;
-    this.selectedRepoIdSubject.next(current === repoId ? null : repoId);
-  }
-
   setStatusFilter(filter: TaskStatusFilter): void {
     this.statusFilterSubject.next(filter);
   }
 
-  /**
-   * Начать решение задачи: переводит Mutex в ACTIVE и открывает сессию в flow_sessions
-   */
-  startTask(flowId: string): void {
-    this.api.updateFlowStatus(flowId, FlowStatus.ACTIVE).subscribe({
-      next: (updatedFlow) => {
-        this.updateLocalFlow(updatedFlow);
-        this.api
-          .appendFlowEvent(flowId, {
-            source: 'lemon-code-lab',
-            eventType: 'SESSION_STARTED',
-            payload: {
-              action: 'focus_started',
-              note: 'Разработчик взял задачу в работу (Mutex ACTIVE, сессия открыта)',
-            },
-          })
-          .subscribe();
-      },
+  setSearchQuery(query: string): void {
+    this.searchQuerySubject.next(query);
+  }
+
+  startTask(taskId: string): void {
+    this.api.setTaskFocus(taskId, 'ACTIVE').subscribe({
+      next: () => this.refreshAll().subscribe(),
     });
   }
 
-  /**
-   * Приостановить выполнение задачи: закрывает сессию
-   */
-  pauseTask(flowId: string): void {
-    this.api.updateFlowStatus(flowId, FlowStatus.INACTIVE).subscribe({
-      next: (updatedFlow) => {
-        this.updateLocalFlow(updatedFlow);
-        this.api
-          .appendFlowEvent(flowId, {
-            source: 'lemon-code-lab',
-            eventType: 'SESSION_PAUSED',
-            payload: {
-              action: 'focus_paused',
-              note: 'Сессия работы над задачей приостановлена',
-            },
-          })
-          .subscribe();
-      },
+  pauseTask(taskId: string): void {
+    this.api.setTaskFocus(taskId, 'INACTIVE').subscribe({
+      next: () => this.refreshAll().subscribe(),
     });
   }
 
-  /**
-   * Принудительная синхронизация тестов и спецификаций репозитория
-   */
   syncRepo(repoId: string): void {
     this.api.syncCodeRepo(repoId).subscribe({
       next: () => this.refreshAll().subscribe(),
@@ -228,39 +234,45 @@ export class CodeLabService {
     });
   }
 
-  /**
-   * Подключение новой папки с задачами через Менеджер
-   */
+  runTests(opts?: { clusterId?: string; filter?: string }): void {
+    const repos = this.topicMapSubject.value.repos;
+    const repoId = this.selectedRepoIdSubject.value || repos[0]?.id || 'repo-lemon-code-js';
+    if (this.isRunningTestsSubject.value) return;
+
+    this.isRunningTestsSubject.next(true);
+    this.api
+      .runCodeTests(repoId, opts)
+      .pipe(finalize(() => this.isRunningTestsSubject.next(false)))
+      .subscribe({
+        next: (res) => {
+          this.lastRunnerOutputSubject.next(res.output);
+          if (res.topicMap) {
+            this.topicMapSubject.next(res.topicMap);
+          } else {
+            this.refreshAll().subscribe();
+          }
+        },
+        error: () => {
+          this.refreshAll().subscribe();
+        },
+      });
+  }
+
   registerRepo(dto: {
     localPath: string;
     name?: string;
     defaultTags?: string[];
   }): Observable<CodeRepoView> {
-    return this.api
-      .registerCodeRepo({
-        ...dto,
-        profileId: this.profileService.currentProfileId,
-      })
-      .pipe(
-        tap(() => this.refreshAll().subscribe()),
-      );
+    return this.api.registerCodeRepo(dto).pipe(tap(() => this.refreshAll().subscribe()));
   }
 
-  /**
-   * Отключение репозитория
-   */
   unregisterRepo(repoId: string): void {
     this.api.unregisterCodeRepo(repoId).subscribe({
       next: () => this.refreshAll().subscribe(),
     });
   }
 
-  getTaskEvents(flowId: string) {
-    return this.api.getFlowEvents(flowId);
-  }
-
-  private updateLocalFlow(updated: Flow): void {
-    const flows = this.flowsSubject.value.map((f) => (f.id === updated.id ? updated : f));
-    this.flowsSubject.next(flows);
+  getTaskEvents(taskId: string): Observable<TaskEventRecord[]> {
+    return this.api.getTaskEvents(taskId);
   }
 }

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://lemon.actions/schemas/config.v1.json",
+  "name": "Lemon Code — JS Topic Map & Lab",
+  "repoId": "repo-lemon-code-js",
+  "defaultTags": [
+    "#js",
+    "#ts",
+    "#algorithms",
+    "#data-structures"
+  ],
+  "api": {
+    "baseUrl": "http://127.0.0.1:3070/api/code-tasks",
+    "webhookEnabled": true,
+    "timeoutMs": 2500
+  },
+  "watch": {
+    "tasksFile": ".lemon/tasks.json",
+    "resultsFile": ".lemon/results.json"
+  }
+}

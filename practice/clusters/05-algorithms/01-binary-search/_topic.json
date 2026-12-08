@@ -1,0 +1,28 @@
+{
+  "id": "algo-binary-search",
+  "clusterId": "algorithms",
+  "order": 1,
+  "title": "Бинарный поиск (Binary Search)",
+  "summary": "Поиск элемента, нижней/верхней границы и поиск по ответу за O(log n).",
+  "description": "Классический двоичный поиск в отсортированном массиве, поиск границ диапазона (lowerBound/upperBound), поиск в повёрнутом массиве и бинарный поиск по ответу.",
+  "keyConcepts": [
+    "Binary Search",
+    "Lower/Upper Bound",
+    "O(log n)",
+    "Search on Answer"
+  ],
+  "prerequisites": [
+    "arrays-and-functions"
+  ],
+  "difficulty": "medium",
+  "tags": [
+    "#algo",
+    "#binary-search"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "algo-binary-search",
+    "title": "Алгоритмы: Бинарный поиск",
+    "testSuite": "task-24-algorithms-binary-search.test.js"
+  }
+}

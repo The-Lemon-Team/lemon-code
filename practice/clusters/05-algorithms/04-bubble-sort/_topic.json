@@ -1,0 +1,29 @@
+{
+  "id": "algo-bubble-sort",
+  "clusterId": "algorithms",
+  "order": 4,
+  "title": "Сортировка пузырьком (Bubble Sort)",
+  "summary": "Сравнения с пользовательским компаратором без мутации исходного массива.",
+  "description": "Адаптация из js-algorithms: базовая сортировка обменами с ранним выходом при отсутствии перестановок и поддержкой функции-компаратора.",
+  "keyConcepts": [
+    "Sorting",
+    "Comparator",
+    "Early Exit",
+    "O(n^2)"
+  ],
+  "prerequisites": [
+    "arrays-and-functions"
+  ],
+  "difficulty": "easy",
+  "tags": [
+    "#algo",
+    "#sorting",
+    "#js-algorithms"
+  ],
+  "source": "js-algorithms-bubble",
+  "task": {
+    "id": "algo-bubble-sort",
+    "title": "Bubble Sort с компаратором (js-algorithms)",
+    "testSuite": "bubbleSort.test.js"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "algo-dp",
+  "clusterId": "algorithms",
+  "order": 5,
+  "title": "Динамическое программирование (DP)",
+  "summary": "Мемоизация, табуляция и оптимальная подструктура.",
+  "description": "Декомпозиция задач на перекрывающиеся подзадачи: переход от наивной рекурсии к мемоизации (top-down) и табличному DP (bottom-up) с оптимизацией памяти.",
+  "keyConcepts": [
+    "Memoization",
+    "Tabulation",
+    "State Transition",
+    "Optimal Substructure"
+  ],
+  "prerequisites": [
+    "algo-sliding-window"
+  ],
+  "difficulty": "hard",
+  "tags": [
+    "#algo",
+    "#dp",
+    "#dynamic-programming"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "algo-dp",
+    "title": "Алгоритмы: Динамическое программирование",
+    "testSuite": "task-26-algorithms-dp.test.js"
+  }
+}

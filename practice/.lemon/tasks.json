@@ -1,0 +1,3173 @@
+{
+  "$schema": "https://lemon.actions/schemas/tasks.v2.json",
+  "version": "2.0",
+  "repository": "lemon-code-js-practice",
+  "updatedAt": "2026-12-08T13:22:37.414Z",
+  "totalClusters": 8,
+  "totalTopics": 51,
+  "totalTasks": 51,
+  "clusters": [
+    {
+      "id": "js-core",
+      "folderPath": "clusters/01-js-core",
+      "order": 1,
+      "title": "Фундамент JavaScript",
+      "subtitle": "Массивы, замыкания, прототипы и шаблонные строки",
+      "description": "Базовые строительные блоки языка: иммутабельная обработка коллекций, лексическое окружение и замыкания, каррирование, прототипная модель наследования, событийный паттерн EventEmitter и тегированные шаблонные литералы.",
+      "icon": "javascript",
+      "color": "#d97706",
+      "prerequisites": [],
+      "topicIds": [
+        "arrays-and-functions",
+        "closures-and-currying",
+        "objects-and-prototypes",
+        "tagged-templates"
+      ],
+      "topicsCount": 4
+    },
+    {
+      "id": "async-concurrency",
+      "folderPath": "clusters/02-async-and-concurrency",
+      "order": 2,
+      "title": "Асинхронность и конкурентность",
+      "subtitle": "Promise, async/await, пулы воркеров, retry, отмена и rate limiting",
+      "description": "Полный цикл работы с асинхронным кодом в JS: Event Loop, цепочки промисов, последовательные и конкурентные пайплайны (Promise Pool), отказоустойчивость (Retry + Backoff), отложенные промисы, AbortSignal и многопоточность.",
+      "icon": "bolt",
+      "color": "#2563eb",
+      "prerequisites": [
+        "js-core"
+      ],
+      "topicIds": [
+        "promises-and-async-await",
+        "debounce-throttle-and-queues",
+        "async-series-pipeline",
+        "promise-pool",
+        "retry-exponential-backoff",
+        "deferred-promise",
+        "abort-controller",
+        "workers-and-rate-limiter"
+      ],
+      "topicsCount": 8
+    },
+    {
+      "id": "advanced-js",
+      "folderPath": "clusters/03-advanced-js-and-memory",
+      "order": 3,
+      "title": "Продвинутый JS, метапрограммирование и память",
+      "subtitle": "Proxy/Reflect, Weak-коллекции, генераторы, бинарные буферы и Intl",
+      "description": "Внутреннее устройство и продвинутые API ECMAScript: перехват операций через Proxy/Reflect, слабые ссылки и сборка мусора (WeakMap, WeakRef, FinalizationRegistry), ленивые и асинхронные итераторы, TypedArrays и Intl.",
+      "icon": "memory",
+      "color": "#7c3aed",
+      "prerequisites": [
+        "js-core"
+      ],
+      "topicIds": [
+        "proxy-and-reflect",
+        "weakmap-weakset-symbol",
+        "generators-and-iterators",
+        "async-iterables",
+        "weakref-and-finalization",
+        "binary-and-typed-arrays",
+        "intl-and-regexp"
+      ],
+      "topicsCount": 7
+    },
+    {
+      "id": "typescript",
+      "folderPath": "clusters/04-typescript",
+      "order": 4,
+      "title": "Система типов TypeScript",
+      "subtitle": "От интерфейсов и Generics до type-level программирования",
+      "description": "Последовательное освоение системы типов TypeScript: интерфейсы, дженерики, условные и mapped типы, discriminated unions, template literal types, рекурсивные и брендированные типы.",
+      "icon": "data_object",
+      "color": "#0284c7",
+      "prerequisites": [
+        "js-core"
+      ],
+      "topicIds": [
+        "ts-types-and-interfaces",
+        "ts-generics-and-utilities",
+        "ts-conditional-and-mapped-types",
+        "ts-unions-and-type-guards",
+        "ts-template-literal-types",
+        "ts-recursive-types",
+        "ts-branded-types",
+        "ts-complex-mapped-types"
+      ],
+      "topicsCount": 8
+    },
+    {
+      "id": "algorithms",
+      "folderPath": "clusters/05-algorithms",
+      "order": 5,
+      "title": "Алгоритмы",
+      "subtitle": "Поиск, два указателя, сортировки, ДП, графы и деревья",
+      "description": "Классические алгоритмические паттерны и оценка сложности (Big O): бинарный поиск по значению и ответу, скользящее окно, сортировка, динамическое программирование, обходы графов и бинарных деревьев.",
+      "icon": "route",
+      "color": "#059669",
+      "prerequisites": [
+        "js-core"
+      ],
+      "topicIds": [
+        "algo-binary-search",
+        "algo-binary-search-comparator",
+        "algo-sliding-window",
+        "algo-bubble-sort",
+        "algo-dp",
+        "algo-graphs",
+        "algo-binary-tree"
+      ],
+      "topicsCount": 7
+    },
+    {
+      "id": "data-structures",
+      "folderPath": "clusters/06-data-structures",
+      "order": 6,
+      "title": "Структуры данных",
+      "subtitle": "Деревья, графы, кучи, префиксные деревья и кэши",
+      "description": "Проектирование эффективных структур данных с нуля: ООП-модель графа и очереди, BST, Trie, MinHeap, Disjoint Set (Union-Find) и кэши LRU/LFU за O(1).",
+      "icon": "account_tree",
+      "color": "#0d9488",
+      "prerequisites": [
+        "js-core"
+      ],
+      "topicIds": [
+        "ds-graph",
+        "ds-bst",
+        "ds-trie",
+        "ds-min-heap",
+        "ds-union-find",
+        "ds-lru-cache",
+        "ds-lfu-cache"
+      ],
+      "topicsCount": 7
+    },
+    {
+      "id": "reactive-ui",
+      "folderPath": "clusters/07-reactive-and-ui",
+      "order": 7,
+      "title": "Реактивность и UI (React / RxJS)",
+      "subtitle": "Кастомные хуки, Context, мемоизация и реактивные потоки RxJS",
+      "description": "Практика реактивных интерфейсов и потоков событий: кастомные React-хуки (useLocalStorage, useDebounce), оптимизация рендеринга (Context, React.memo, useMemo) и операторы RxJS (debounceTime, switchMap, retry).",
+      "icon": "widgets",
+      "color": "#db2777",
+      "prerequisites": [
+        "async-concurrency",
+        "typescript"
+      ],
+      "topicIds": [
+        "ui-react-hooks",
+        "ui-react-context",
+        "ui-rxjs-streams"
+      ],
+      "topicsCount": 3
+    },
+    {
+      "id": "interview",
+      "folderPath": "clusters/08-interview",
+      "order": 8,
+      "title": "Собеседования и паттерны",
+      "subtitle": "Классические live-coding задачи на JS и TypeScript",
+      "description": "Подборка типовых задач с технических собеседований: работа с хеш-таблицами (Two Sum), разбиение и группировка коллекций (chunk, groupBy), глубокая рекурсия (flattenDeep) и слияние интервалов.",
+      "icon": "psychology",
+      "color": "#ea580c",
+      "prerequisites": [
+        "js-core",
+        "typescript",
+        "algorithms"
+      ],
+      "topicIds": [
+        "interview-two-sum-js",
+        "interview-chunk-array-js",
+        "interview-two-sum-ts",
+        "interview-chunk-array-ts",
+        "interview-group-by",
+        "interview-flatten-deep",
+        "interview-merge-intervals"
+      ],
+      "topicsCount": 7
+    }
+  ],
+  "topics": [
+    {
+      "id": "arrays-and-functions",
+      "clusterId": "js-core",
+      "topicPath": "js-core.arrays-and-functions",
+      "folderPath": "clusters/01-js-core/01-arrays-and-functions",
+      "order": 1,
+      "title": "Массивы и чистые функции",
+      "summary": "Иммутабельные преобразования filter/map/sort без мутации входа.",
+      "description": "Отработка базовых методов массивов высшего порядка (filter, map, sort), защита от мутации исходных данных, обработка краевых случаев (пустые массивы, отрицательные числа).",
+      "keyConcepts": [
+        "Array.prototype.filter",
+        "map",
+        "sort comparator",
+        "Immutability"
+      ],
+      "prerequisites": [],
+      "difficulty": "easy",
+      "tags": [
+        "#js",
+        "#arrays",
+        "#functions",
+        "#basics"
+      ],
+      "source": "js-practice",
+      "taskId": "js-core-arrays"
+    },
+    {
+      "id": "closures-and-currying",
+      "clusterId": "js-core",
+      "topicPath": "js-core.closures-and-currying",
+      "folderPath": "clusters/01-js-core/02-closures-and-currying",
+      "order": 2,
+      "title": "Замыкания и каррирование",
+      "summary": "Лексическая область видимости, мемоизация, compose и curry.",
+      "description": "Глубокое понимание замыканий (closures), сохранения состояния между вызовами, частичного применения аргументов, каррирования функций произвольной арности и функциональной композиции.",
+      "keyConcepts": [
+        "Closures",
+        "Lexical Scope",
+        "Currying",
+        "Function Composition"
+      ],
+      "prerequisites": [
+        "arrays-and-functions"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "#js",
+        "#closures",
+        "#currying",
+        "#fp"
+      ],
+      "source": "js-practice",
+      "taskId": "js-core-closures"
+    },
+    {
+      "id": "objects-and-prototypes",
+      "clusterId": "js-core",
+      "topicPath": "js-core.objects-and-prototypes",
+      "folderPath": "clusters/01-js-core/03-objects-and-prototypes",
+      "order": 3,
+      "title": "Объекты, прототипы и EventEmitter",
+      "summary": "Прототипная цепочка, this-контекст и подписка на события.",
+      "description": "Работа с объектами, дескрипторами, прототипным наследованием и реализацией собственного EventEmitter (on, off, once, emit) с корректным управлением слушателями.",
+      "keyConcepts": [
+        "Prototypes",
+        "this binding",
+        "EventEmitter",
+        "Pub/Sub"
+      ],
+      "prerequisites": [
+        "closures-and-currying"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "#js",
+        "#objects",
+        "#prototypes",
+        "#events"
+      ],
+      "source": "js-practice",
+      "taskId": "js-core-objects"
+    },
+    {
+      "id": "tagged-templates",
+      "clusterId": "js-core",
+      "topicPath": "js-core.tagged-templates",
+      "folderPath": "clusters/01-js-core/04-tagged-templates",
+      "order": 4,
+      "title": "Tagged Template Literals и мини-DSL",
+      "summary": "Тегированные шаблоны для безопасного SQL/HTML-экранирования и форматирования.",
+      "description": "Механизм вызова tag-функций с массивом статических строк (strings, strings.raw) и интерполированных значений, создание безопасных шаблонизаторов и встроенных мини-DSL.",
+      "keyConcepts": [
+        "Tagged Templates",
+        "TemplateStringsArray",
+        "strings.raw",
+        "DSL"
+      ],
+      "prerequisites": [
+        "closures-and-currying"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "#js",
+        "#tagged-templates",
+        "#dsl",
+        "#strings"
+      ],
+      "source": "js-practice",
+      "taskId": "js-core-tagged-templates"
+    },
+    {
+      "id": "promises-and-async-await",
+      "clusterId": "async-concurrency",
+      "topicPath": "async-concurrency.promises-and-async-await",
+      "folderPath": "clusters/02-async-and-concurrency/01-promises-and-async-await",
+      "order": 1,
+      "title": "Promise и async/await",
+      "summary": "Базовые асинхронные операции, обработка ошибок и параллельный fetch.",
+      "description": "Основы асинхронного программирования: создание Promise, async/await, обработка отказов через try/catch, комбинирование через Promise.all / Promise.race и таймауты.",
+      "keyConcepts": [
+        "Promise",
+        "async/await",
+        "Promise.all",
+        "Error Handling"
+      ],
+      "prerequisites": [
+        "closures-and-currying"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "#js",
+        "#async",
+        "#promises"
+      ],
+      "source": "js-practice",
+      "taskId": "async-promises"
+    },
+    {
+      "id": "debounce-throttle-and-queues",
+      "clusterId": "async-concurrency",
+      "topicPath": "async-concurrency.debounce-throttle-and-queues",
+      "folderPath": "clusters/02-async-and-concurrency/02-debounce-throttle-and-queues",
+      "order": 2,
+      "title": "Debounce, Throttle и очереди промисов",
+      "summary": "Контроль частоты вызовов и последовательная очередь задач.",
+      "description": "Классические утилиты управления частотой событий (debounce, throttle с таймерами), базовый retry, runSequentially и управление очередью промисов с ограничением конкурентности.",
+      "keyConcepts": [
+        "debounce",
+        "throttle",
+        "setTimeout",
+        "Async Queue"
+      ],
+      "prerequisites": [
+        "promises-and-async-await"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "#js",
+        "#async",
+        "#debounce",
+        "#throttle",
+        "#concurrency"
+      ],
+      "source": "js-practice",
+      "taskId": "async-timers-queues"
+    },
+    {
+      "id": "async-series-pipeline",
+      "clusterId": "async-concurrency",
+      "topicPath": "async-concurrency.async-series-pipeline",
+      "folderPath": "clusters/02-async-and-concurrency/03-async-series-pipeline",
+      "order": 3,
+      "title": "Последовательный пайплайн (Async Series)",
+      "summary": "Waterfall-цепочка шагов с передачей результата и поддержкой AbortSignal.",
+      "description": "Реализация строго последовательного исполнения массива синхронных и асинхронных функций с прокидыванием результата предыдущего шага в следующий и прерыванием через AbortSignal.",
+      "keyConcepts": [
+        "Async Waterfall",
+        "Sequential Pipeline",
+        "AbortSignal"
+      ],
+      "prerequisites": [
+        "promises-and-async-await"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "#js",
+        "#async",
+        "#pipeline",
+        "#waterfall"
+      ],
+      "source": "async-challenges",
+      "taskId": "async-series-pipeline"
+    },
+    {
+      "id": "promise-pool",
+      "clusterId": "async-concurrency",
+      "topicPath": "async-concurrency.promise-pool",
+      "folderPath": "clusters/02-async-and-concurrency/04-promise-pool",
+      "order": 4,
+      "title": "Пул параллельных промисов (Promise Pool)",
+      "summary": "Ограничение числа одновременных воркеров с сохранением порядка результатов.",
+      "description": "Паттерн ограниченного параллелизма: запуск фабрик промисов с лимитом concurrency, немедленный подхват следующей задачи при освобождении слота и сохранение исходного порядка индексов.",
+      "keyConcepts": [
+        "Concurrency Limit",
+        "Worker Pool",
+        "Result Ordering"
+      ],
+      "prerequisites": [
+        "async-series-pipeline"
+      ],
+      "difficulty": "hard",
+      "tags": [
+        "#js",
+        "#async",
+        "#concurrency",
+        "#pool"
+      ],
+      "source": "async-challenges",
+      "taskId": "async-promise-pool"
+    },
+    {
+      "id": "retry-exponential-backoff",
+      "clusterId": "async-concurrency",
+      "topicPath": "async-concurrency.retry-exponential-backoff",
+      "folderPath": "clusters/02-async-and-concurrency/05-retry-exponential-backoff",
+      "order": 5,
+      "title": "Retry с экспоненциальной задержкой",
+      "summary": "Устойчивые повторы с backoffFactor, предикатом shouldRetry и callback-хуками.",
+      "description": "Паттерн отказоустойчивости при сетевых сбоях: экспоненциальный рост задержки между попытками, предикат фильтрации повторяемых ошибок и предотвращение бесконечных ретраев.",
+      "keyConcepts": [
+        "Exponential Backoff",
+        "Resilience",
+        "shouldRetry predicate"
+      ],
+      "prerequisites": [
+        "debounce-throttle-and-queues"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "#js",
+        "#async",
+        "#resilience",
+        "#retry"
+      ],
+      "source": "async-challenges",
+      "taskId": "async-retry-backoff"
+    },
+    {
+      "id": "deferred-promise",
+      "clusterId": "async-concurrency",
+      "topicPath": "async-concurrency.deferred-promise",
+      "folderPath": "clusters/02-async-and-concurrency/06-deferred-promise",
+      "order": 6,
+      "title": "Отложенный промис (Deferred Pattern)",
+      "summary": "Внешнее управление resolve/reject, синхронные геттеры статуса и идемпотентность.",
+      "description": "Создание контроллера createDeferred(), выносящего resolve/reject наружу с отслеживанием status (pending/resolved/rejected), isSettled и защитой от повторного завершения.",
+      "keyConcepts": [
+        "Deferred Pattern",
+        "State Inspection",
+        "Idempotency"
+      ],
+      "prerequisites": [
+        "promises-and-async-await"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "#js",
+        "#async",
+        "#patterns",
+        "#deferred"
+      ],
+      "source": "async-challenges",
+      "taskId": "async-deferred-promise"
+    },
+    {
+      "id": "abort-controller",
+      "clusterId": "async-concurrency",
+      "topicPath": "async-concurrency.abort-controller",
+      "folderPath": "clusters/02-async-and-concurrency/07-abort-controller",
+      "order": 7,
+      "title": "Отмена операций (AbortController / AbortSignal)",
+      "summary": "Кооперативная отмена асинхронных задач, таймауты и композиция сигналов.",
+      "description": "Управление жизненным циклом асинхронных операций через стандартный AbortController/AbortSignal: очистка таймеров и подписок, комбинирование нескольких сигналов отмены.",
+      "keyConcepts": [
+        "AbortController",
+        "AbortSignal",
+        "Cancellation",
+        "Cleanup"
+      ],
+      "prerequisites": [
+        "async-series-pipeline",
+        "deferred-promise"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "#js",
+        "#abort-controller",
+        "#abort-signal",
+        "#cancellation"
+      ],
+      "source": "js-practice",
+      "taskId": "async-abort-controller"
+    },
+    {
+      "id": "workers-and-rate-limiter",
+      "clusterId": "async-concurrency",
+      "topicPath": "async-concurrency.workers-and-rate-limiter",
+      "folderPath": "clusters/02-async-and-concurrency/08-workers-and-rate-limiter",
+      "order": 8,
+      "title": "Worker Threads и Rate Limiter",
+      "summary": "Вычисления в воркерах и ограничение пропускной способности (Token Bucket).",
+      "description": "Системная конкурентность в Node.js/JS: вынос CPU-интенсивных задач за пределы главного потока и алгоритмы rate limiting для защиты ресурсов.",
+      "keyConcepts": [
+        "Worker Threads",
+        "Rate Limiter",
+        "Token Bucket",
+        "Concurrency"
+      ],
+      "prerequisites": [
+        "promise-pool",
+        "abort-controller"
+      ],
+      "difficulty": "hard",
+      "tags": [
+        "#js",
+        "#workers",
+        "#rate-limiter",
+        "#concurrency"
+      ],
+      "source": "js-practice",
+      "taskId": "async-workers-limiter"
+    },
+    {
+      "id": "proxy-and-reflect",
+      "clusterId": "advanced-js",
+      "topicPath": "advanced-js.proxy-and-reflect",
+      "folderPath": "clusters/03-advanced-js-and-memory/01-proxy-and-reflect",
+      "order": 1,
+      "title": "Proxy и Reflect API",
+      "summary": "Ловушки get/set/has/apply, реактивная валидация и виртуальные свойства.",
+      "description": "Метапрограммирование в JS: создание прозрачных прокси для валидации данных, логирования доступа, отрицательной индексации и сохранения инвариантов через Reflect.",
+      "keyConcepts": [
+        "Proxy Traps",
+        "Reflect API",
+        "Metaprogramming",
+        "Validation"
+      ],
+      "prerequisites": [
+        "objects-and-prototypes"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "#js",
+        "#proxy",
+        "#reflect",
+        "#metaprogramming"
+      ],
+      "source": "js-practice",
+      "taskId": "adv-proxy-reflect"
+    },
+    {
+      "id": "weakmap-weakset-symbol",
+      "clusterId": "advanced-js",
+      "topicPath": "advanced-js.weakmap-weakset-symbol",
+      "folderPath": "clusters/03-advanced-js-and-memory/02-weakmap-weakset-symbol",
+      "order": 2,
+      "title": "WeakMap, WeakSet и Symbol",
+      "summary": "Приватные данные без утечек памяти, трекинг объектов и уникальные ключи.",
+      "description": "Использование WeakMap/WeakSet для хранения метаданных и приватного состояния объектов без препятствия сборке мусора, а также Symbol и Symbol.for для скрытых свойств.",
+      "keyConcepts": [
+        "WeakMap",
+        "WeakSet",
+        "Symbol",
+        "Private State"
+      ],
+      "prerequisites": [
+        "objects-and-prototypes"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "#js",
+        "#weakmap",
+        "#weakset",
+        "#symbol"
+      ],
+      "source": "js-practice",
+      "taskId": "adv-weakmap-symbol"
+    },
+    {
+      "id": "generators-and-iterators",
+      "clusterId": "advanced-js",
+      "topicPath": "advanced-js.generators-and-iterators",
+      "folderPath": "clusters/03-advanced-js-and-memory/03-generators-and-iterators",
+      "order": 3,
+      "title": "Генераторы и протокол итераторов",
+      "summary": "Symbol.iterator, function*, yield/yield* и ленивые последовательности.",
+      "description": "Протоколы Iterable и Iterator: ленивое вычисление бесконечных последовательностей, пагинация, двусторонний обмен данными через next(value) и композиция генераторов.",
+      "keyConcepts": [
+        "Symbol.iterator",
+        "Generators",
+        "yield",
+        "Lazy Evaluation"
+      ],
+      "prerequisites": [
+        "closures-and-currying"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "#js",
+        "#generators",
+        "#iterators"
+      ],
+      "source": "js-practice",
+      "taskId": "adv-generators"
+    },
+    {
+      "id": "async-iterables",
+      "clusterId": "advanced-js",
+      "topicPath": "advanced-js.async-iterables",
+      "folderPath": "clusters/03-advanced-js-and-memory/04-async-iterables",
+      "order": 4,
+      "title": "Асинхронные итераторы и for await...of",
+      "summary": "Потоковая обработка асинхронных источников данных через Symbol.asyncIterator.",
+      "description": "Комбинирование генераторов и промисов: async function*, чтение постраничных API в цикле for await...of, трансформация и батчинг асинхронных потоков.",
+      "keyConcepts": [
+        "Symbol.asyncIterator",
+        "async function*",
+        "for await...of"
+      ],
+      "prerequisites": [
+        "generators-and-iterators",
+        "promises-and-async-await"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "#js",
+        "#async-iterables",
+        "#for-await"
+      ],
+      "source": "js-practice",
+      "taskId": "adv-async-iterables"
+    },
+    {
+      "id": "weakref-and-finalization",
+      "clusterId": "advanced-js",
+      "topicPath": "advanced-js.weakref-and-finalization",
+      "folderPath": "clusters/03-advanced-js-and-memory/05-weakref-and-finalization",
+      "order": 5,
+      "title": "WeakRef и FinalizationRegistry",
+      "summary": "Слабые кэши и хуки финализации после сборки мусора.",
+      "description": "Тонкое управление памятью в JS: создание кэшей на базе WeakRef.deref() с автоматической очисткой ключей через FinalizationRegistry при уничтожении объектов GC.",
+      "keyConcepts": [
+        "WeakRef",
+        "FinalizationRegistry",
+        "Garbage Collection",
+        "Weak Cache"
+      ],
+      "prerequisites": [
+        "weakmap-weakset-symbol"
+      ],
+      "difficulty": "hard",
+      "tags": [
+        "#js",
+        "#weakref",
+        "#finalization-registry",
+        "#memory"
+      ],
+      "source": "js-practice",
+      "taskId": "adv-weakref"
+    },
+    {
+      "id": "binary-and-typed-arrays",
+      "clusterId": "advanced-js",
+      "topicPath": "advanced-js.binary-and-typed-arrays",
+      "folderPath": "clusters/03-advanced-js-and-memory/06-binary-and-typed-arrays",
+      "order": 6,
+      "title": "ArrayBuffer, TypedArrays и DataView",
+      "summary": "Низкоуровневая работа с бинарными данными и endianness.",
+      "description": "Чтение и запись бинарных форматов в памяти: ArrayBuffer, Uint8Array/Int32Array/Float64Array, DataView с контролем порядка байтов (big/little endian).",
+      "keyConcepts": [
+        "ArrayBuffer",
+        "TypedArray",
+        "DataView",
+        "Endianness"
+      ],
+      "prerequisites": [
+        "arrays-and-functions"
+      ],
+      "difficulty": "hard",
+      "tags": [
+        "#js",
+        "#arraybuffer",
+        "#typedarrays",
+        "#binary"
+      ],
+      "source": "js-practice",
+      "taskId": "adv-binary-arrays"
+    },
+    {
+      "id": "intl-and-regexp",
+      "clusterId": "advanced-js",
+      "topicPath": "advanced-js.intl-and-regexp",
+      "folderPath": "clusters/03-advanced-js-and-memory/07-intl-and-regexp",
+      "order": 7,
+      "title": "Intl API и продвинутые RegExp",
+      "summary": "Локализация чисел/дат/плюрализации и lookbehind/named groups.",
+      "description": "Интернационализация через Intl.NumberFormat, Intl.DateTimeFormat, Intl.PluralRules и продвинутые возможности регулярных выражений (именованные группы, lookbehind).",
+      "keyConcepts": [
+        "Intl.NumberFormat",
+        "Intl.DateTimeFormat",
+        "Named Groups",
+        "Lookbehind"
+      ],
+      "prerequisites": [
+        "arrays-and-functions"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "#js",
+        "#intl",
+        "#regexp",
+        "#i18n"
+      ],
+      "source": "js-practice",
+      "taskId": "adv-intl-regexp"
+    },
+    {
+      "id": "ts-types-and-interfaces",
+      "clusterId": "typescript",
+      "topicPath": "typescript.ts-types-and-interfaces",
+      "folderPath": "clusters/04-typescript/01-types-and-interfaces",
+      "order": 1,
+      "title": "Типы и интерфейсы",
+      "summary": "Типизация объектов, опциональных полей и коллекций.",
+      "description": "Базовые приёмы статической типизации в TypeScript: interface vs type, строгая типизация функций фильтрации, группировки и преобразования пользователей.",
+      "keyConcepts": [
+        "interface",
+        "type alias",
+        "Optional Properties",
+        "Type Inference"
+      ],
+      "prerequisites": [
+        "arrays-and-functions"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "#ts",
+        "#types",
+        "#interfaces"
+      ],
+      "source": "js-practice",
+      "taskId": "ts-types-interfaces"
+    },
+    {
+      "id": "ts-generics-and-utilities",
+      "clusterId": "typescript",
+      "topicPath": "typescript.ts-generics-and-utilities",
+      "folderPath": "clusters/04-typescript/02-generics-and-utilities",
+      "order": 2,
+      "title": "Generics и Utility Types",
+      "summary": "Параметризованные типы, ограничения extends и встроенные утилиты.",
+      "description": "Создание переиспользуемых обобщённых функций и контейнеров с ограничениями типов (extends, keyof), использование Pick, Omit, Partial, Record.",
+      "keyConcepts": [
+        "Generics",
+        "keyof",
+        "Pick/Omit/Partial",
+        "Constraints"
+      ],
+      "prerequisites": [
+        "ts-types-and-interfaces"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "#ts",
+        "#generics",
+        "#utility-types"
+      ],
+      "source": "js-practice",
+      "taskId": "ts-generics"
+    },
+    {
+      "id": "ts-conditional-and-mapped-types",
+      "clusterId": "typescript",
+      "topicPath": "typescript.ts-conditional-and-mapped-types",
+      "folderPath": "clusters/04-typescript/03-conditional-and-mapped-types",
+      "order": 3,
+      "title": "Условные типы и Mapped Types",
+      "summary": "Дистрибутивные условные типы, KeysOfType и рекурсивный ReadonlyDeep.",
+      "description": "Преобразование объектных типов с помощью mapped types и фильтрация ключей через conditional types (NonNullable, KeysOfType, FunctionKeys, deepReadonly).",
+      "keyConcepts": [
+        "Conditional Types",
+        "Mapped Types",
+        "ReadonlyDeep",
+        "Distributive Unions"
+      ],
+      "prerequisites": [
+        "ts-generics-and-utilities"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "#ts",
+        "#conditional-types",
+        "#mapped-types"
+      ],
+      "source": "js-practice",
+      "taskId": "ts-conditional-mapped"
+    },
+    {
+      "id": "ts-unions-and-type-guards",
+      "clusterId": "typescript",
+      "topicPath": "typescript.ts-unions-and-type-guards",
+      "folderPath": "clusters/04-typescript/04-unions-and-type-guards",
+      "order": 4,
+      "title": "Discriminated Unions и Type Guards",
+      "summary": "Сужение типов (narrowing), предикаты is и exhaustiveness check.",
+      "description": "Моделирование состояний и событий через размеченные объединения (Discriminated Unions), пользовательские type guards и проверка полноты через never.",
+      "keyConcepts": [
+        "Discriminated Unions",
+        "Type Predicates",
+        "never",
+        "Narrowing"
+      ],
+      "prerequisites": [
+        "ts-types-and-interfaces"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "#ts",
+        "#discriminated-unions",
+        "#type-guards"
+      ],
+      "source": "js-practice",
+      "taskId": "ts-unions-guards"
+    },
+    {
+      "id": "ts-template-literal-types",
+      "clusterId": "typescript",
+      "topicPath": "typescript.ts-template-literal-types",
+      "folderPath": "clusters/04-typescript/05-template-literal-types",
+      "order": 5,
+      "title": "Template Literal Types",
+      "summary": "Типобезопасные строки, маршруты, события и преобразования регистра.",
+      "description": "Манипуляции со строками на уровне системы типов: Capitalize, Uppercase, парсинг шаблонов маршрутов, типизация событий и ключей через шаблонные литералы.",
+      "keyConcepts": [
+        "Template Literal Types",
+        "infer in strings",
+        "Intrinsic String Types"
+      ],
+      "prerequisites": [
+        "ts-conditional-and-mapped-types"
+      ],
+      "difficulty": "hard",
+      "tags": [
+        "#ts",
+        "#template-literal-types",
+        "#string-manipulation"
+      ],
+      "source": "js-practice",
+      "taskId": "ts-template-literals"
+    },
+    {
+      "id": "ts-recursive-types",
+      "clusterId": "typescript",
+      "topicPath": "typescript.ts-recursive-types",
+      "folderPath": "clusters/04-typescript/06-recursive-types",
+      "order": 6,
+      "title": "Рекурсивные типы и Type-level Programming",
+      "summary": "Глубокий обход вложенных структур, DeepPartial, Flatten и Path-ключи.",
+      "description": "Построение рекурсивных определений типов для деревьев, JSON-схем, вложенных путей к свойствам (dot-notation paths) и глубокой трансформации объектов.",
+      "keyConcepts": [
+        "Recursive Types",
+        "infer",
+        "Dot Paths",
+        "Type-level Computation"
+      ],
+      "prerequisites": [
+        "ts-conditional-and-mapped-types"
+      ],
+      "difficulty": "hard",
+      "tags": [
+        "#ts",
+        "#recursive-types",
+        "#type-level"
+      ],
+      "source": "js-practice",
+      "taskId": "ts-recursive-types"
+    },
+    {
+      "id": "ts-branded-types",
+      "clusterId": "typescript",
+      "topicPath": "typescript.ts-branded-types",
+      "folderPath": "clusters/04-typescript/07-branded-types",
+      "order": 7,
+      "title": "Branded Types и номинальная типизация",
+      "summary": "Защита от перепутывания примитивов (UserId, OrderId, Email, PositiveInt).",
+      "description": "Эмуляция номинальной типизации в структурном TypeScript через unique symbol / brand-теги и smart-конструкторы с runtime-валидацией.",
+      "keyConcepts": [
+        "Nominal Typing",
+        "Branded Types",
+        "Opaque Types",
+        "Assertion Functions"
+      ],
+      "prerequisites": [
+        "ts-unions-and-type-guards"
+      ],
+      "difficulty": "hard",
+      "tags": [
+        "#ts",
+        "#branded-types",
+        "#nominal-typing"
+      ],
+      "source": "js-practice",
+      "taskId": "ts-branded-types"
+    },
+    {
+      "id": "ts-complex-mapped-types",
+      "clusterId": "typescript",
+      "topicPath": "typescript.ts-complex-mapped-types",
+      "folderPath": "clusters/04-typescript/08-complex-mapped-types",
+      "order": 8,
+      "title": "Продвинутые Mapped Types и перераспределение ключей",
+      "summary": "Key Remapping (as), модификаторы +/-readonly и сложные DTO-трансформации.",
+      "description": "Комбинированное применение key remapping, фильтрации свойств по типу значения, создания getter/setter-обёрток и условного изменения модификаторов.",
+      "keyConcepts": [
+        "Key Remapping (as)",
+        "Modifiers (+/-)",
+        "Complex Mapped Types"
+      ],
+      "prerequisites": [
+        "ts-recursive-types",
+        "ts-template-literal-types"
+      ],
+      "difficulty": "hard",
+      "tags": [
+        "#ts",
+        "#complex-types",
+        "#mapped-types"
+      ],
+      "source": "js-practice",
+      "taskId": "ts-complex-mapped"
+    },
+    {
+      "id": "algo-binary-search",
+      "clusterId": "algorithms",
+      "topicPath": "algorithms.algo-binary-search",
+      "folderPath": "clusters/05-algorithms/01-binary-search",
+      "order": 1,
+      "title": "Бинарный поиск (Binary Search)",
+      "summary": "Поиск элемента, нижней/верхней границы и поиск по ответу за O(log n).",
+      "description": "Классический двоичный поиск в отсортированном массиве, поиск границ диапазона (lowerBound/upperBound), поиск в повёрнутом массиве и бинарный поиск по ответу.",
+      "keyConcepts": [
+        "Binary Search",
+        "Lower/Upper Bound",
+        "O(log n)",
+        "Search on Answer"
+      ],
+      "prerequisites": [
+        "arrays-and-functions"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "#algo",
+        "#binary-search"
+      ],
+      "source": "js-practice",
+      "taskId": "algo-binary-search"
+    },
+    {
+      "id": "algo-binary-search-comparator",
+      "clusterId": "algorithms",
+      "topicPath": "algorithms.algo-binary-search-comparator",
+      "folderPath": "clusters/05-algorithms/02-binary-search-comparator",
+      "order": 2,
+      "title": "Бинарный поиск с компаратором (trekhleb)",
+      "summary": "Универсальный binarySearch для примитивов и объектов с comparatorCallback.",
+      "description": "Адаптация задачи из js-algorithms (по мотивам trekhleb/javascript-algorithms): универсальный бинарный поиск с пользовательским компаратором для сортированных массивов объектов.",
+      "keyConcepts": [
+        "Comparator Callback",
+        "Generic Binary Search",
+        "Boundary Invariants"
+      ],
+      "prerequisites": [
+        "algo-binary-search"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "#algo",
+        "#binary-search",
+        "#js-algorithms"
+      ],
+      "source": "js-algorithms-binary",
+      "taskId": "algo-binary-search-classic"
+    },
+    {
+      "id": "algo-sliding-window",
+      "clusterId": "algorithms",
+      "topicPath": "algorithms.algo-sliding-window",
+      "folderPath": "clusters/05-algorithms/03-sliding-window-two-pointers",
+      "order": 3,
+      "title": "Скользящее окно и два указателя",
+      "summary": "Линейные проходы по массивам и строкам за O(n).",
+      "description": "Паттерны Sliding Window (окно фиксированной и переменной длины) и Two Pointers для поиска подмассивов/подстрок с заданными ограничениями без квадратичного перебора.",
+      "keyConcepts": [
+        "Sliding Window",
+        "Two Pointers",
+        "O(n) Time"
+      ],
+      "prerequisites": [
+        "arrays-and-functions"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "#algo",
+        "#sliding-window",
+        "#two-pointers"
+      ],
+      "source": "js-practice",
+      "taskId": "algo-sliding-window"
+    },
+    {
+      "id": "algo-bubble-sort",
+      "clusterId": "algorithms",
+      "topicPath": "algorithms.algo-bubble-sort",
+      "folderPath": "clusters/05-algorithms/04-bubble-sort",
+      "order": 4,
+      "title": "Сортировка пузырьком (Bubble Sort)",
+      "summary": "Сравнения с пользовательским компаратором без мутации исходного массива.",
+      "description": "Адаптация из js-algorithms: базовая сортировка обменами с ранним выходом при отсутствии перестановок и поддержкой функции-компаратора.",
+      "keyConcepts": [
+        "Sorting",
+        "Comparator",
+        "Early Exit",
+        "O(n^2)"
+      ],
+      "prerequisites": [
+        "arrays-and-functions"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "#algo",
+        "#sorting",
+        "#js-algorithms"
+      ],
+      "source": "js-algorithms-bubble",
+      "taskId": "algo-bubble-sort"
+    },
+    {
+      "id": "algo-dp",
+      "clusterId": "algorithms",
+      "topicPath": "algorithms.algo-dp",
+      "folderPath": "clusters/05-algorithms/05-dynamic-programming",
+      "order": 5,
+      "title": "Динамическое программирование (DP)",
+      "summary": "Мемоизация, табуляция и оптимальная подструктура.",
+      "description": "Декомпозиция задач на перекрывающиеся подзадачи: переход от наивной рекурсии к мемоизации (top-down) и табличному DP (bottom-up) с оптимизацией памяти.",
+      "keyConcepts": [
+        "Memoization",
+        "Tabulation",
+        "State Transition",
+        "Optimal Substructure"
+      ],
+      "prerequisites": [
+        "algo-sliding-window"
+      ],
+      "difficulty": "hard",
+      "tags": [
+        "#algo",
+        "#dp",
+        "#dynamic-programming"
+      ],
+      "source": "js-practice",
+      "taskId": "algo-dp"
+    },
+    {
+      "id": "algo-graphs",
+      "clusterId": "algorithms",
+      "topicPath": "algorithms.algo-graphs",
+      "folderPath": "clusters/05-algorithms/06-graphs-bfs-dfs",
+      "order": 6,
+      "title": "Алгоритмы на графах (BFS / DFS / Shortest Path)",
+      "summary": "Поиск кратчайшего пути, компоненты связности и проверка циклов.",
+      "description": "Представление графа списками смежности, поиск в ширину (BFS) и в глубину (DFS), поиск кратчайшего пути в невзвешенном графе, топологическая сортировка.",
+      "keyConcepts": [
+        "Adjacency List",
+        "BFS",
+        "DFS",
+        "Shortest Path",
+        "Cycle Detection"
+      ],
+      "prerequisites": [
+        "algo-sliding-window"
+      ],
+      "difficulty": "hard",
+      "tags": [
+        "#algo",
+        "#graphs",
+        "#bfs",
+        "#dfs"
+      ],
+      "source": "js-practice",
+      "taskId": "algo-graphs-bfs-dfs"
+    },
+    {
+      "id": "algo-binary-tree",
+      "clusterId": "algorithms",
+      "topicPath": "algorithms.algo-binary-tree",
+      "folderPath": "clusters/05-algorithms/07-binary-tree-algorithms",
+      "order": 7,
+      "title": "Алгоритмы на бинарных деревьях",
+      "summary": "Обходы (in/pre/post/level-order), maxDepth, isBalanced и проверка isBST.",
+      "description": "Рекурсивные и итеративные обходы двоичного дерева, вычисление глубины, проверка сбалансированности по высоте и валидация инварианта дерева поиска.",
+      "keyConcepts": [
+        "Tree Traversals",
+        "DFS/BFS on Trees",
+        "Height Balance",
+        "BST Validation"
+      ],
+      "prerequisites": [
+        "ds-bst"
+      ],
+      "difficulty": "hard",
+      "tags": [
+        "#algo",
+        "#binary-tree",
+        "#tree-algorithms"
+      ],
+      "source": "js-practice",
+      "taskId": "algo-binary-tree"
+    },
+    {
+      "id": "ds-graph",
+      "clusterId": "data-structures",
+      "topicPath": "data-structures.ds-graph",
+      "folderPath": "clusters/06-data-structures/01-graph-and-traversals",
+      "order": 1,
+      "title": "Граф, очередь и обходы BFS/DFS (js-algorithms)",
+      "summary": "ООП-реализация Graph / GraphVertex / GraphEdge, Queue и коллбэки обхода.",
+      "description": "Адаптация из js-algorithms (trekhleb): ориентированный и неориентированный граф с вершинами и рёбрами, очередь FIFO и обходы BFS/DFS с хуками enterVertex/leaveVertex.",
+      "keyConcepts": [
+        "Graph",
+        "GraphVertex",
+        "GraphEdge",
+        "Queue",
+        "BFS/DFS Callbacks"
+      ],
+      "prerequisites": [
+        "objects-and-prototypes"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "#ds",
+        "#graph",
+        "#queue",
+        "#js-algorithms"
+      ],
+      "source": "js-algorithms-graph",
+      "taskId": "ds-graph-structure"
+    },
+    {
+      "id": "ds-bst",
+      "clusterId": "data-structures",
+      "topicPath": "data-structures.ds-bst",
+      "folderPath": "clusters/06-data-structures/02-binary-search-tree",
+      "order": 2,
+      "title": "Бинарное дерево поиска (BST)",
+      "summary": "Вставка, поиск, удаление узла и поиск min/max.",
+      "description": "Реализация структуры Binary Search Tree с сохранением инварианта (левое поддерево < корень < правое поддерево) и корректным удалением узла с двумя потомками.",
+      "keyConcepts": [
+        "BST",
+        "Insertion",
+        "Deletion",
+        "In-order Property"
+      ],
+      "prerequisites": [
+        "objects-and-prototypes"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "#ds",
+        "#bst",
+        "#binary-tree"
+      ],
+      "source": "js-practice",
+      "taskId": "ds-bst"
+    },
+    {
+      "id": "ds-trie",
+      "clusterId": "data-structures",
+      "topicPath": "data-structures.ds-trie",
+      "folderPath": "clusters/06-data-structures/03-trie",
+      "order": 3,
+      "title": "Префиксное дерево (Trie)",
+      "summary": "Быстрый поиск слов, префиксов и автодополнение.",
+      "description": "Реализация Trie (insert, search, startsWith, autocomplete, delete) для мгновенного поиска по строковым префиксам за O(L), где L — длина слова.",
+      "keyConcepts": [
+        "Trie",
+        "Prefix Search",
+        "Autocomplete"
+      ],
+      "prerequisites": [
+        "ds-bst"
+      ],
+      "difficulty": "hard",
+      "tags": [
+        "#ds",
+        "#trie",
+        "#prefix-tree"
+      ],
+      "source": "js-practice",
+      "taskId": "ds-trie"
+    },
+    {
+      "id": "ds-min-heap",
+      "clusterId": "data-structures",
+      "topicPath": "data-structures.ds-min-heap",
+      "folderPath": "clusters/06-data-structures/04-min-heap",
+      "order": 4,
+      "title": "Двоичная куча (MinHeap)",
+      "summary": "Очередь с приоритетом, siftUp / siftDown и извлечение минимума за O(log n).",
+      "description": "Хранение бинарной кучи в плоском массиве, операции insert, extractMin, peek и heapify за линейное время для приоритетных очередей и задач k-наименьших.",
+      "keyConcepts": [
+        "MinHeap",
+        "Priority Queue",
+        "siftUp / siftDown",
+        "O(log n)"
+      ],
+      "prerequisites": [
+        "arrays-and-functions"
+      ],
+      "difficulty": "hard",
+      "tags": [
+        "#ds",
+        "#minheap",
+        "#priority-queue"
+      ],
+      "source": "js-practice",
+      "taskId": "ds-min-heap"
+    },
+    {
+      "id": "ds-union-find",
+      "clusterId": "data-structures",
+      "topicPath": "data-structures.ds-union-find",
+      "folderPath": "clusters/06-data-structures/05-union-find",
+      "order": 5,
+      "title": "Система непересекающихся множеств (Union-Find)",
+      "summary": "Сжатие путей (path compression) и объединение по рангу.",
+      "description": "Реализация Disjoint Set Union (find, union, connected) с оптимизациями path compression и union by rank для проверки связности графов за почти O(1).",
+      "keyConcepts": [
+        "Union-Find",
+        "Disjoint Set",
+        "Path Compression",
+        "Union by Rank"
+      ],
+      "prerequisites": [
+        "ds-graph"
+      ],
+      "difficulty": "hard",
+      "tags": [
+        "#ds",
+        "#union-find",
+        "#disjoint-set"
+      ],
+      "source": "js-practice",
+      "taskId": "ds-union-find"
+    },
+    {
+      "id": "ds-lru-cache",
+      "clusterId": "data-structures",
+      "topicPath": "data-structures.ds-lru-cache",
+      "folderPath": "clusters/06-data-structures/06-lru-cache",
+      "order": 6,
+      "title": "LRU Cache (Least Recently Used)",
+      "summary": "Вытеснение давно неиспользуемых ключей за O(1) через Map / двусвязный список.",
+      "description": "Проектирование кэша фиксированной ёмкости с операциями get и put за O(1) и политикой вытеснения элемента, к которому обращались дольше всего.",
+      "keyConcepts": [
+        "LRU Cache",
+        "O(1) get/put",
+        "Map Ordering",
+        "Doubly Linked List"
+      ],
+      "prerequisites": [
+        "objects-and-prototypes"
+      ],
+      "difficulty": "hard",
+      "tags": [
+        "#ds",
+        "#lru-cache",
+        "#interview",
+        "#cache"
+      ],
+      "source": "js-practice",
+      "taskId": "ds-lru-cache"
+    },
+    {
+      "id": "ds-lfu-cache",
+      "clusterId": "data-structures",
+      "topicPath": "data-structures.ds-lfu-cache",
+      "folderPath": "clusters/06-data-structures/07-lfu-cache",
+      "order": 7,
+      "title": "LFU Cache (Least Frequently Used)",
+      "summary": "Вытеснение по минимальной частоте обращений + tie-break по LRU за O(1).",
+      "description": "Сложная структура кэша с отслеживанием частот (minFreq + бакеты частот) и вытеснением наименее часто используемого элемента (при равенстве — самого старого).",
+      "keyConcepts": [
+        "LFU Cache",
+        "Frequency Buckets",
+        "O(1) Eviction"
+      ],
+      "prerequisites": [
+        "ds-lru-cache"
+      ],
+      "difficulty": "hard",
+      "tags": [
+        "#ds",
+        "#lfu-cache",
+        "#cache"
+      ],
+      "source": "js-practice",
+      "taskId": "ds-lfu-cache"
+    },
+    {
+      "id": "ui-react-hooks",
+      "clusterId": "reactive-ui",
+      "topicPath": "reactive-ui.ui-react-hooks",
+      "folderPath": "clusters/07-reactive-and-ui/01-react-custom-hooks",
+      "order": 1,
+      "title": "React: Custom Hooks и State Management",
+      "summary": "useLocalStorage, useDebounce и SearchInput (jsdom + Testing Library).",
+      "description": "Разработка переиспользуемых React-хуков для синхронизации состояния с localStorage и отложенного поиска, а также тестирование компонентов через @testing-library/react.",
+      "keyConcepts": [
+        "Custom Hooks",
+        "useEffect",
+        "useLocalStorage",
+        "React Testing Library"
+      ],
+      "prerequisites": [
+        "debounce-throttle-and-queues",
+        "ts-types-and-interfaces"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "#react",
+        "#custom-hooks",
+        "#state"
+      ],
+      "source": "js-practice",
+      "taskId": "ui-react-hooks"
+    },
+    {
+      "id": "ui-react-context",
+      "clusterId": "reactive-ui",
+      "topicPath": "reactive-ui.ui-react-context",
+      "folderPath": "clusters/07-reactive-and-ui/02-react-context-performance",
+      "order": 2,
+      "title": "React: Context API и оптимизация рендера",
+      "summary": "ThemeProvider, React.memo, useMemo и изоляция перерисовок.",
+      "description": "Управление глобальной темой через React Context API и предотвращение лишних ререндеров дочернего дерева с помощью React.memo и useMemo.",
+      "keyConcepts": [
+        "Context API",
+        "React.memo",
+        "useMemo",
+        "Render Optimization"
+      ],
+      "prerequisites": [
+        "ui-react-hooks"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "#react",
+        "#context-api",
+        "#performance"
+      ],
+      "source": "js-practice",
+      "taskId": "ui-react-context"
+    },
+    {
+      "id": "ui-rxjs-streams",
+      "clusterId": "reactive-ui",
+      "topicPath": "reactive-ui.ui-rxjs-streams",
+      "folderPath": "clusters/07-reactive-and-ui/03-rxjs-streams",
+      "order": 3,
+      "title": "RxJS: потоки и операторы",
+      "summary": "debounceTime, throttleTime, distinctUntilChanged, switchMap и retryWithBackoff.",
+      "description": "Декларативная обработка потоков событий в RxJS: фильтрация дубликатов, отмена устаревших поисковых запросов через switchMap и экспоненциальные повторы на Observable.",
+      "keyConcepts": [
+        "Observable",
+        "Subject",
+        "switchMap",
+        "debounceTime",
+        "RxJS Retry"
+      ],
+      "prerequisites": [
+        "debounce-throttle-and-queues",
+        "retry-exponential-backoff"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "#rxjs",
+        "#observables",
+        "#reactive"
+      ],
+      "source": "js-practice",
+      "taskId": "ui-rxjs-streams"
+    },
+    {
+      "id": "interview-two-sum-js",
+      "clusterId": "interview",
+      "topicPath": "interview.interview-two-sum-js",
+      "folderPath": "clusters/08-interview/01-two-sum-js",
+      "order": 1,
+      "title": "Two Sum (JavaScript)",
+      "summary": "Поиск пары индексов с заданной суммой за O(n) через Map.",
+      "description": "Классическая задача на хеш-таблицу/Map для однопроходного поиска пары чисел.",
+      "keyConcepts": [
+        "Hash Map",
+        "Complement Lookup",
+        "O(n)"
+      ],
+      "prerequisites": [
+        "arrays-and-functions"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "#interview",
+        "#two-sum",
+        "#js"
+      ],
+      "source": "js-practice",
+      "taskId": "interview-two-sum-js"
+    },
+    {
+      "id": "interview-chunk-array-js",
+      "clusterId": "interview",
+      "topicPath": "interview.interview-chunk-array-js",
+      "folderPath": "clusters/08-interview/02-chunk-array-js",
+      "order": 2,
+      "title": "Chunk Array (JavaScript)",
+      "summary": "Разбиение массива на чанки фиксированного размера.",
+      "description": "Разделение входного массива на подмассивы длины size с обработкой граничных аргументов.",
+      "keyConcepts": [
+        "Array Slicing",
+        "Boundary Checks"
+      ],
+      "prerequisites": [
+        "arrays-and-functions"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "#interview",
+        "#chunk-array",
+        "#js"
+      ],
+      "source": "js-practice",
+      "taskId": "interview-chunk-array-js"
+    },
+    {
+      "id": "interview-two-sum-ts",
+      "clusterId": "interview",
+      "topicPath": "interview.interview-two-sum-ts",
+      "folderPath": "clusters/08-interview/03-two-sum-ts",
+      "order": 3,
+      "title": "Two Sum (TypeScript)",
+      "summary": "Типизированный Two Sum с проверкой кортежей индексов.",
+      "description": "Реализация Two Sum на TypeScript со строгой типизацией возвращаемого кортежа.",
+      "keyConcepts": [
+        "Tuple Return Type",
+        "Map<number, number>"
+      ],
+      "prerequisites": [
+        "interview-two-sum-js",
+        "ts-types-and-interfaces"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "#interview",
+        "#two-sum",
+        "#ts"
+      ],
+      "source": "js-practice",
+      "taskId": "interview-two-sum-ts"
+    },
+    {
+      "id": "interview-chunk-array-ts",
+      "clusterId": "interview",
+      "topicPath": "interview.interview-chunk-array-ts",
+      "folderPath": "clusters/08-interview/04-chunk-array-ts",
+      "order": 4,
+      "title": "Chunk Array (TypeScript)",
+      "summary": "Обобщённый chunkArray<T>(arr: T[], size: number): T[][].",
+      "description": "Generic-реализация разбиения массива на чанки с сохранением типа элементов.",
+      "keyConcepts": [
+        "Generic Functions",
+        "T[][]"
+      ],
+      "prerequisites": [
+        "interview-chunk-array-js",
+        "ts-generics-and-utilities"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "#interview",
+        "#chunk-array",
+        "#ts"
+      ],
+      "source": "js-practice",
+      "taskId": "interview-chunk-array-ts"
+    },
+    {
+      "id": "interview-group-by",
+      "clusterId": "interview",
+      "topicPath": "interview.interview-group-by",
+      "folderPath": "clusters/08-interview/05-group-by",
+      "order": 5,
+      "title": "Group By (группировка коллекций)",
+      "summary": "Группировка элементов по ключу-строке или функции-селектору.",
+      "description": "Универсальная функция groupBy(items, keyOrFn) без мутации элементов и с поддержкой прототипно-безопасного результата.",
+      "keyConcepts": [
+        "Aggregation",
+        "Higher-Order Functions",
+        "Reducer"
+      ],
+      "prerequisites": [
+        "arrays-and-functions"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "#interview",
+        "#group-by",
+        "#arrays"
+      ],
+      "source": "js-practice",
+      "taskId": "interview-group-by"
+    },
+    {
+      "id": "interview-flatten-deep",
+      "clusterId": "interview",
+      "topicPath": "interview.interview-flatten-deep",
+      "folderPath": "clusters/08-interview/06-flatten-deep",
+      "order": 6,
+      "title": "Flatten Deep (глубокое выравнивание)",
+      "summary": "Рекурсивное и стековое выпрямление вложенных массивов любой глубины.",
+      "description": "Раскрытие произвольно вложенных массивов без использования встроенного Array.prototype.flat(Infinity).",
+      "keyConcepts": [
+        "Recursion",
+        "Stack Traversal",
+        "Arrays"
+      ],
+      "prerequisites": [
+        "arrays-and-functions"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "#interview",
+        "#flatten-deep",
+        "#recursion"
+      ],
+      "source": "js-practice",
+      "taskId": "interview-flatten-deep"
+    },
+    {
+      "id": "interview-merge-intervals",
+      "clusterId": "interview",
+      "topicPath": "interview.interview-merge-intervals",
+      "folderPath": "clusters/08-interview/07-merge-intervals",
+      "order": 7,
+      "title": "Merge Intervals (слияние интервалов)",
+      "summary": "Сортировка интервалов по началу и объединение пересечений (TypeScript).",
+      "description": "Классическая задача на сортировку интервалов [start, end] и линейное слияние перекрывающихся отрезков.",
+      "keyConcepts": [
+        "Intervals",
+        "Sorting",
+        "Greedy Merge"
+      ],
+      "prerequisites": [
+        "ts-types-and-interfaces",
+        "algo-sliding-window"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "#interview",
+        "#merge-intervals",
+        "#ts",
+        "#algo"
+      ],
+      "source": "js-practice",
+      "taskId": "interview-merge-intervals"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "js-core-arrays",
+      "order": 1,
+      "clusterId": "js-core",
+      "topicId": "arrays-and-functions",
+      "topicPath": "js-core.arrays-and-functions",
+      "folderPath": "clusters/01-js-core/01-arrays-and-functions",
+      "slug": "arrays-and-functions",
+      "title": "Массивы и чистые функции (processNumbers)",
+      "description": "Отработка базовых методов массивов высшего порядка (filter, map, sort), защита от мутации исходных данных, обработка краевых случаев (пустые массивы, отрицательные числа).",
+      "difficulty": "easy",
+      "tags": [
+        "#js",
+        "#arrays",
+        "#functions",
+        "#basics"
+      ],
+      "testSuite": "clusters/01-js-core/01-arrays-and-functions/task-01-basic.test.js",
+      "testSuites": [
+        "clusters/01-js-core/01-arrays-and-functions/task-01-basic.test.js"
+      ],
+      "prerequisites": [],
+      "keyConcepts": [
+        "Array.prototype.filter",
+        "map",
+        "sort comparator",
+        "Immutability"
+      ],
+      "createdAt": "2026-12-08T13:22:37.402Z"
+    },
+    {
+      "id": "js-core-closures",
+      "order": 2,
+      "clusterId": "js-core",
+      "topicId": "closures-and-currying",
+      "topicPath": "js-core.closures-and-currying",
+      "folderPath": "clusters/01-js-core/02-closures-and-currying",
+      "slug": "closures-and-currying",
+      "title": "Замыкания, мемоизация и каррирование",
+      "description": "Глубокое понимание замыканий (closures), сохранения состояния между вызовами, частичного применения аргументов, каррирования функций произвольной арности и функциональной композиции.",
+      "difficulty": "medium",
+      "tags": [
+        "#js",
+        "#closures",
+        "#currying",
+        "#fp"
+      ],
+      "testSuite": "clusters/01-js-core/02-closures-and-currying/task-02-intermediate.test.js",
+      "testSuites": [
+        "clusters/01-js-core/02-closures-and-currying/task-02-intermediate.test.js"
+      ],
+      "prerequisites": [
+        "arrays-and-functions"
+      ],
+      "keyConcepts": [
+        "Closures",
+        "Lexical Scope",
+        "Currying",
+        "Function Composition"
+      ],
+      "createdAt": "2026-12-08T13:22:37.403Z"
+    },
+    {
+      "id": "js-core-objects",
+      "order": 3,
+      "clusterId": "js-core",
+      "topicId": "objects-and-prototypes",
+      "topicPath": "js-core.objects-and-prototypes",
+      "folderPath": "clusters/01-js-core/03-objects-and-prototypes",
+      "slug": "objects-and-prototypes",
+      "title": "Объекты, прототипы и EventEmitter",
+      "description": "Работа с объектами, дескрипторами, прототипным наследованием и реализацией собственного EventEmitter (on, off, once, emit) с корректным управлением слушателями.",
+      "difficulty": "medium",
+      "tags": [
+        "#js",
+        "#objects",
+        "#prototypes",
+        "#events"
+      ],
+      "testSuite": "clusters/01-js-core/03-objects-and-prototypes/task-04-objects.test.js",
+      "testSuites": [
+        "clusters/01-js-core/03-objects-and-prototypes/task-04-objects.test.js"
+      ],
+      "prerequisites": [
+        "closures-and-currying"
+      ],
+      "keyConcepts": [
+        "Prototypes",
+        "this binding",
+        "EventEmitter",
+        "Pub/Sub"
+      ],
+      "createdAt": "2026-12-08T13:22:37.403Z"
+    },
+    {
+      "id": "js-core-tagged-templates",
+      "order": 4,
+      "clusterId": "js-core",
+      "topicId": "tagged-templates",
+      "topicPath": "js-core.tagged-templates",
+      "folderPath": "clusters/01-js-core/04-tagged-templates",
+      "slug": "tagged-templates",
+      "title": "Tagged Template Literals и безопасный DSL",
+      "description": "Механизм вызова tag-функций с массивом статических строк (strings, strings.raw) и интерполированных значений, создание безопасных шаблонизаторов и встроенных мини-DSL.",
+      "difficulty": "medium",
+      "tags": [
+        "#js",
+        "#tagged-templates",
+        "#dsl",
+        "#strings"
+      ],
+      "testSuite": "clusters/01-js-core/04-tagged-templates/task-34-advanced-js-tagged-templates.test.js",
+      "testSuites": [
+        "clusters/01-js-core/04-tagged-templates/task-34-advanced-js-tagged-templates.test.js"
+      ],
+      "prerequisites": [
+        "closures-and-currying"
+      ],
+      "keyConcepts": [
+        "Tagged Templates",
+        "TemplateStringsArray",
+        "strings.raw",
+        "DSL"
+      ],
+      "createdAt": "2026-12-08T13:22:37.403Z"
+    },
+    {
+      "id": "async-promises",
+      "order": 5,
+      "clusterId": "async-concurrency",
+      "topicId": "promises-and-async-await",
+      "topicPath": "async-concurrency.promises-and-async-await",
+      "folderPath": "clusters/02-async-and-concurrency/01-promises-and-async-await",
+      "slug": "promises-and-async-await",
+      "title": "Асинхронный JS: Promise и async/await",
+      "description": "Основы асинхронного программирования: создание Promise, async/await, обработка отказов через try/catch, комбинирование через Promise.all / Promise.race и таймауты.",
+      "difficulty": "medium",
+      "tags": [
+        "#js",
+        "#async",
+        "#promises"
+      ],
+      "testSuite": "clusters/02-async-and-concurrency/01-promises-and-async-await/task-03-async.test.js",
+      "testSuites": [
+        "clusters/02-async-and-concurrency/01-promises-and-async-await/task-03-async.test.js"
+      ],
+      "prerequisites": [
+        "closures-and-currying"
+      ],
+      "keyConcepts": [
+        "Promise",
+        "async/await",
+        "Promise.all",
+        "Error Handling"
+      ],
+      "createdAt": "2026-12-08T13:22:37.404Z"
+    },
+    {
+      "id": "async-timers-queues",
+      "order": 6,
+      "clusterId": "async-concurrency",
+      "topicId": "debounce-throttle-and-queues",
+      "topicPath": "async-concurrency.debounce-throttle-and-queues",
+      "folderPath": "clusters/02-async-and-concurrency/02-debounce-throttle-and-queues",
+      "slug": "debounce-throttle-and-queues",
+      "title": "Debounce, Throttle, Retry и Promise Queue",
+      "description": "Классические утилиты управления частотой событий (debounce, throttle с таймерами), базовый retry, runSequentially и управление очередью промисов с ограничением конкурентности.",
+      "difficulty": "medium",
+      "tags": [
+        "#js",
+        "#async",
+        "#debounce",
+        "#throttle",
+        "#concurrency"
+      ],
+      "testSuite": "clusters/02-async-and-concurrency/02-debounce-throttle-and-queues/task-05-advanced-async.test.js",
+      "testSuites": [
+        "clusters/02-async-and-concurrency/02-debounce-throttle-and-queues/task-05-advanced-async.test.js"
+      ],
+      "prerequisites": [
+        "promises-and-async-await"
+      ],
+      "keyConcepts": [
+        "debounce",
+        "throttle",
+        "setTimeout",
+        "Async Queue"
+      ],
+      "createdAt": "2026-12-08T13:22:37.404Z"
+    },
+    {
+      "id": "async-series-pipeline",
+      "order": 7,
+      "clusterId": "async-concurrency",
+      "topicId": "async-series-pipeline",
+      "topicPath": "async-concurrency.async-series-pipeline",
+      "folderPath": "clusters/02-async-and-concurrency/03-async-series-pipeline",
+      "slug": "async-series-pipeline",
+      "title": "Последовательный пайплайн (asyncSeries)",
+      "description": "Реализация строго последовательного исполнения массива синхронных и асинхронных функций с прокидыванием результата предыдущего шага в следующий и прерыванием через AbortSignal.",
+      "difficulty": "medium",
+      "tags": [
+        "#js",
+        "#async",
+        "#pipeline",
+        "#waterfall"
+      ],
+      "testSuite": "clusters/02-async-and-concurrency/03-async-series-pipeline/solution.test.js",
+      "testSuites": [
+        "clusters/02-async-and-concurrency/03-async-series-pipeline/solution.test.js"
+      ],
+      "prerequisites": [
+        "promises-and-async-await"
+      ],
+      "keyConcepts": [
+        "Async Waterfall",
+        "Sequential Pipeline",
+        "AbortSignal"
+      ],
+      "createdAt": "2026-12-08T13:22:37.405Z"
+    },
+    {
+      "id": "async-promise-pool",
+      "order": 8,
+      "clusterId": "async-concurrency",
+      "topicId": "promise-pool",
+      "topicPath": "async-concurrency.promise-pool",
+      "folderPath": "clusters/02-async-and-concurrency/04-promise-pool",
+      "slug": "promise-pool",
+      "title": "Пул параллельных промисов (promisePool)",
+      "description": "Паттерн ограниченного параллелизма: запуск фабрик промисов с лимитом concurrency, немедленный подхват следующей задачи при освобождении слота и сохранение исходного порядка индексов.",
+      "difficulty": "hard",
+      "tags": [
+        "#js",
+        "#async",
+        "#concurrency",
+        "#pool"
+      ],
+      "testSuite": "clusters/02-async-and-concurrency/04-promise-pool/solution.test.js",
+      "testSuites": [
+        "clusters/02-async-and-concurrency/04-promise-pool/solution.test.js"
+      ],
+      "prerequisites": [
+        "async-series-pipeline"
+      ],
+      "keyConcepts": [
+        "Concurrency Limit",
+        "Worker Pool",
+        "Result Ordering"
+      ],
+      "createdAt": "2026-12-08T13:22:37.405Z"
+    },
+    {
+      "id": "async-retry-backoff",
+      "order": 9,
+      "clusterId": "async-concurrency",
+      "topicId": "retry-exponential-backoff",
+      "topicPath": "async-concurrency.retry-exponential-backoff",
+      "folderPath": "clusters/02-async-and-concurrency/05-retry-exponential-backoff",
+      "slug": "retry-exponential-backoff",
+      "title": "Retry с экспоненциальной задержкой (retryWithBackoff)",
+      "description": "Паттерн отказоустойчивости при сетевых сбоях: экспоненциальный рост задержки между попытками, предикат фильтрации повторяемых ошибок и предотвращение бесконечных ретраев.",
+      "difficulty": "medium",
+      "tags": [
+        "#js",
+        "#async",
+        "#resilience",
+        "#retry"
+      ],
+      "testSuite": "clusters/02-async-and-concurrency/05-retry-exponential-backoff/solution.test.js",
+      "testSuites": [
+        "clusters/02-async-and-concurrency/05-retry-exponential-backoff/solution.test.js"
+      ],
+      "prerequisites": [
+        "debounce-throttle-and-queues"
+      ],
+      "keyConcepts": [
+        "Exponential Backoff",
+        "Resilience",
+        "shouldRetry predicate"
+      ],
+      "createdAt": "2026-12-08T13:22:37.405Z"
+    },
+    {
+      "id": "async-deferred-promise",
+      "order": 10,
+      "clusterId": "async-concurrency",
+      "topicId": "deferred-promise",
+      "topicPath": "async-concurrency.deferred-promise",
+      "folderPath": "clusters/02-async-and-concurrency/06-deferred-promise",
+      "slug": "deferred-promise",
+      "title": "Отложенный промис (createDeferred)",
+      "description": "Создание контроллера createDeferred(), выносящего resolve/reject наружу с отслеживанием status (pending/resolved/rejected), isSettled и защитой от повторного завершения.",
+      "difficulty": "easy",
+      "tags": [
+        "#js",
+        "#async",
+        "#patterns",
+        "#deferred"
+      ],
+      "testSuite": "clusters/02-async-and-concurrency/06-deferred-promise/solution.test.js",
+      "testSuites": [
+        "clusters/02-async-and-concurrency/06-deferred-promise/solution.test.js"
+      ],
+      "prerequisites": [
+        "promises-and-async-await"
+      ],
+      "keyConcepts": [
+        "Deferred Pattern",
+        "State Inspection",
+        "Idempotency"
+      ],
+      "createdAt": "2026-12-08T13:22:37.405Z"
+    },
+    {
+      "id": "async-abort-controller",
+      "order": 11,
+      "clusterId": "async-concurrency",
+      "topicId": "abort-controller",
+      "topicPath": "async-concurrency.abort-controller",
+      "folderPath": "clusters/02-async-and-concurrency/07-abort-controller",
+      "slug": "abort-controller",
+      "title": "AbortController и кооперативная отмена",
+      "description": "Управление жизненным циклом асинхронных операций через стандартный AbortController/AbortSignal: очистка таймеров и подписок, комбинирование нескольких сигналов отмены.",
+      "difficulty": "medium",
+      "tags": [
+        "#js",
+        "#abort-controller",
+        "#abort-signal",
+        "#cancellation"
+      ],
+      "testSuite": "clusters/02-async-and-concurrency/07-abort-controller/task-35-advanced-js-abort-controller.test.js",
+      "testSuites": [
+        "clusters/02-async-and-concurrency/07-abort-controller/task-35-advanced-js-abort-controller.test.js"
+      ],
+      "prerequisites": [
+        "async-series-pipeline",
+        "deferred-promise"
+      ],
+      "keyConcepts": [
+        "AbortController",
+        "AbortSignal",
+        "Cancellation",
+        "Cleanup"
+      ],
+      "createdAt": "2026-12-08T13:22:37.406Z"
+    },
+    {
+      "id": "async-workers-limiter",
+      "order": 12,
+      "clusterId": "async-concurrency",
+      "topicId": "workers-and-rate-limiter",
+      "topicPath": "async-concurrency.workers-and-rate-limiter",
+      "folderPath": "clusters/02-async-and-concurrency/08-workers-and-rate-limiter",
+      "slug": "workers-and-rate-limiter",
+      "title": "Worker Threads и Rate Limiter",
+      "description": "Системная конкурентность в Node.js/JS: вынос CPU-интенсивных задач за пределы главного потока и алгоритмы rate limiting для защиты ресурсов.",
+      "difficulty": "hard",
+      "tags": [
+        "#js",
+        "#workers",
+        "#rate-limiter",
+        "#concurrency"
+      ],
+      "testSuite": "clusters/02-async-and-concurrency/08-workers-and-rate-limiter/task-36-workers-and-limiter.test.cjs",
+      "testSuites": [
+        "clusters/02-async-and-concurrency/08-workers-and-rate-limiter/task-36-workers-and-limiter.test.cjs"
+      ],
+      "prerequisites": [
+        "promise-pool",
+        "abort-controller"
+      ],
+      "keyConcepts": [
+        "Worker Threads",
+        "Rate Limiter",
+        "Token Bucket",
+        "Concurrency"
+      ],
+      "createdAt": "2026-12-08T13:22:37.406Z"
+    },
+    {
+      "id": "adv-proxy-reflect",
+      "order": 13,
+      "clusterId": "advanced-js",
+      "topicId": "proxy-and-reflect",
+      "topicPath": "advanced-js.proxy-and-reflect",
+      "folderPath": "clusters/03-advanced-js-and-memory/01-proxy-and-reflect",
+      "slug": "proxy-and-reflect",
+      "title": "Proxy и Reflect API",
+      "description": "Метапрограммирование в JS: создание прозрачных прокси для валидации данных, логирования доступа, отрицательной индексации и сохранения инвариантов через Reflect.",
+      "difficulty": "medium",
+      "tags": [
+        "#js",
+        "#proxy",
+        "#reflect",
+        "#metaprogramming"
+      ],
+      "testSuite": "clusters/03-advanced-js-and-memory/01-proxy-and-reflect/task-10-advanced-js.test.js",
+      "testSuites": [
+        "clusters/03-advanced-js-and-memory/01-proxy-and-reflect/task-10-advanced-js.test.js"
+      ],
+      "prerequisites": [
+        "objects-and-prototypes"
+      ],
+      "keyConcepts": [
+        "Proxy Traps",
+        "Reflect API",
+        "Metaprogramming",
+        "Validation"
+      ],
+      "createdAt": "2026-12-08T13:22:37.406Z"
+    },
+    {
+      "id": "adv-weakmap-symbol",
+      "order": 14,
+      "clusterId": "advanced-js",
+      "topicId": "weakmap-weakset-symbol",
+      "topicPath": "advanced-js.weakmap-weakset-symbol",
+      "folderPath": "clusters/03-advanced-js-and-memory/02-weakmap-weakset-symbol",
+      "slug": "weakmap-weakset-symbol",
+      "title": "WeakMap, WeakSet и Symbol",
+      "description": "Использование WeakMap/WeakSet для хранения метаданных и приватного состояния объектов без препятствия сборке мусора, а также Symbol и Symbol.for для скрытых свойств.",
+      "difficulty": "medium",
+      "tags": [
+        "#js",
+        "#weakmap",
+        "#weakset",
+        "#symbol"
+      ],
+      "testSuite": "clusters/03-advanced-js-and-memory/02-weakmap-weakset-symbol/task-11-advanced-js.test.cjs",
+      "testSuites": [
+        "clusters/03-advanced-js-and-memory/02-weakmap-weakset-symbol/task-11-advanced-js.test.cjs"
+      ],
+      "prerequisites": [
+        "objects-and-prototypes"
+      ],
+      "keyConcepts": [
+        "WeakMap",
+        "WeakSet",
+        "Symbol",
+        "Private State"
+      ],
+      "createdAt": "2026-12-08T13:22:37.406Z"
+    },
+    {
+      "id": "adv-generators",
+      "order": 15,
+      "clusterId": "advanced-js",
+      "topicId": "generators-and-iterators",
+      "topicPath": "advanced-js.generators-and-iterators",
+      "folderPath": "clusters/03-advanced-js-and-memory/03-generators-and-iterators",
+      "slug": "generators-and-iterators",
+      "title": "Генераторы и итераторы",
+      "description": "Протоколы Iterable и Iterator: ленивое вычисление бесконечных последовательностей, пагинация, двусторонний обмен данными через next(value) и композиция генераторов.",
+      "difficulty": "medium",
+      "tags": [
+        "#js",
+        "#generators",
+        "#iterators"
+      ],
+      "testSuite": "clusters/03-advanced-js-and-memory/03-generators-and-iterators/task-12-advanced-js.test.js",
+      "testSuites": [
+        "clusters/03-advanced-js-and-memory/03-generators-and-iterators/task-12-advanced-js.test.js"
+      ],
+      "prerequisites": [
+        "closures-and-currying"
+      ],
+      "keyConcepts": [
+        "Symbol.iterator",
+        "Generators",
+        "yield",
+        "Lazy Evaluation"
+      ],
+      "createdAt": "2026-12-08T13:22:37.406Z"
+    },
+    {
+      "id": "adv-async-iterables",
+      "order": 16,
+      "clusterId": "advanced-js",
+      "topicId": "async-iterables",
+      "topicPath": "advanced-js.async-iterables",
+      "folderPath": "clusters/03-advanced-js-and-memory/04-async-iterables",
+      "slug": "async-iterables",
+      "title": "Асинхронные итераторы и for await...of",
+      "description": "Комбинирование генераторов и промисов: async function*, чтение постраничных API в цикле for await...of, трансформация и батчинг асинхронных потоков.",
+      "difficulty": "medium",
+      "tags": [
+        "#js",
+        "#async-iterables",
+        "#for-await"
+      ],
+      "testSuite": "clusters/03-advanced-js-and-memory/04-async-iterables/task-19-advanced-for.test.js",
+      "testSuites": [
+        "clusters/03-advanced-js-and-memory/04-async-iterables/task-19-advanced-for.test.js"
+      ],
+      "prerequisites": [
+        "generators-and-iterators",
+        "promises-and-async-await"
+      ],
+      "keyConcepts": [
+        "Symbol.asyncIterator",
+        "async function*",
+        "for await...of"
+      ],
+      "createdAt": "2026-12-08T13:22:37.407Z"
+    },
+    {
+      "id": "adv-weakref",
+      "order": 17,
+      "clusterId": "advanced-js",
+      "topicId": "weakref-and-finalization",
+      "topicPath": "advanced-js.weakref-and-finalization",
+      "folderPath": "clusters/03-advanced-js-and-memory/05-weakref-and-finalization",
+      "slug": "weakref-and-finalization",
+      "title": "WeakRef и FinalizationRegistry",
+      "description": "Тонкое управление памятью в JS: создание кэшей на базе WeakRef.deref() с автоматической очисткой ключей через FinalizationRegistry при уничтожении объектов GC.",
+      "difficulty": "hard",
+      "tags": [
+        "#js",
+        "#weakref",
+        "#finalization-registry",
+        "#memory"
+      ],
+      "testSuite": "clusters/03-advanced-js-and-memory/05-weakref-and-finalization/task-21-advanced-js.test.js",
+      "testSuites": [
+        "clusters/03-advanced-js-and-memory/05-weakref-and-finalization/task-21-advanced-js.test.js"
+      ],
+      "prerequisites": [
+        "weakmap-weakset-symbol"
+      ],
+      "keyConcepts": [
+        "WeakRef",
+        "FinalizationRegistry",
+        "Garbage Collection",
+        "Weak Cache"
+      ],
+      "createdAt": "2026-12-08T13:22:37.407Z"
+    },
+    {
+      "id": "adv-binary-arrays",
+      "order": 18,
+      "clusterId": "advanced-js",
+      "topicId": "binary-and-typed-arrays",
+      "topicPath": "advanced-js.binary-and-typed-arrays",
+      "folderPath": "clusters/03-advanced-js-and-memory/06-binary-and-typed-arrays",
+      "slug": "binary-and-typed-arrays",
+      "title": "ArrayBuffer, TypedArrays и DataView",
+      "description": "Чтение и запись бинарных форматов в памяти: ArrayBuffer, Uint8Array/Int32Array/Float64Array, DataView с контролем порядка байтов (big/little endian).",
+      "difficulty": "hard",
+      "tags": [
+        "#js",
+        "#arraybuffer",
+        "#typedarrays",
+        "#binary"
+      ],
+      "testSuite": "clusters/03-advanced-js-and-memory/06-binary-and-typed-arrays/task-22-advanced-js.test.js",
+      "testSuites": [
+        "clusters/03-advanced-js-and-memory/06-binary-and-typed-arrays/task-22-advanced-js.test.js"
+      ],
+      "prerequisites": [
+        "arrays-and-functions"
+      ],
+      "keyConcepts": [
+        "ArrayBuffer",
+        "TypedArray",
+        "DataView",
+        "Endianness"
+      ],
+      "createdAt": "2026-12-08T13:22:37.407Z"
+    },
+    {
+      "id": "adv-intl-regexp",
+      "order": 19,
+      "clusterId": "advanced-js",
+      "topicId": "intl-and-regexp",
+      "topicPath": "advanced-js.intl-and-regexp",
+      "folderPath": "clusters/03-advanced-js-and-memory/07-intl-and-regexp",
+      "slug": "intl-and-regexp",
+      "title": "Intl API и продвинутые RegExp",
+      "description": "Интернационализация через Intl.NumberFormat, Intl.DateTimeFormat, Intl.PluralRules и продвинутые возможности регулярных выражений (именованные группы, lookbehind).",
+      "difficulty": "medium",
+      "tags": [
+        "#js",
+        "#intl",
+        "#regexp",
+        "#i18n"
+      ],
+      "testSuite": "clusters/03-advanced-js-and-memory/07-intl-and-regexp/task-23-advanced-js.test.js",
+      "testSuites": [
+        "clusters/03-advanced-js-and-memory/07-intl-and-regexp/task-23-advanced-js.test.js"
+      ],
+      "prerequisites": [
+        "arrays-and-functions"
+      ],
+      "keyConcepts": [
+        "Intl.NumberFormat",
+        "Intl.DateTimeFormat",
+        "Named Groups",
+        "Lookbehind"
+      ],
+      "createdAt": "2026-12-08T13:22:37.407Z"
+    },
+    {
+      "id": "ts-types-interfaces",
+      "order": 20,
+      "clusterId": "typescript",
+      "topicId": "ts-types-and-interfaces",
+      "topicPath": "typescript.ts-types-and-interfaces",
+      "folderPath": "clusters/04-typescript/01-types-and-interfaces",
+      "slug": "ts-types-and-interfaces",
+      "title": "TypeScript: Типы и интерфейсы",
+      "description": "Базовые приёмы статической типизации в TypeScript: interface vs type, строгая типизация функций фильтрации, группировки и преобразования пользователей.",
+      "difficulty": "easy",
+      "tags": [
+        "#ts",
+        "#types",
+        "#interfaces"
+      ],
+      "testSuite": "clusters/04-typescript/01-types-and-interfaces/task-06-typescript.test.ts",
+      "testSuites": [
+        "clusters/04-typescript/01-types-and-interfaces/task-06-typescript.test.ts"
+      ],
+      "prerequisites": [
+        "arrays-and-functions"
+      ],
+      "keyConcepts": [
+        "interface",
+        "type alias",
+        "Optional Properties",
+        "Type Inference"
+      ],
+      "createdAt": "2026-12-08T13:22:37.408Z"
+    },
+    {
+      "id": "ts-generics",
+      "order": 21,
+      "clusterId": "typescript",
+      "topicId": "ts-generics-and-utilities",
+      "topicPath": "typescript.ts-generics-and-utilities",
+      "folderPath": "clusters/04-typescript/02-generics-and-utilities",
+      "slug": "ts-generics-and-utilities",
+      "title": "TypeScript: Generics и Utility Types",
+      "description": "Создание переиспользуемых обобщённых функций и контейнеров с ограничениями типов (extends, keyof), использование Pick, Omit, Partial, Record.",
+      "difficulty": "medium",
+      "tags": [
+        "#ts",
+        "#generics",
+        "#utility-types"
+      ],
+      "testSuite": "clusters/04-typescript/02-generics-and-utilities/task-07-typescript.test.ts",
+      "testSuites": [
+        "clusters/04-typescript/02-generics-and-utilities/task-07-typescript.test.ts"
+      ],
+      "prerequisites": [
+        "ts-types-and-interfaces"
+      ],
+      "keyConcepts": [
+        "Generics",
+        "keyof",
+        "Pick/Omit/Partial",
+        "Constraints"
+      ],
+      "createdAt": "2026-12-08T13:22:37.408Z"
+    },
+    {
+      "id": "ts-conditional-mapped",
+      "order": 22,
+      "clusterId": "typescript",
+      "topicId": "ts-conditional-and-mapped-types",
+      "topicPath": "typescript.ts-conditional-and-mapped-types",
+      "folderPath": "clusters/04-typescript/03-conditional-and-mapped-types",
+      "slug": "ts-conditional-and-mapped-types",
+      "title": "TypeScript: Conditional & Mapped Types",
+      "description": "Преобразование объектных типов с помощью mapped types и фильтрация ключей через conditional types (NonNullable, KeysOfType, FunctionKeys, deepReadonly).",
+      "difficulty": "medium",
+      "tags": [
+        "#ts",
+        "#conditional-types",
+        "#mapped-types"
+      ],
+      "testSuite": "clusters/04-typescript/03-conditional-and-mapped-types/task-08-typescript.test.ts",
+      "testSuites": [
+        "clusters/04-typescript/03-conditional-and-mapped-types/task-08-typescript.test.ts"
+      ],
+      "prerequisites": [
+        "ts-generics-and-utilities"
+      ],
+      "keyConcepts": [
+        "Conditional Types",
+        "Mapped Types",
+        "ReadonlyDeep",
+        "Distributive Unions"
+      ],
+      "createdAt": "2026-12-08T13:22:37.408Z"
+    },
+    {
+      "id": "ts-unions-guards",
+      "order": 23,
+      "clusterId": "typescript",
+      "topicId": "ts-unions-and-type-guards",
+      "topicPath": "typescript.ts-unions-and-type-guards",
+      "folderPath": "clusters/04-typescript/04-unions-and-type-guards",
+      "slug": "ts-unions-and-type-guards",
+      "title": "TypeScript: Discriminated Unions & Type Guards",
+      "description": "Моделирование состояний и событий через размеченные объединения (Discriminated Unions), пользовательские type guards и проверка полноты через never.",
+      "difficulty": "medium",
+      "tags": [
+        "#ts",
+        "#discriminated-unions",
+        "#type-guards"
+      ],
+      "testSuite": "clusters/04-typescript/04-unions-and-type-guards/task-09-typescript.test.ts",
+      "testSuites": [
+        "clusters/04-typescript/04-unions-and-type-guards/task-09-typescript.test.ts"
+      ],
+      "prerequisites": [
+        "ts-types-and-interfaces"
+      ],
+      "keyConcepts": [
+        "Discriminated Unions",
+        "Type Predicates",
+        "never",
+        "Narrowing"
+      ],
+      "createdAt": "2026-12-08T13:22:37.408Z"
+    },
+    {
+      "id": "ts-template-literals",
+      "order": 24,
+      "clusterId": "typescript",
+      "topicId": "ts-template-literal-types",
+      "topicPath": "typescript.ts-template-literal-types",
+      "folderPath": "clusters/04-typescript/05-template-literal-types",
+      "slug": "ts-template-literal-types",
+      "title": "TypeScript: Template Literal Types",
+      "description": "Манипуляции со строками на уровне системы типов: Capitalize, Uppercase, парсинг шаблонов маршрутов, типизация событий и ключей через шаблонные литералы.",
+      "difficulty": "hard",
+      "tags": [
+        "#ts",
+        "#template-literal-types",
+        "#string-manipulation"
+      ],
+      "testSuite": "clusters/04-typescript/05-template-literal-types/task-13-typescript.test.ts",
+      "testSuites": [
+        "clusters/04-typescript/05-template-literal-types/task-13-typescript.test.ts"
+      ],
+      "prerequisites": [
+        "ts-conditional-and-mapped-types"
+      ],
+      "keyConcepts": [
+        "Template Literal Types",
+        "infer in strings",
+        "Intrinsic String Types"
+      ],
+      "createdAt": "2026-12-08T13:22:37.408Z"
+    },
+    {
+      "id": "ts-recursive-types",
+      "order": 25,
+      "clusterId": "typescript",
+      "topicId": "ts-recursive-types",
+      "topicPath": "typescript.ts-recursive-types",
+      "folderPath": "clusters/04-typescript/06-recursive-types",
+      "slug": "ts-recursive-types",
+      "title": "TypeScript: Recursive Types",
+      "description": "Построение рекурсивных определений типов для деревьев, JSON-схем, вложенных путей к свойствам (dot-notation paths) и глубокой трансформации объектов.",
+      "difficulty": "hard",
+      "tags": [
+        "#ts",
+        "#recursive-types",
+        "#type-level"
+      ],
+      "testSuite": "clusters/04-typescript/06-recursive-types/task-14-typescript.test.ts",
+      "testSuites": [
+        "clusters/04-typescript/06-recursive-types/task-14-typescript.test.ts"
+      ],
+      "prerequisites": [
+        "ts-conditional-and-mapped-types"
+      ],
+      "keyConcepts": [
+        "Recursive Types",
+        "infer",
+        "Dot Paths",
+        "Type-level Computation"
+      ],
+      "createdAt": "2026-12-08T13:22:37.409Z"
+    },
+    {
+      "id": "ts-branded-types",
+      "order": 26,
+      "clusterId": "typescript",
+      "topicId": "ts-branded-types",
+      "topicPath": "typescript.ts-branded-types",
+      "folderPath": "clusters/04-typescript/07-branded-types",
+      "slug": "ts-branded-types",
+      "title": "TypeScript: Branded Types",
+      "description": "Эмуляция номинальной типизации в структурном TypeScript через unique symbol / brand-теги и smart-конструкторы с runtime-валидацией.",
+      "difficulty": "hard",
+      "tags": [
+        "#ts",
+        "#branded-types",
+        "#nominal-typing"
+      ],
+      "testSuite": "clusters/04-typescript/07-branded-types/task-15-typescript.test.ts",
+      "testSuites": [
+        "clusters/04-typescript/07-branded-types/task-15-typescript.test.ts"
+      ],
+      "prerequisites": [
+        "ts-unions-and-type-guards"
+      ],
+      "keyConcepts": [
+        "Nominal Typing",
+        "Branded Types",
+        "Opaque Types",
+        "Assertion Functions"
+      ],
+      "createdAt": "2026-12-08T13:22:37.409Z"
+    },
+    {
+      "id": "ts-complex-mapped",
+      "order": 27,
+      "clusterId": "typescript",
+      "topicId": "ts-complex-mapped-types",
+      "topicPath": "typescript.ts-complex-mapped-types",
+      "folderPath": "clusters/04-typescript/08-complex-mapped-types",
+      "slug": "ts-complex-mapped-types",
+      "title": "TypeScript: Сложные Mapped Types",
+      "description": "Комбинированное применение key remapping, фильтрации свойств по типу значения, создания getter/setter-обёрток и условного изменения модификаторов.",
+      "difficulty": "hard",
+      "tags": [
+        "#ts",
+        "#complex-types",
+        "#mapped-types"
+      ],
+      "testSuite": "clusters/04-typescript/08-complex-mapped-types/task-20-typescript-complex-types.test.ts",
+      "testSuites": [
+        "clusters/04-typescript/08-complex-mapped-types/task-20-typescript-complex-types.test.ts"
+      ],
+      "prerequisites": [
+        "ts-recursive-types",
+        "ts-template-literal-types"
+      ],
+      "keyConcepts": [
+        "Key Remapping (as)",
+        "Modifiers (+/-)",
+        "Complex Mapped Types"
+      ],
+      "createdAt": "2026-12-08T13:22:37.409Z"
+    },
+    {
+      "id": "algo-binary-search",
+      "order": 28,
+      "clusterId": "algorithms",
+      "topicId": "algo-binary-search",
+      "topicPath": "algorithms.algo-binary-search",
+      "folderPath": "clusters/05-algorithms/01-binary-search",
+      "slug": "algo-binary-search",
+      "title": "Алгоритмы: Бинарный поиск",
+      "description": "Классический двоичный поиск в отсортированном массиве, поиск границ диапазона (lowerBound/upperBound), поиск в повёрнутом массиве и бинарный поиск по ответу.",
+      "difficulty": "medium",
+      "tags": [
+        "#algo",
+        "#binary-search"
+      ],
+      "testSuite": "clusters/05-algorithms/01-binary-search/task-24-algorithms-binary-search.test.js",
+      "testSuites": [
+        "clusters/05-algorithms/01-binary-search/task-24-algorithms-binary-search.test.js"
+      ],
+      "prerequisites": [
+        "arrays-and-functions"
+      ],
+      "keyConcepts": [
+        "Binary Search",
+        "Lower/Upper Bound",
+        "O(log n)",
+        "Search on Answer"
+      ],
+      "createdAt": "2026-12-08T13:22:37.409Z"
+    },
+    {
+      "id": "algo-binary-search-classic",
+      "order": 29,
+      "clusterId": "algorithms",
+      "topicId": "algo-binary-search-comparator",
+      "topicPath": "algorithms.algo-binary-search-comparator",
+      "folderPath": "clusters/05-algorithms/02-binary-search-comparator",
+      "slug": "algo-binary-search-comparator",
+      "title": "Binary Search с компаратором (js-algorithms)",
+      "description": "Адаптация задачи из js-algorithms (по мотивам trekhleb/javascript-algorithms): универсальный бинарный поиск с пользовательским компаратором для сортированных массивов объектов.",
+      "difficulty": "easy",
+      "tags": [
+        "#algo",
+        "#binary-search",
+        "#js-algorithms"
+      ],
+      "testSuite": "clusters/05-algorithms/02-binary-search-comparator/binarySearch.test.js",
+      "testSuites": [
+        "clusters/05-algorithms/02-binary-search-comparator/binarySearch.test.js"
+      ],
+      "prerequisites": [
+        "algo-binary-search"
+      ],
+      "keyConcepts": [
+        "Comparator Callback",
+        "Generic Binary Search",
+        "Boundary Invariants"
+      ],
+      "createdAt": "2026-12-08T13:22:37.409Z"
+    },
+    {
+      "id": "algo-sliding-window",
+      "order": 30,
+      "clusterId": "algorithms",
+      "topicId": "algo-sliding-window",
+      "topicPath": "algorithms.algo-sliding-window",
+      "folderPath": "clusters/05-algorithms/03-sliding-window-two-pointers",
+      "slug": "algo-sliding-window",
+      "title": "Алгоритмы: Скользящее окно и два указателя",
+      "description": "Паттерны Sliding Window (окно фиксированной и переменной длины) и Two Pointers для поиска подмассивов/подстрок с заданными ограничениями без квадратичного перебора.",
+      "difficulty": "medium",
+      "tags": [
+        "#algo",
+        "#sliding-window",
+        "#two-pointers"
+      ],
+      "testSuite": "clusters/05-algorithms/03-sliding-window-two-pointers/task-25-algorithms-sliding-window.test.js",
+      "testSuites": [
+        "clusters/05-algorithms/03-sliding-window-two-pointers/task-25-algorithms-sliding-window.test.js"
+      ],
+      "prerequisites": [
+        "arrays-and-functions"
+      ],
+      "keyConcepts": [
+        "Sliding Window",
+        "Two Pointers",
+        "O(n) Time"
+      ],
+      "createdAt": "2026-12-08T13:22:37.410Z"
+    },
+    {
+      "id": "algo-bubble-sort",
+      "order": 31,
+      "clusterId": "algorithms",
+      "topicId": "algo-bubble-sort",
+      "topicPath": "algorithms.algo-bubble-sort",
+      "folderPath": "clusters/05-algorithms/04-bubble-sort",
+      "slug": "algo-bubble-sort",
+      "title": "Bubble Sort с компаратором (js-algorithms)",
+      "description": "Адаптация из js-algorithms: базовая сортировка обменами с ранним выходом при отсутствии перестановок и поддержкой функции-компаратора.",
+      "difficulty": "easy",
+      "tags": [
+        "#algo",
+        "#sorting",
+        "#js-algorithms"
+      ],
+      "testSuite": "clusters/05-algorithms/04-bubble-sort/bubbleSort.test.js",
+      "testSuites": [
+        "clusters/05-algorithms/04-bubble-sort/bubbleSort.test.js"
+      ],
+      "prerequisites": [
+        "arrays-and-functions"
+      ],
+      "keyConcepts": [
+        "Sorting",
+        "Comparator",
+        "Early Exit",
+        "O(n^2)"
+      ],
+      "createdAt": "2026-12-08T13:22:37.410Z"
+    },
+    {
+      "id": "algo-dp",
+      "order": 32,
+      "clusterId": "algorithms",
+      "topicId": "algo-dp",
+      "topicPath": "algorithms.algo-dp",
+      "folderPath": "clusters/05-algorithms/05-dynamic-programming",
+      "slug": "algo-dp",
+      "title": "Алгоритмы: Динамическое программирование",
+      "description": "Декомпозиция задач на перекрывающиеся подзадачи: переход от наивной рекурсии к мемоизации (top-down) и табличному DP (bottom-up) с оптимизацией памяти.",
+      "difficulty": "hard",
+      "tags": [
+        "#algo",
+        "#dp",
+        "#dynamic-programming"
+      ],
+      "testSuite": "clusters/05-algorithms/05-dynamic-programming/task-26-algorithms-dp.test.js",
+      "testSuites": [
+        "clusters/05-algorithms/05-dynamic-programming/task-26-algorithms-dp.test.js"
+      ],
+      "prerequisites": [
+        "algo-sliding-window"
+      ],
+      "keyConcepts": [
+        "Memoization",
+        "Tabulation",
+        "State Transition",
+        "Optimal Substructure"
+      ],
+      "createdAt": "2026-12-08T13:22:37.410Z"
+    },
+    {
+      "id": "algo-graphs-bfs-dfs",
+      "order": 33,
+      "clusterId": "algorithms",
+      "topicId": "algo-graphs",
+      "topicPath": "algorithms.algo-graphs",
+      "folderPath": "clusters/05-algorithms/06-graphs-bfs-dfs",
+      "slug": "algo-graphs",
+      "title": "Алгоритмы: Графы (BFS, DFS, кратчайший путь)",
+      "description": "Представление графа списками смежности, поиск в ширину (BFS) и в глубину (DFS), поиск кратчайшего пути в невзвешенном графе, топологическая сортировка.",
+      "difficulty": "hard",
+      "tags": [
+        "#algo",
+        "#graphs",
+        "#bfs",
+        "#dfs"
+      ],
+      "testSuite": "clusters/05-algorithms/06-graphs-bfs-dfs/task-27-algorithms-graphs.test.js",
+      "testSuites": [
+        "clusters/05-algorithms/06-graphs-bfs-dfs/task-27-algorithms-graphs.test.js"
+      ],
+      "prerequisites": [
+        "algo-sliding-window"
+      ],
+      "keyConcepts": [
+        "Adjacency List",
+        "BFS",
+        "DFS",
+        "Shortest Path",
+        "Cycle Detection"
+      ],
+      "createdAt": "2026-12-08T13:22:37.410Z"
+    },
+    {
+      "id": "algo-binary-tree",
+      "order": 34,
+      "clusterId": "algorithms",
+      "topicId": "algo-binary-tree",
+      "topicPath": "algorithms.algo-binary-tree",
+      "folderPath": "clusters/05-algorithms/07-binary-tree-algorithms",
+      "slug": "algo-binary-tree",
+      "title": "Алгоритмы на бинарных деревьях",
+      "description": "Рекурсивные и итеративные обходы двоичного дерева, вычисление глубины, проверка сбалансированности по высоте и валидация инварианта дерева поиска.",
+      "difficulty": "hard",
+      "tags": [
+        "#algo",
+        "#binary-tree",
+        "#tree-algorithms"
+      ],
+      "testSuite": "clusters/05-algorithms/07-binary-tree-algorithms/task-33-binary-tree-algorithms.test.js",
+      "testSuites": [
+        "clusters/05-algorithms/07-binary-tree-algorithms/task-33-binary-tree-algorithms.test.js"
+      ],
+      "prerequisites": [
+        "ds-bst"
+      ],
+      "keyConcepts": [
+        "Tree Traversals",
+        "DFS/BFS on Trees",
+        "Height Balance",
+        "BST Validation"
+      ],
+      "createdAt": "2026-12-08T13:22:37.410Z"
+    },
+    {
+      "id": "ds-graph-structure",
+      "order": 35,
+      "clusterId": "data-structures",
+      "topicId": "ds-graph",
+      "topicPath": "data-structures.ds-graph",
+      "folderPath": "clusters/06-data-structures/01-graph-and-traversals",
+      "slug": "ds-graph",
+      "title": "Граф, Queue и классические обходы BFS/DFS",
+      "description": "Адаптация из js-algorithms (trekhleb): ориентированный и неориентированный граф с вершинами и рёбрами, очередь FIFO и обходы BFS/DFS с хуками enterVertex/leaveVertex.",
+      "difficulty": "medium",
+      "tags": [
+        "#ds",
+        "#graph",
+        "#queue",
+        "#js-algorithms"
+      ],
+      "testSuite": "clusters/06-data-structures/01-graph-and-traversals/Graph.test.js",
+      "testSuites": [
+        "clusters/06-data-structures/01-graph-and-traversals/Graph.test.js",
+        "clusters/06-data-structures/01-graph-and-traversals/breadthFirstSearch.test.js",
+        "clusters/06-data-structures/01-graph-and-traversals/depthFirstSearch.test.js"
+      ],
+      "prerequisites": [
+        "objects-and-prototypes"
+      ],
+      "keyConcepts": [
+        "Graph",
+        "GraphVertex",
+        "GraphEdge",
+        "Queue",
+        "BFS/DFS Callbacks"
+      ],
+      "createdAt": "2026-12-08T13:22:37.411Z"
+    },
+    {
+      "id": "ds-bst",
+      "order": 36,
+      "clusterId": "data-structures",
+      "topicId": "ds-bst",
+      "topicPath": "data-structures.ds-bst",
+      "folderPath": "clusters/06-data-structures/02-binary-search-tree",
+      "slug": "ds-bst",
+      "title": "Структура данных: Binary Search Tree",
+      "description": "Реализация структуры Binary Search Tree с сохранением инварианта (левое поддерево < корень < правое поддерево) и корректным удалением узла с двумя потомками.",
+      "difficulty": "medium",
+      "tags": [
+        "#ds",
+        "#bst",
+        "#binary-tree"
+      ],
+      "testSuite": "clusters/06-data-structures/02-binary-search-tree/task-32-binary-tree-structure.test.js",
+      "testSuites": [
+        "clusters/06-data-structures/02-binary-search-tree/task-32-binary-tree-structure.test.js"
+      ],
+      "prerequisites": [
+        "objects-and-prototypes"
+      ],
+      "keyConcepts": [
+        "BST",
+        "Insertion",
+        "Deletion",
+        "In-order Property"
+      ],
+      "createdAt": "2026-12-08T13:22:37.411Z"
+    },
+    {
+      "id": "ds-trie",
+      "order": 37,
+      "clusterId": "data-structures",
+      "topicId": "ds-trie",
+      "topicPath": "data-structures.ds-trie",
+      "folderPath": "clusters/06-data-structures/03-trie",
+      "slug": "ds-trie",
+      "title": "Структура данных: Trie (префиксное дерево)",
+      "description": "Реализация Trie (insert, search, startsWith, autocomplete, delete) для мгновенного поиска по строковым префиксам за O(L), где L — длина слова.",
+      "difficulty": "hard",
+      "tags": [
+        "#ds",
+        "#trie",
+        "#prefix-tree"
+      ],
+      "testSuite": "clusters/06-data-structures/03-trie/task-28-data-structures-trie.test.js",
+      "testSuites": [
+        "clusters/06-data-structures/03-trie/task-28-data-structures-trie.test.js"
+      ],
+      "prerequisites": [
+        "ds-bst"
+      ],
+      "keyConcepts": [
+        "Trie",
+        "Prefix Search",
+        "Autocomplete"
+      ],
+      "createdAt": "2026-12-08T13:22:37.411Z"
+    },
+    {
+      "id": "ds-min-heap",
+      "order": 38,
+      "clusterId": "data-structures",
+      "topicId": "ds-min-heap",
+      "topicPath": "data-structures.ds-min-heap",
+      "folderPath": "clusters/06-data-structures/04-min-heap",
+      "slug": "ds-min-heap",
+      "title": "Структура данных: MinHeap",
+      "description": "Хранение бинарной кучи в плоском массиве, операции insert, extractMin, peek и heapify за линейное время для приоритетных очередей и задач k-наименьших.",
+      "difficulty": "hard",
+      "tags": [
+        "#ds",
+        "#minheap",
+        "#priority-queue"
+      ],
+      "testSuite": "clusters/06-data-structures/04-min-heap/task-29-data-structures-minheap.test.js",
+      "testSuites": [
+        "clusters/06-data-structures/04-min-heap/task-29-data-structures-minheap.test.js"
+      ],
+      "prerequisites": [
+        "arrays-and-functions"
+      ],
+      "keyConcepts": [
+        "MinHeap",
+        "Priority Queue",
+        "siftUp / siftDown",
+        "O(log n)"
+      ],
+      "createdAt": "2026-12-08T13:22:37.411Z"
+    },
+    {
+      "id": "ds-union-find",
+      "order": 39,
+      "clusterId": "data-structures",
+      "topicId": "ds-union-find",
+      "topicPath": "data-structures.ds-union-find",
+      "folderPath": "clusters/06-data-structures/05-union-find",
+      "slug": "ds-union-find",
+      "title": "Структура данных: Disjoint Set (Union-Find)",
+      "description": "Реализация Disjoint Set Union (find, union, connected) с оптимизациями path compression и union by rank для проверки связности графов за почти O(1).",
+      "difficulty": "hard",
+      "tags": [
+        "#ds",
+        "#union-find",
+        "#disjoint-set"
+      ],
+      "testSuite": "clusters/06-data-structures/05-union-find/task-30-data-structures-union-find.test.js",
+      "testSuites": [
+        "clusters/06-data-structures/05-union-find/task-30-data-structures-union-find.test.js"
+      ],
+      "prerequisites": [
+        "ds-graph"
+      ],
+      "keyConcepts": [
+        "Union-Find",
+        "Disjoint Set",
+        "Path Compression",
+        "Union by Rank"
+      ],
+      "createdAt": "2026-12-08T13:22:37.412Z"
+    },
+    {
+      "id": "ds-lru-cache",
+      "order": 40,
+      "clusterId": "data-structures",
+      "topicId": "ds-lru-cache",
+      "topicPath": "data-structures.ds-lru-cache",
+      "folderPath": "clusters/06-data-structures/06-lru-cache",
+      "slug": "ds-lru-cache",
+      "title": "LRU Cache за O(1)",
+      "description": "Проектирование кэша фиксированной ёмкости с операциями get и put за O(1) и политикой вытеснения элемента, к которому обращались дольше всего.",
+      "difficulty": "hard",
+      "tags": [
+        "#ds",
+        "#lru-cache",
+        "#interview",
+        "#cache"
+      ],
+      "testSuite": "clusters/06-data-structures/06-lru-cache/task-interview-07-lru-cache.test.js",
+      "testSuites": [
+        "clusters/06-data-structures/06-lru-cache/task-interview-07-lru-cache.test.js"
+      ],
+      "prerequisites": [
+        "objects-and-prototypes"
+      ],
+      "keyConcepts": [
+        "LRU Cache",
+        "O(1) get/put",
+        "Map Ordering",
+        "Doubly Linked List"
+      ],
+      "createdAt": "2026-12-08T13:22:37.412Z"
+    },
+    {
+      "id": "ds-lfu-cache",
+      "order": 41,
+      "clusterId": "data-structures",
+      "topicId": "ds-lfu-cache",
+      "topicPath": "data-structures.ds-lfu-cache",
+      "folderPath": "clusters/06-data-structures/07-lfu-cache",
+      "slug": "ds-lfu-cache",
+      "title": "Структура данных: LFU Cache",
+      "description": "Сложная структура кэша с отслеживанием частот (minFreq + бакеты частот) и вытеснением наименее часто используемого элемента (при равенстве — самого старого).",
+      "difficulty": "hard",
+      "tags": [
+        "#ds",
+        "#lfu-cache",
+        "#cache"
+      ],
+      "testSuite": "clusters/06-data-structures/07-lfu-cache/task-31-data-structures-lfu-cache.test.js",
+      "testSuites": [
+        "clusters/06-data-structures/07-lfu-cache/task-31-data-structures-lfu-cache.test.js"
+      ],
+      "prerequisites": [
+        "ds-lru-cache"
+      ],
+      "keyConcepts": [
+        "LFU Cache",
+        "Frequency Buckets",
+        "O(1) Eviction"
+      ],
+      "createdAt": "2026-12-08T13:22:37.412Z"
+    },
+    {
+      "id": "ui-react-hooks",
+      "order": 42,
+      "clusterId": "reactive-ui",
+      "topicId": "ui-react-hooks",
+      "topicPath": "reactive-ui.ui-react-hooks",
+      "folderPath": "clusters/07-reactive-and-ui/01-react-custom-hooks",
+      "slug": "ui-react-hooks",
+      "title": "React: Custom Hooks и SearchInput",
+      "description": "Разработка переиспользуемых React-хуков для синхронизации состояния с localStorage и отложенного поиска, а также тестирование компонентов через @testing-library/react.",
+      "difficulty": "medium",
+      "tags": [
+        "#react",
+        "#custom-hooks",
+        "#state"
+      ],
+      "testSuite": "clusters/07-reactive-and-ui/01-react-custom-hooks/task-16-react.test.tsx",
+      "testSuites": [
+        "clusters/07-reactive-and-ui/01-react-custom-hooks/task-16-react.test.tsx"
+      ],
+      "prerequisites": [
+        "debounce-throttle-and-queues",
+        "ts-types-and-interfaces"
+      ],
+      "keyConcepts": [
+        "Custom Hooks",
+        "useEffect",
+        "useLocalStorage",
+        "React Testing Library"
+      ],
+      "createdAt": "2026-12-08T13:22:37.412Z"
+    },
+    {
+      "id": "ui-react-context",
+      "order": 43,
+      "clusterId": "reactive-ui",
+      "topicId": "ui-react-context",
+      "topicPath": "reactive-ui.ui-react-context",
+      "folderPath": "clusters/07-reactive-and-ui/02-react-context-performance",
+      "slug": "ui-react-context",
+      "title": "React: Context API и Performance Optimization",
+      "description": "Управление глобальной темой через React Context API и предотвращение лишних ререндеров дочернего дерева с помощью React.memo и useMemo.",
+      "difficulty": "medium",
+      "tags": [
+        "#react",
+        "#context-api",
+        "#performance"
+      ],
+      "testSuite": "clusters/07-reactive-and-ui/02-react-context-performance/task-17-react.test.tsx",
+      "testSuites": [
+        "clusters/07-reactive-and-ui/02-react-context-performance/task-17-react.test.tsx"
+      ],
+      "prerequisites": [
+        "ui-react-hooks"
+      ],
+      "keyConcepts": [
+        "Context API",
+        "React.memo",
+        "useMemo",
+        "Render Optimization"
+      ],
+      "createdAt": "2026-12-08T13:22:37.412Z"
+    },
+    {
+      "id": "ui-rxjs-streams",
+      "order": 44,
+      "clusterId": "reactive-ui",
+      "topicId": "ui-rxjs-streams",
+      "topicPath": "reactive-ui.ui-rxjs-streams",
+      "folderPath": "clusters/07-reactive-and-ui/03-rxjs-streams",
+      "slug": "ui-rxjs-streams",
+      "title": "RxJS: потоки ввода, switchMap и retry",
+      "description": "Декларативная обработка потоков событий в RxJS: фильтрация дубликатов, отмена устаревших поисковых запросов через switchMap и экспоненциальные повторы на Observable.",
+      "difficulty": "medium",
+      "tags": [
+        "#rxjs",
+        "#observables",
+        "#reactive"
+      ],
+      "testSuite": "clusters/07-reactive-and-ui/03-rxjs-streams/task-18-rxjs.test.cjs",
+      "testSuites": [
+        "clusters/07-reactive-and-ui/03-rxjs-streams/task-18-rxjs.test.cjs"
+      ],
+      "prerequisites": [
+        "debounce-throttle-and-queues",
+        "retry-exponential-backoff"
+      ],
+      "keyConcepts": [
+        "Observable",
+        "Subject",
+        "switchMap",
+        "debounceTime",
+        "RxJS Retry"
+      ],
+      "createdAt": "2026-12-08T13:22:37.413Z"
+    },
+    {
+      "id": "interview-two-sum-js",
+      "order": 45,
+      "clusterId": "interview",
+      "topicId": "interview-two-sum-js",
+      "topicPath": "interview.interview-two-sum-js",
+      "folderPath": "clusters/08-interview/01-two-sum-js",
+      "slug": "interview-two-sum-js",
+      "title": "Interview 01: Two Sum (JS)",
+      "description": "Классическая задача на хеш-таблицу/Map для однопроходного поиска пары чисел.",
+      "difficulty": "easy",
+      "tags": [
+        "#interview",
+        "#two-sum",
+        "#js"
+      ],
+      "testSuite": "clusters/08-interview/01-two-sum-js/task-interview-01-two-sum.test.js",
+      "testSuites": [
+        "clusters/08-interview/01-two-sum-js/task-interview-01-two-sum.test.js"
+      ],
+      "prerequisites": [
+        "arrays-and-functions"
+      ],
+      "keyConcepts": [
+        "Hash Map",
+        "Complement Lookup",
+        "O(n)"
+      ],
+      "createdAt": "2026-12-08T13:22:37.413Z"
+    },
+    {
+      "id": "interview-chunk-array-js",
+      "order": 46,
+      "clusterId": "interview",
+      "topicId": "interview-chunk-array-js",
+      "topicPath": "interview.interview-chunk-array-js",
+      "folderPath": "clusters/08-interview/02-chunk-array-js",
+      "slug": "interview-chunk-array-js",
+      "title": "Interview 02: Chunk Array (JS)",
+      "description": "Разделение входного массива на подмассивы длины size с обработкой граничных аргументов.",
+      "difficulty": "easy",
+      "tags": [
+        "#interview",
+        "#chunk-array",
+        "#js"
+      ],
+      "testSuite": "clusters/08-interview/02-chunk-array-js/task-interview-02-chunk-array.test.js",
+      "testSuites": [
+        "clusters/08-interview/02-chunk-array-js/task-interview-02-chunk-array.test.js"
+      ],
+      "prerequisites": [
+        "arrays-and-functions"
+      ],
+      "keyConcepts": [
+        "Array Slicing",
+        "Boundary Checks"
+      ],
+      "createdAt": "2026-12-08T13:22:37.413Z"
+    },
+    {
+      "id": "interview-two-sum-ts",
+      "order": 47,
+      "clusterId": "interview",
+      "topicId": "interview-two-sum-ts",
+      "topicPath": "interview.interview-two-sum-ts",
+      "folderPath": "clusters/08-interview/03-two-sum-ts",
+      "slug": "interview-two-sum-ts",
+      "title": "Interview 03: Two Sum (TS)",
+      "description": "Реализация Two Sum на TypeScript со строгой типизацией возвращаемого кортежа.",
+      "difficulty": "easy",
+      "tags": [
+        "#interview",
+        "#two-sum",
+        "#ts"
+      ],
+      "testSuite": "clusters/08-interview/03-two-sum-ts/task-interview-03-two-sum.test.ts",
+      "testSuites": [
+        "clusters/08-interview/03-two-sum-ts/task-interview-03-two-sum.test.ts"
+      ],
+      "prerequisites": [
+        "interview-two-sum-js",
+        "ts-types-and-interfaces"
+      ],
+      "keyConcepts": [
+        "Tuple Return Type",
+        "Map<number, number>"
+      ],
+      "createdAt": "2026-12-08T13:22:37.413Z"
+    },
+    {
+      "id": "interview-chunk-array-ts",
+      "order": 48,
+      "clusterId": "interview",
+      "topicId": "interview-chunk-array-ts",
+      "topicPath": "interview.interview-chunk-array-ts",
+      "folderPath": "clusters/08-interview/04-chunk-array-ts",
+      "slug": "interview-chunk-array-ts",
+      "title": "Interview 04: Chunk Array (TS)",
+      "description": "Generic-реализация разбиения массива на чанки с сохранением типа элементов.",
+      "difficulty": "easy",
+      "tags": [
+        "#interview",
+        "#chunk-array",
+        "#ts"
+      ],
+      "testSuite": "clusters/08-interview/04-chunk-array-ts/task-interview-04-chunk-array.test.ts",
+      "testSuites": [
+        "clusters/08-interview/04-chunk-array-ts/task-interview-04-chunk-array.test.ts"
+      ],
+      "prerequisites": [
+        "interview-chunk-array-js",
+        "ts-generics-and-utilities"
+      ],
+      "keyConcepts": [
+        "Generic Functions",
+        "T[][]"
+      ],
+      "createdAt": "2026-12-08T13:22:37.414Z"
+    },
+    {
+      "id": "interview-group-by",
+      "order": 49,
+      "clusterId": "interview",
+      "topicId": "interview-group-by",
+      "topicPath": "interview.interview-group-by",
+      "folderPath": "clusters/08-interview/05-group-by",
+      "slug": "interview-group-by",
+      "title": "Interview 05: groupBy",
+      "description": "Универсальная функция groupBy(items, keyOrFn) без мутации элементов и с поддержкой прототипно-безопасного результата.",
+      "difficulty": "medium",
+      "tags": [
+        "#interview",
+        "#group-by",
+        "#arrays"
+      ],
+      "testSuite": "clusters/08-interview/05-group-by/task-interview-05-group-by.test.js",
+      "testSuites": [
+        "clusters/08-interview/05-group-by/task-interview-05-group-by.test.js"
+      ],
+      "prerequisites": [
+        "arrays-and-functions"
+      ],
+      "keyConcepts": [
+        "Aggregation",
+        "Higher-Order Functions",
+        "Reducer"
+      ],
+      "createdAt": "2026-12-08T13:22:37.414Z"
+    },
+    {
+      "id": "interview-flatten-deep",
+      "order": 50,
+      "clusterId": "interview",
+      "topicId": "interview-flatten-deep",
+      "topicPath": "interview.interview-flatten-deep",
+      "folderPath": "clusters/08-interview/06-flatten-deep",
+      "slug": "interview-flatten-deep",
+      "title": "Interview 06: flattenDeep",
+      "description": "Раскрытие произвольно вложенных массивов без использования встроенного Array.prototype.flat(Infinity).",
+      "difficulty": "medium",
+      "tags": [
+        "#interview",
+        "#flatten-deep",
+        "#recursion"
+      ],
+      "testSuite": "clusters/08-interview/06-flatten-deep/task-interview-06-flatten-deep.test.js",
+      "testSuites": [
+        "clusters/08-interview/06-flatten-deep/task-interview-06-flatten-deep.test.js"
+      ],
+      "prerequisites": [
+        "arrays-and-functions"
+      ],
+      "keyConcepts": [
+        "Recursion",
+        "Stack Traversal",
+        "Arrays"
+      ],
+      "createdAt": "2026-12-08T13:22:37.414Z"
+    },
+    {
+      "id": "interview-merge-intervals",
+      "order": 51,
+      "clusterId": "interview",
+      "topicId": "interview-merge-intervals",
+      "topicPath": "interview.interview-merge-intervals",
+      "folderPath": "clusters/08-interview/07-merge-intervals",
+      "slug": "interview-merge-intervals",
+      "title": "Interview 07: Merge Intervals (TS)",
+      "description": "Классическая задача на сортировку интервалов [start, end] и линейное слияние перекрывающихся отрезков.",
+      "difficulty": "medium",
+      "tags": [
+        "#interview",
+        "#merge-intervals",
+        "#ts",
+        "#algo"
+      ],
+      "testSuite": "clusters/08-interview/07-merge-intervals/task-interview-08-merge-intervals.test.ts",
+      "testSuites": [
+        "clusters/08-interview/07-merge-intervals/task-interview-08-merge-intervals.test.ts"
+      ],
+      "prerequisites": [
+        "ts-types-and-interfaces",
+        "algo-sliding-window"
+      ],
+      "keyConcepts": [
+        "Intervals",
+        "Sorting",
+        "Greedy Merge"
+      ],
+      "createdAt": "2026-12-08T13:22:37.414Z"
+    }
+  ]
+}

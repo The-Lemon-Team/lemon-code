@@ -1,0 +1,30 @@
+{
+  "id": "ui-react-hooks",
+  "clusterId": "reactive-ui",
+  "order": 1,
+  "title": "React: Custom Hooks и State Management",
+  "summary": "useLocalStorage, useDebounce и SearchInput (jsdom + Testing Library).",
+  "description": "Разработка переиспользуемых React-хуков для синхронизации состояния с localStorage и отложенного поиска, а также тестирование компонентов через @testing-library/react.",
+  "keyConcepts": [
+    "Custom Hooks",
+    "useEffect",
+    "useLocalStorage",
+    "React Testing Library"
+  ],
+  "prerequisites": [
+    "debounce-throttle-and-queues",
+    "ts-types-and-interfaces"
+  ],
+  "difficulty": "medium",
+  "tags": [
+    "#react",
+    "#custom-hooks",
+    "#state"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "ui-react-hooks",
+    "title": "React: Custom Hooks и SearchInput",
+    "testSuite": "task-16-react.test.tsx"
+  }
+}

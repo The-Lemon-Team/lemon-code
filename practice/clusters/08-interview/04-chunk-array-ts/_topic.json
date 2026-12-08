@@ -1,0 +1,28 @@
+{
+  "id": "interview-chunk-array-ts",
+  "clusterId": "interview",
+  "order": 4,
+  "title": "Chunk Array (TypeScript)",
+  "summary": "Обобщённый chunkArray<T>(arr: T[], size: number): T[][].",
+  "description": "Generic-реализация разбиения массива на чанки с сохранением типа элементов.",
+  "keyConcepts": [
+    "Generic Functions",
+    "T[][]"
+  ],
+  "prerequisites": [
+    "interview-chunk-array-js",
+    "ts-generics-and-utilities"
+  ],
+  "difficulty": "easy",
+  "tags": [
+    "#interview",
+    "#chunk-array",
+    "#ts"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "interview-chunk-array-ts",
+    "title": "Interview 04: Chunk Array (TS)",
+    "testSuite": "task-interview-04-chunk-array.test.ts"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ts-branded-types",
+  "clusterId": "typescript",
+  "order": 7,
+  "title": "Branded Types и номинальная типизация",
+  "summary": "Защита от перепутывания примитивов (UserId, OrderId, Email, PositiveInt).",
+  "description": "Эмуляция номинальной типизации в структурном TypeScript через unique symbol / brand-теги и smart-конструкторы с runtime-валидацией.",
+  "keyConcepts": [
+    "Nominal Typing",
+    "Branded Types",
+    "Opaque Types",
+    "Assertion Functions"
+  ],
+  "prerequisites": [
+    "ts-unions-and-type-guards"
+  ],
+  "difficulty": "hard",
+  "tags": [
+    "#ts",
+    "#branded-types",
+    "#nominal-typing"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "ts-branded-types",
+    "title": "TypeScript: Branded Types",
+    "testSuite": "task-15-typescript.test.ts"
+  }
+}

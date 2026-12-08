@@ -1,0 +1,29 @@
+{
+  "id": "retry-exponential-backoff",
+  "clusterId": "async-concurrency",
+  "order": 5,
+  "title": "Retry с экспоненциальной задержкой",
+  "summary": "Устойчивые повторы с backoffFactor, предикатом shouldRetry и callback-хуками.",
+  "description": "Паттерн отказоустойчивости при сетевых сбоях: экспоненциальный рост задержки между попытками, предикат фильтрации повторяемых ошибок и предотвращение бесконечных ретраев.",
+  "keyConcepts": [
+    "Exponential Backoff",
+    "Resilience",
+    "shouldRetry predicate"
+  ],
+  "prerequisites": [
+    "debounce-throttle-and-queues"
+  ],
+  "difficulty": "medium",
+  "tags": [
+    "#js",
+    "#async",
+    "#resilience",
+    "#retry"
+  ],
+  "source": "async-challenges",
+  "task": {
+    "id": "async-retry-backoff",
+    "title": "Retry с экспоненциальной задержкой (retryWithBackoff)",
+    "testSuite": "solution.test.js"
+  }
+}

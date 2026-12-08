@@ -1,0 +1,29 @@
+{
+  "id": "algo-binary-tree",
+  "clusterId": "algorithms",
+  "order": 7,
+  "title": "Алгоритмы на бинарных деревьях",
+  "summary": "Обходы (in/pre/post/level-order), maxDepth, isBalanced и проверка isBST.",
+  "description": "Рекурсивные и итеративные обходы двоичного дерева, вычисление глубины, проверка сбалансированности по высоте и валидация инварианта дерева поиска.",
+  "keyConcepts": [
+    "Tree Traversals",
+    "DFS/BFS on Trees",
+    "Height Balance",
+    "BST Validation"
+  ],
+  "prerequisites": [
+    "ds-bst"
+  ],
+  "difficulty": "hard",
+  "tags": [
+    "#algo",
+    "#binary-tree",
+    "#tree-algorithms"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "algo-binary-tree",
+    "title": "Алгоритмы на бинарных деревьях",
+    "testSuite": "task-33-binary-tree-algorithms.test.js"
+  }
+}

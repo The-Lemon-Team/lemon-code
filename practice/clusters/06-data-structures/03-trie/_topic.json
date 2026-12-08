@@ -1,0 +1,28 @@
+{
+  "id": "ds-trie",
+  "clusterId": "data-structures",
+  "order": 3,
+  "title": "Префиксное дерево (Trie)",
+  "summary": "Быстрый поиск слов, префиксов и автодополнение.",
+  "description": "Реализация Trie (insert, search, startsWith, autocomplete, delete) для мгновенного поиска по строковым префиксам за O(L), где L — длина слова.",
+  "keyConcepts": [
+    "Trie",
+    "Prefix Search",
+    "Autocomplete"
+  ],
+  "prerequisites": [
+    "ds-bst"
+  ],
+  "difficulty": "hard",
+  "tags": [
+    "#ds",
+    "#trie",
+    "#prefix-tree"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "ds-trie",
+    "title": "Структура данных: Trie (префиксное дерево)",
+    "testSuite": "task-28-data-structures-trie.test.js"
+  }
+}

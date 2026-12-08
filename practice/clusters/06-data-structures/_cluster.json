@@ -1,0 +1,12 @@
+{
+  "id": "data-structures",
+  "order": 6,
+  "title": "Структуры данных",
+  "subtitle": "Деревья, графы, кучи, префиксные деревья и кэши",
+  "description": "Проектирование эффективных структур данных с нуля: ООП-модель графа и очереди, BST, Trie, MinHeap, Disjoint Set (Union-Find) и кэши LRU/LFU за O(1).",
+  "icon": "account_tree",
+  "color": "#0d9488",
+  "prerequisites": [
+    "js-core"
+  ]
+}

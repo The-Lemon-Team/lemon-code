@@ -1,0 +1,30 @@
+{
+  "id": "tagged-templates",
+  "clusterId": "js-core",
+  "order": 4,
+  "title": "Tagged Template Literals и мини-DSL",
+  "summary": "Тегированные шаблоны для безопасного SQL/HTML-экранирования и форматирования.",
+  "description": "Механизм вызова tag-функций с массивом статических строк (strings, strings.raw) и интерполированных значений, создание безопасных шаблонизаторов и встроенных мини-DSL.",
+  "keyConcepts": [
+    "Tagged Templates",
+    "TemplateStringsArray",
+    "strings.raw",
+    "DSL"
+  ],
+  "prerequisites": [
+    "closures-and-currying"
+  ],
+  "difficulty": "medium",
+  "tags": [
+    "#js",
+    "#tagged-templates",
+    "#dsl",
+    "#strings"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "js-core-tagged-templates",
+    "title": "Tagged Template Literals и безопасный DSL",
+    "testSuite": "task-34-advanced-js-tagged-templates.test.js"
+  }
+}

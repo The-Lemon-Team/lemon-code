@@ -1,0 +1,30 @@
+{
+  "id": "binary-and-typed-arrays",
+  "clusterId": "advanced-js",
+  "order": 6,
+  "title": "ArrayBuffer, TypedArrays и DataView",
+  "summary": "Низкоуровневая работа с бинарными данными и endianness.",
+  "description": "Чтение и запись бинарных форматов в памяти: ArrayBuffer, Uint8Array/Int32Array/Float64Array, DataView с контролем порядка байтов (big/little endian).",
+  "keyConcepts": [
+    "ArrayBuffer",
+    "TypedArray",
+    "DataView",
+    "Endianness"
+  ],
+  "prerequisites": [
+    "arrays-and-functions"
+  ],
+  "difficulty": "hard",
+  "tags": [
+    "#js",
+    "#arraybuffer",
+    "#typedarrays",
+    "#binary"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "adv-binary-arrays",
+    "title": "ArrayBuffer, TypedArrays и DataView",
+    "testSuite": "task-22-advanced-js.test.js"
+  }
+}

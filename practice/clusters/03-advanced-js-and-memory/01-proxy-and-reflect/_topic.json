@@ -1,0 +1,30 @@
+{
+  "id": "proxy-and-reflect",
+  "clusterId": "advanced-js",
+  "order": 1,
+  "title": "Proxy и Reflect API",
+  "summary": "Ловушки get/set/has/apply, реактивная валидация и виртуальные свойства.",
+  "description": "Метапрограммирование в JS: создание прозрачных прокси для валидации данных, логирования доступа, отрицательной индексации и сохранения инвариантов через Reflect.",
+  "keyConcepts": [
+    "Proxy Traps",
+    "Reflect API",
+    "Metaprogramming",
+    "Validation"
+  ],
+  "prerequisites": [
+    "objects-and-prototypes"
+  ],
+  "difficulty": "medium",
+  "tags": [
+    "#js",
+    "#proxy",
+    "#reflect",
+    "#metaprogramming"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "adv-proxy-reflect",
+    "title": "Proxy и Reflect API",
+    "testSuite": "task-10-advanced-js.test.js"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ds-lfu-cache",
+  "clusterId": "data-structures",
+  "order": 7,
+  "title": "LFU Cache (Least Frequently Used)",
+  "summary": "Вытеснение по минимальной частоте обращений + tie-break по LRU за O(1).",
+  "description": "Сложная структура кэша с отслеживанием частот (minFreq + бакеты частот) и вытеснением наименее часто используемого элемента (при равенстве — самого старого).",
+  "keyConcepts": [
+    "LFU Cache",
+    "Frequency Buckets",
+    "O(1) Eviction"
+  ],
+  "prerequisites": [
+    "ds-lru-cache"
+  ],
+  "difficulty": "hard",
+  "tags": [
+    "#ds",
+    "#lfu-cache",
+    "#cache"
+  ],
+  "source": "js-practice",
+  "task": {
+    "id": "ds-lfu-cache",
+    "title": "Структура данных: LFU Cache",
+    "testSuite": "task-31-data-structures-lfu-cache.test.js"
+  }
+}
