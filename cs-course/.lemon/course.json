@@ -1,0 +1,245 @@
+{
+  "version": "1.0",
+  "book": {
+    "title": "Теоретический минимум по Computer Science",
+    "author": "Владстон Феррейра Фило",
+    "language": "TypeScript + Jest"
+  },
+  "updatedAt": "2026-12-10T00:53:54.665Z",
+  "modules": [
+    {
+      "id": "cs-foundations",
+      "folderPath": "clusters/01-foundations",
+      "order": 1,
+      "title": "Основы вычислительного мышления",
+      "subtitle": "Идеи, логика, комбинаторика и вероятность",
+      "bookChapter": "Глава 1 (с. 14–43) + Приложения I–II",
+      "description": "Инструменты дискретной математики, с которых начинается превращение жизненной задачи в вычислимое решение: блок-схемы, псевдокод, математические модели, булева алгебра, таблицы истинности, комбинаторный подсчёт и теория вероятностей.",
+      "icon": "calculate",
+      "color": "#986801",
+      "prerequisites": [],
+      "topicIds": [
+        "models-and-pseudocode",
+        "logic-and-truth-tables",
+        "combinatorics-and-sums",
+        "probability"
+      ],
+      "topicsCount": 4
+    },
+    {
+      "id": "cs-complexity",
+      "folderPath": "clusters/02-complexity",
+      "order": 2,
+      "title": "Вычислительная сложность",
+      "subtitle": "Анализ T(n), нотация Big-O, экспоненциальный взрыв и память",
+      "bookChapter": "Глава 2 (с. 44–56)",
+      "description": "Как предсказать, справится ли алгоритм с миллионом элементов, ещё до запуска на реальных данных: подсчёт операций T(n), лучший/худший/средний случаи, доминантный член, нотация O-большое, NP-полные задачи и пространственная сложность.",
+      "icon": "speed",
+      "color": "#4078f2",
+      "prerequisites": [
+        "cs-foundations"
+      ],
+      "topicIds": [
+        "time-complexity-cases",
+        "big-o-and-space"
+      ],
+      "topicsCount": 2
+    }
+  ],
+  "topics": [
+    {
+      "id": "models-and-pseudocode",
+      "moduleId": "cs-foundations",
+      "order": 1,
+      "globalOrder": 1,
+      "folderPath": "clusters/01-foundations/01-models-and-pseudocode",
+      "title": "Идеи, псевдокод и математические модели",
+      "bookRef": "Раздел 1.1 (с. 15–20)",
+      "summary": "Фиксация алгоритма в блок-схемах и псевдокоде, моделирование задачи уравнениями (загон для скота).",
+      "description": "Учимся выносить логику из головы на бумагу с помощью блок-схем и псевдокода, а также формулировать практические ограничения в виде математической модели для поиска оптимума.",
+      "keyConcepts": [
+        "Блок-схемы",
+        "Псевдокод",
+        "Математическая модель",
+        "Квадратичный оптимум"
+      ],
+      "prerequisites": [],
+      "difficulty": "easy",
+      "estimatedMinutes": 25,
+      "theoryFile": "clusters/01-foundations/01-models-and-pseudocode/theory.md",
+      "quizFile": "clusters/01-foundations/01-models-and-pseudocode/quiz.json",
+      "quizCount": 4,
+      "task": {
+        "id": "cs-01-01-models",
+        "title": "Псевдокод и модель загона для скота",
+        "description": "Переведите алгоритм поиска максимума трёх чисел из псевдокода на TypeScript и реализуйте расчёт оптимальных размеров прямоугольного загона с перегородкой для заданной длины проволоки.",
+        "entryFile": "clusters/01-foundations/01-models-and-pseudocode/task.ts",
+        "testSuite": "clusters/01-foundations/01-models-and-pseudocode/task.test.ts"
+      }
+    },
+    {
+      "id": "logic-and-truth-tables",
+      "moduleId": "cs-foundations",
+      "order": 2,
+      "globalOrder": 2,
+      "folderPath": "clusters/01-foundations/02-logic-and-truth-tables",
+      "title": "Логика, булева алгебра и таблицы истинности",
+      "bookRef": "Раздел 1.2 (с. 20–31) + Приложение I (с. 217–218)",
+      "summary": "Импликация, противопоставление, законы де Моргана, таблицы истинности, логические вентили и системы счисления.",
+      "description": "Разбираем формальную логику программиста: как избегать обратной ошибки, упрощать условия по де Моргану, проверять непротиворечивость требований через таблицы истинности и строить двоичный сумматор из логических вентилей.",
+      "keyConcepts": [
+        "Импликация A → B",
+        "Законы де Моргана",
+        "Таблицы истинности",
+        "Логические вентили",
+        "Системы счисления"
+      ],
+      "prerequisites": [
+        "models-and-pseudocode"
+      ],
+      "difficulty": "medium",
+      "estimatedMinutes": 40,
+      "theoryFile": "clusters/01-foundations/02-logic-and-truth-tables/theory.md",
+      "quizFile": "clusters/01-foundations/02-logic-and-truth-tables/quiz.json",
+      "quizCount": 5,
+      "task": {
+        "id": "cs-01-02-logic",
+        "title": "Хрупкая система, сумматор вентилей и системы счисления",
+        "description": "Реализуйте импликацию/эквивалентность, проверку 4 требований задачи «Хрупкая система» по всем 16 состояниям, 2-разрядный двоичный сумматор на вентилях и конвертер систем счисления.",
+        "entryFile": "clusters/01-foundations/02-logic-and-truth-tables/task.ts",
+        "testSuite": "clusters/01-foundations/02-logic-and-truth-tables/task.test.ts"
+      }
+    },
+    {
+      "id": "combinatorics-and-sums",
+      "moduleId": "cs-foundations",
+      "order": 3,
+      "globalOrder": 3,
+      "folderPath": "clusters/01-foundations/03-combinatorics-and-sums",
+      "title": "Комбинаторика и правило суммирования",
+      "bookRef": "Раздел 1.3 (с. 31–38) + Приложение II (с. 219)",
+      "summary": "Правило умножения, перестановки с повторениями и без, сочетания (бином) и формула Гаусса.",
+      "description": "Развиваем комбинаторную интуицию для оценки пространства перебора: факториалы, размещения, перестановки с повторяющимися элементами, биномиальные коэффициенты и быстрое суммирование последовательностей.",
+      "keyConcepts": [
+        "Правило умножения",
+        "Факториал n!",
+        "Перестановки без повторений",
+        "Сочетания C(n, m)",
+        "Формула Гаусса"
+      ],
+      "prerequisites": [
+        "models-and-pseudocode"
+      ],
+      "difficulty": "medium",
+      "estimatedMinutes": 35,
+      "theoryFile": "clusters/01-foundations/03-combinatorics-and-sums/theory.md",
+      "quizFile": "clusters/01-foundations/03-combinatorics-and-sums/quiz.json",
+      "quizCount": 5,
+      "task": {
+        "id": "cs-01-03-combinatorics",
+        "title": "Факториалы, анаграммы, бином и формула Гаусса",
+        "description": "Реализуйте комбинаторные формулы (перестановки, уникальные перестановки слова, сочетания), генератор подмножеств размера k и расчёт пар дней по методу Гаусса.",
+        "entryFile": "clusters/01-foundations/03-combinatorics-and-sums/task.ts",
+        "testSuite": "clusters/01-foundations/03-combinatorics-and-sums/task.test.ts"
+      }
+    },
+    {
+      "id": "probability",
+      "moduleId": "cs-foundations",
+      "order": 4,
+      "globalOrder": 4,
+      "folderPath": "clusters/01-foundations/04-probability",
+      "title": "Вероятность и надёжность систем",
+      "bookRef": "Раздел 1.4 (с. 38–43)",
+      "summary": "Независимые, несовместные и взаимодополняющие события, резервирование, «заблуждение игрока» и биномиальное распределение.",
+      "description": "Применяем комбинаторику к расчёту вероятностей отказов серверов и дисков, разбираем разницу между сложением и перемножением вероятностей, а также биномиальную формулу для серии испытаний.",
+      "keyConcepts": [
+        "Независимые события",
+        "Несовместные события",
+        "Взаимодополняющие события",
+        "Заблуждение игрока",
+        "Биномиальное распределение"
+      ],
+      "prerequisites": [
+        "combinatorics-and-sums"
+      ],
+      "difficulty": "medium",
+      "estimatedMinutes": 35,
+      "theoryFile": "clusters/01-foundations/04-probability/theory.md",
+      "quizFile": "clusters/01-foundations/04-probability/quiz.json",
+      "quizCount": 4,
+      "task": {
+        "id": "cs-01-04-probability",
+        "title": "Надёжность резервирования, Защита башни и Биномиальное распределение",
+        "description": "Реализуйте расчёт вероятности одновременного отказа резервных дисков, вероятность поражения цели хотя бы одной башней (через дополнение) и биномиальное распределение.",
+        "entryFile": "clusters/01-foundations/04-probability/task.ts",
+        "testSuite": "clusters/01-foundations/04-probability/task.test.ts"
+      }
+    },
+    {
+      "id": "time-complexity-cases",
+      "moduleId": "cs-complexity",
+      "order": 1,
+      "globalOrder": 5,
+      "folderPath": "clusters/02-complexity/01-time-complexity-cases",
+      "title": "Оценка затрат времени T(n) и случаи выполнения",
+      "bookRef": "Раздел 2.1 (с. 45–50)",
+      "summary": "Функция стоимости T(n), лучший/средний/худший случаи, доминантный член и прогнозирование роста затрат.",
+      "description": "Учимся точно подсчитывать число операций алгоритма T(n) на примере сортировки выбором, отличать лучший/средний/худший сценарии и оценивать масштабирование через доминантный член.",
+      "keyConcepts": [
+        "Функция T(n)",
+        "Худший случай",
+        "Доминантный член",
+        "Сортировка выбором"
+      ],
+      "prerequisites": [
+        "combinatorics-and-sums"
+      ],
+      "difficulty": "easy",
+      "estimatedMinutes": 30,
+      "theoryFile": "clusters/02-complexity/01-time-complexity-cases/theory.md",
+      "quizFile": "clusters/02-complexity/01-time-complexity-cases/quiz.json",
+      "quizCount": 4,
+      "task": {
+        "id": "cs-02-01-time-cases",
+        "title": "Сортировка выбором со счётчиком операций и прогноз роста T(n)",
+        "description": "Реализуйте сортировку выбором с подсчётом сравнений и обменов без мутации входа, а также расчёт коэффициента роста затрат времени по доминантному члену.",
+        "entryFile": "clusters/02-complexity/01-time-complexity-cases/task.ts",
+        "testSuite": "clusters/02-complexity/01-time-complexity-cases/task.test.ts"
+      }
+    },
+    {
+      "id": "big-o-and-space",
+      "moduleId": "cs-complexity",
+      "order": 2,
+      "globalOrder": 6,
+      "folderPath": "clusters/02-complexity/02-big-o-and-space",
+      "title": "Нотация «О большое», NP-полнота и память",
+      "bookRef": "Разделы 2.2–2.4 (с. 50–56)",
+      "summary": "Классы роста O(1)..O(n!), экспоненциальный взрыв, NP-полные задачи и компромисс «время против памяти».",
+      "description": "Изучаем стандартный язык описания сложности алгоритмов (Big-O), почему никакая степенная функция не догонит экспоненциальную, что такое NP-полные задачи и как оценивать пространственную сложность.",
+      "keyConcepts": [
+        "Big-O нотация",
+        "Экспоненциальное время O(2^n)",
+        "NP-полные задачи",
+        "Пространственная сложность",
+        "Компромисс время/память"
+      ],
+      "prerequisites": [
+        "time-complexity-cases"
+      ],
+      "difficulty": "medium",
+      "estimatedMinutes": 35,
+      "theoryFile": "clusters/02-complexity/02-big-o-and-space/theory.md",
+      "quizFile": "clusters/02-complexity/02-big-o-and-space/quiz.json",
+      "quizCount": 5,
+      "task": {
+        "id": "cs-02-02-big-o",
+        "title": "Компромисс время/память и калькулятор классов Big-O",
+        "description": "Реализуйте два алгоритма поиска дубликатов (быстрый O(n) с памятью O(n) и экономичный по памяти), проверку чётности за O(1) и калькулятор оценок роста Big-O.",
+        "entryFile": "clusters/02-complexity/02-big-o-and-space/task.ts",
+        "testSuite": "clusters/02-complexity/02-big-o-and-space/task.test.ts"
+      }
+    }
+  ]
+}

@@ -12,7 +12,9 @@
     "build:api": "npm --prefix server run build",
     "db:init": "npm --prefix server run db:init",
     "practice:generate": "npm --prefix practice run spec:generate",
-    "practice:check": "npm --prefix practice run check"
+    "practice:check": "npm --prefix practice run check",
+    "cs:generate": "npm --prefix cs-course run spec:generate",
+    "cs:check": "npm --prefix cs-course run check"
   },
   "private": true,
   "dependencies": {
