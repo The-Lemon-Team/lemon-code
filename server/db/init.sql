@@ -106,3 +106,23 @@ CREATE TABLE IF NOT EXISTS task_events (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 CREATE INDEX IF NOT EXISTS idx_task_events_task_created ON task_events(task_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS cs_course_progress (
+  topic_id TEXT PRIMARY KEY,
+  plan_status TEXT NOT NULL DEFAULT 'UNASSIGNED',
+  assigned_note TEXT NOT NULL DEFAULT '',
+  target_date TEXT,
+  theory_completed BOOLEAN NOT NULL DEFAULT false,
+  quiz_score INTEGER,
+  quiz_total INTEGER NOT NULL DEFAULT 0,
+  quiz_answers JSONB NOT NULL DEFAULT '{}'::jsonb,
+  quiz_passed BOOLEAN NOT NULL DEFAULT false,
+  task_status TEXT NOT NULL DEFAULT 'STUB',
+  tests_total INTEGER NOT NULL DEFAULT 0,
+  tests_passed INTEGER NOT NULL DEFAULT 0,
+  tests_failed INTEGER NOT NULL DEFAULT 0,
+  duration_ms INTEGER,
+  last_logs JSONB NOT NULL DEFAULT '[]'::jsonb,
+  last_run_at TIMESTAMPTZ,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

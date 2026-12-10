@@ -8,6 +8,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
   private pool: Pool | null = null;
   private available = false;
   private lastConnectionError: string | null = null;
+  private targetLabel = '127.0.0.1:5432/lemon_code_db';
 
   get isAvailable(): boolean {
     return this.available && this.pool !== null;
@@ -17,9 +18,19 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
     return this.lastConnectionError;
   }
 
+  get dbTarget(): string {
+    return this.targetLabel;
+  }
+
   async onModuleInit(): Promise<void> {
     const connectionString =
       process.env.DATABASE_URL || 'postgresql://postgres:postgres@127.0.0.1:5432/lemon_code_db';
+    try {
+      const parsed = new URL(connectionString);
+      this.targetLabel = `${parsed.hostname}:${parsed.port || '5432'}${parsed.pathname}`;
+    } catch {
+      this.targetLabel = 'postgres';
+    }
     try {
       this.pool = new Pool({ connectionString, max: 10, idleTimeoutMillis: 30_000 });
       await this.pool.query('SELECT 1');
