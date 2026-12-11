@@ -32,17 +32,21 @@ import { ThemeService } from './core/services/theme.service';
             <nav class="flex items-center gap-1 p-1 rounded-xl bg-surface-container-low border border-outline-variant/25">
               <a
                 routerLink="/"
-                routerLinkActive="bg-primary text-on-primary shadow-xs"
+                routerLinkActive
+                #labLink="routerLinkActive"
                 [routerLinkActiveOptions]="{ exact: true }"
-                class="px-3 py-1 rounded-lg font-label-ui text-xs font-bold text-on-surface-variant hover:text-on-surface transition-colors inline-flex items-center gap-1.5"
+                class="px-3 py-1 rounded-lg font-label-ui text-xs font-bold transition-colors inline-flex items-center gap-1.5"
+                [class]="labLink.isActive ? 'bg-primary text-on-primary shadow-xs' : 'text-on-surface-variant hover:text-on-surface'"
               >
                 <span class="material-symbols-rounded text-sm">hub</span>
                 <span>Лаборатория JS</span>
               </a>
               <a
                 routerLink="/cs-course"
-                routerLinkActive="bg-primary text-on-primary shadow-xs"
-                class="px-3 py-1 rounded-lg font-label-ui text-xs font-bold text-on-surface-variant hover:text-on-surface transition-colors inline-flex items-center gap-1.5"
+                routerLinkActive
+                #csLink="routerLinkActive"
+                class="px-3 py-1 rounded-lg font-label-ui text-xs font-bold transition-colors inline-flex items-center gap-1.5"
+                [class]="csLink.isActive ? 'bg-primary text-on-primary shadow-xs' : 'text-on-surface-variant hover:text-on-surface'"
               >
                 <span class="material-symbols-rounded text-sm">auto_stories</span>
                 <span>Курс CS</span>

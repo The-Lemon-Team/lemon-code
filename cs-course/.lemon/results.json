@@ -1,8 +1,8 @@
 {
   "version": "1.0",
-  "timestamp": "2026-12-10T11:45:26.608Z",
+  "timestamp": "2026-12-10T21:27:58.115Z",
   "runner": "cs-course-jest",
-  "totalDurationMs": 39700,
+  "totalDurationMs": 29323,
   "summary": {
     "totalTopics": 6,
     "passedTopics": 0,
@@ -59,7 +59,7 @@
         "failed": 4,
         "skipped": 0
       },
-      "durationMs": 16464,
+      "durationMs": 8242,
       "logs": [
         {
           "test": "Модуль 1.2: Логика, таблицы истинности и системы счисления implies и iff соответствуют таблице 1.1",
