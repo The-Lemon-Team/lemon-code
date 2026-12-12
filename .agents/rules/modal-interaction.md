@@ -1,6 +1,6 @@
 # Правило работы с модальными окнами (Modal Dialogs: Close & Outside Click)
 
-Все модальные окна в проекте Lemon Actions (включая разделы Core Dashboard, Lemon Code Lab, Lemon Home Tracker, Neuron Arena) должны строго следовать единому стандарту закрытия и обработки клика вне окна (outside click).
+Все модальные окна в проекте **Lemon Code** (включая разделы Лаборатории JS и Курса CS) должны строго следовать единому стандарту закрытия и обработки клика вне окна (outside click).
 
 ---
 

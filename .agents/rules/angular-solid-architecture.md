@@ -30,7 +30,7 @@ This standard ensures that all Angular code produced in this repository adheres 
 * **Smart / Dumb Component Separation**:
   * **Presentational (Dumb) Components**: Pure views. Accept inputs, emit outputs via `EventEmitter` / `output()`. Contain zero HTTP calls and zero global store mutations.
   * **Container (Smart) Components**: Mediate between domain services and presentation components.
-* **Focused Domain Services**: A service owns exactly one responsibility (e.g. `ProjectStandService` manages stand models; `PortShieldEngine` allocates ports; `ApiService` handles HTTP transport).
+* **Focused Domain Services**: A service owns exactly one responsibility (e.g. `CodeLabService` manages topic map state; `CsCourseService` manages CS course state; `ApiService` handles HTTP transport).
 
 ### O — Open/Closed Principle (OCP)
 * Components and services are open for extension but closed for modification.
@@ -40,18 +40,18 @@ This standard ensures that all Angular code produced in this repository adheres 
   * **Injection Tokens** (`InjectionToken<T>`) for pluggable behaviors and strategies.
 
 ### L — Liskov Substitution Principle (LSP)
-* Define contracts and interfaces first (`packages/.../types`).
+* Define contracts and interfaces first (`src/app/core/models/*.ts`, `server/src/*/types`).
 * Ensure implementations can be swapped without breaking consumers (e.g. mock services during tests, local storage vs. REST API persistence).
 
 ### I — Interface Segregation Principle (ISP)
 * Keep interfaces lean and domain-focused.
 * Never force a presentational component to depend on a monolithic model if it only renders a status chip or badge.
-* Decompose rich objects into focused sub-interfaces (`StandAppItem`, `ProjectSessionLogEntry`, `ReactiveTodoItem`).
+* Decompose rich objects into focused sub-interfaces (`TopicClusterView`, `TopicNodeView`, `CourseTopicProgress`).
 
 ### D — Dependency Inversion Principle (DIP)
 * High-level components depend on abstractions, not concrete low-level implementations.
 * Use Angular DI tokens and abstract services.
-* Decouple cross-component coordination via reactive event buses (`FlowOrchestratorService`, `healthEvent$`, `workerTriggered$`) instead of tightly coupled parent-child method chains.
+* Decouple cross-component coordination via reactive services (`CodeLabService`, `CsCourseService`) instead of tightly coupled parent-child method chains.
 
 ---
 
