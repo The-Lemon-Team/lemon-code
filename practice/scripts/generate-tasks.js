@@ -124,7 +124,7 @@ function generate() {
   }
 
   const tasksPayload = {
-    $schema: 'https://lemon.actions/schemas/tasks.v2.json',
+    $schema: 'https://lemon-code.local/schemas/tasks.v2.json',
     version: '2.0',
     repository: 'lemon-code-js-practice',
     updatedAt: new Date().toISOString(),
@@ -142,7 +142,7 @@ function generate() {
   );
 
   const configPayload = {
-    $schema: 'https://lemon.actions/schemas/config.v1.json',
+    $schema: 'https://lemon-code.local/schemas/config.v1.json',
     name: 'Lemon Code — JS Topic Map & Lab',
     repoId: 'repo-lemon-code-js',
     defaultTags: ['#js', '#ts', '#algorithms', '#data-structures'],

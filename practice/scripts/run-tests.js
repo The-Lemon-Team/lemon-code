@@ -300,7 +300,7 @@ async function main() {
   });
 
   const payload = {
-    $schema: 'https://lemon.actions/schemas/test-results.v2.json',
+    $schema: 'https://lemon-code.local/schemas/test-results.v2.json',
     version: '2.0',
     timestamp: new Date().toISOString(),
     runner: 'lemon-code-jest',

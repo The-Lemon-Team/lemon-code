@@ -1,5 +1,5 @@
 {
-  "$schema": "https://lemon.actions/schemas/config.v1.json",
+  "$schema": "https://lemon-code.local/schemas/config.v1.json",
   "name": "Lemon Code — JS Topic Map & Lab",
   "repoId": "repo-lemon-code-js",
   "defaultTags": [

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://lemon.actions/schemas/test-results.v2.json",
+  "$schema": "https://lemon-code.local/schemas/test-results.v2.json",
   "version": "2.0",
   "timestamp": "2026-12-08T13:25:32.185Z",
   "runner": "lemon-code-jest",
