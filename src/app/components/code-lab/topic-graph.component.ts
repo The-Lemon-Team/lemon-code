@@ -7,7 +7,7 @@ import {
   Output,
   signal,
 } from '@angular/core';
-import { CodeTaskRecord, TopicClusterView, TopicNodeView } from '../../core/models/flow.models';
+import { CodeTaskRecord, TopicClusterView, TopicNodeView } from '../../core/models/code-lab.models';
 
 interface PositionedNode {
   id: string;

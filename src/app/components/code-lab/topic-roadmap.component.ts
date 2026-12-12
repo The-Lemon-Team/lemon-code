@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, signal } from '@angular/core';
-import { CodeTaskRecord, TopicClusterView, TopicNodeView } from '../../core/models/flow.models';
+import { CodeTaskRecord, TopicClusterView, TopicNodeView } from '../../core/models/code-lab.models';
 
 @Component({
   selector: 'app-topic-roadmap',

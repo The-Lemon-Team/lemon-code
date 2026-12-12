@@ -1,6 +1,5 @@
 import { TestBed } from '@angular/core/testing';
 import { I18nService } from './i18n.service';
-import { FlowStatus, FlowType } from '../models/flow.models';
 
 describe('I18nService', () => {
   let service: I18nService;
@@ -15,28 +14,26 @@ describe('I18nService', () => {
     expect(service).toBeTruthy();
   });
 
-  it('should default to Russian locale or resolve locale correctly', () => {
+  it('should default to Russian or English locale', () => {
     expect(['ru', 'en']).toContain(service.currentLocale);
   });
 
   it('should translate keys correctly in Russian and English', () => {
     service.setLocale('ru');
-    expect(service.t('nav.flows')).toBe('Потоки');
-    expect(service.t('commandRibbon.title')).toBe('Командная лента · Нейроны');
+    expect(service.t('nav.jsLab')).toBe('Лаборатория JS');
+    expect(service.t('nav.csCourse')).toBe('Курс CS');
 
     service.setLocale('en');
-    expect(service.t('nav.flows')).toBe('Flows');
-    expect(service.t('commandRibbon.title')).toBe('Command Ribbon · Neurons');
+    expect(service.t('nav.jsLab')).toBe('JS Lab');
+    expect(service.t('nav.csCourse')).toBe('CS Course');
   });
 
   it('should interpolate parameters', () => {
     service.setLocale('ru');
-    const interpolated = service.t('commandRibbon.subDomainsOf', { name: 'Core' });
-    expect(interpolated).toBe('Поддомены Core');
+    expect(service.t('common.greeting', { name: 'CS' })).toBe('Раздел CS');
 
     service.setLocale('en');
-    const interpolatedEn = service.t('commandRibbon.subDomainsOf', { name: 'Core' });
-    expect(interpolatedEn).toBe('Sub-Domains of Core');
+    expect(service.t('common.greeting', { name: 'CS' })).toBe('Section CS');
   });
 
   it('should toggle locale between ru and en', () => {
@@ -45,21 +42,5 @@ describe('I18nService', () => {
     expect(service.currentLocale).toBe('en');
     service.toggleLocale();
     expect(service.currentLocale).toBe('ru');
-  });
-
-  it('should translate standard folder names', () => {
-    service.setLocale('ru');
-    expect(service.translateFolder('Workspace')).toBe('Рабочее пространство');
-    expect(service.translateFolder('Custom Folder')).toBe('Custom Folder');
-
-    service.setLocale('en');
-    expect(service.translateFolder('Workspace')).toBe('Workspace');
-  });
-
-  it('should translate flow types and statuses', () => {
-    service.setLocale('ru');
-    expect(service.translateFlowType(FlowType.TIMER)).toBe('Интервальный таймер');
-    expect(service.translateFlowStatus(FlowStatus.ACTIVE)).toBe('Активен');
-    expect(service.translateFlowStatus(FlowStatus.PAUSED)).toBe('На паузе');
   });
 });

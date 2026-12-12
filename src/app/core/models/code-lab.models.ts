@@ -137,26 +137,3 @@ export interface CodeLabMetrics {
   testsPassed: number;
   completionPercent: number;
 }
-
-export enum FlowType {
-  CONTEXT = 'CONTEXT',
-  MUTEX = 'MUTEX',
-  OBSERVER = 'OBSERVER',
-  FSM = 'FSM',
-  TIMER = 'TIMER',
-}
-
-export enum FlowStatus {
-  INACTIVE = 'INACTIVE',
-  ACTIVE = 'ACTIVE',
-  PAUSED = 'PAUSED',
-  PROCESSING = 'PROCESSING',
-}
-
-export interface Flow {
-  id: string;
-  name: string;
-  description?: string;
-  type: FlowType;
-  status: FlowStatus;
-}

@@ -7,7 +7,7 @@ import {
   TaskStatusFilter,
   TopicMapViewMode,
   TopicNodeView,
-} from '../../core/models/flow.models';
+} from '../../core/models/code-lab.models';
 import { CodeLabService } from '../../core/services/code-lab.service';
 import { CodeLabModalsComponent } from './code-lab-modals.component';
 import { CodeTaskCardComponent } from './code-task-card.component';

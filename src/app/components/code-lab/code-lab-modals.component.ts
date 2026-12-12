@@ -2,7 +2,7 @@ import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ModalOverlayDirective } from '../../core/directives/modal-overlay.directive';
-import { CodeTaskRecord, TaskEventRecord } from '../../core/models/flow.models';
+import { CodeTaskRecord, TaskEventRecord } from '../../core/models/code-lab.models';
 import { CodeLabService } from '../../core/services/code-lab.service';
 
 @Component({

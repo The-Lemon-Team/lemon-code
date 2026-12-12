@@ -8,7 +8,7 @@ import {
   FocusStatus,
   TaskEventRecord,
   TopicMapPayload,
-} from '../models/flow.models';
+} from '../models/code-lab.models';
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {

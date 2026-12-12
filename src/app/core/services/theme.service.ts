@@ -4,7 +4,7 @@ import { BehaviorSubject, Observable } from 'rxjs';
 
 export type Theme = 'light' | 'dark';
 
-const STORAGE_KEY = 'lemon-actions:theme';
+const STORAGE_KEY = 'lemon-code:theme';
 
 /** Light = Atom "One Light", dark = Atom "One Dark". Toggles the `dark` class on <html>. */
 @Injectable({ providedIn: 'root' })

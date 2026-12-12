@@ -21,7 +21,7 @@ import {
   TopicMapPayload,
   TopicMapViewMode,
   TopicNodeView,
-} from '../models/flow.models';
+} from '../models/code-lab.models';
 import { ApiService } from './api.service';
 
 const EMPTY_MAP: TopicMapPayload = {

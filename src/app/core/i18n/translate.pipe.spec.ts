@@ -21,15 +21,15 @@ describe('TranslatePipe', () => {
 
   it('should transform key to translation', () => {
     service.setLocale('ru');
-    expect(pipe.transform('dashboard.home')).toBe('Главная');
+    expect(pipe.transform('nav.csCourse')).toBe('Курс CS');
 
     service.setLocale('en');
-    expect(pipe.transform('dashboard.home')).toBe('Home');
+    expect(pipe.transform('nav.csCourse')).toBe('CS Course');
   });
 
   it('should handle params interpolation', () => {
     service.setLocale('ru');
-    expect(pipe.transform('metrics.flowsCount', { count: 5 })).toBe('5 потоков');
+    expect(pipe.transform('common.tasksCount', { count: 5 })).toBe('5 задач');
   });
 
   it('should return empty string for empty key', () => {

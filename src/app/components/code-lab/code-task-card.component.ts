@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, inject } from '@angular/core';
-import { CodeTaskRecord } from '../../core/models/flow.models';
+import { CodeTaskRecord } from '../../core/models/code-lab.models';
 import { CodeLabService } from '../../core/services/code-lab.service';
 
 @Component({

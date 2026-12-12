@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
-import { TopicMapPayload } from '../../core/models/flow.models';
+import { TopicMapPayload } from '../../core/models/code-lab.models';
 import { CodeLabService } from '../../core/services/code-lab.service';
 import { CodeLabComponent } from './code-lab.component';
 
